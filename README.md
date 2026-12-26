@@ -18,20 +18,22 @@ Vulkan (Mesa NVK) e os dados do jogo são lidos do cartão SD.
 ## Estado atual
 
 Último teste em hardware (Switch 1 real, 26/12/2026): a cadeia de inicialização do CRT percorreu
-**23.988 de 24.636 construtores estáticos** antes de crashar no próximo ponto de triagem.
+**todos os 24.636 construtores estáticos**, entrou no `WinMain` e chegou ao M3a (COM + paths).
+O crash no M3a (`SHGetFolderPathA` stub sem preencher o buffer) já foi corrigido; próximo passo é
+continuar o M3 real e a integração do renderer.
 
 | Etapa | Estado | O que existe hoje |
 | --- | :-: | --- |
 | M0 — Boot do harness | ✅ | Entry próprio, blob de dados mapeado, heap de 2 GiB, correção do `BSStringPool` |
-| M1 — Construtores estáticos (CRT `__xc`) | 🟡 | **23.988 / 24.636** construtores executados em hardware; 6.473 pulados de propósito pelo harness |
-| M2 — `WinMain` | 🟡 | Ponte headless para `WinMain` real (`FUN_140d35930`) |
-| M3 — `FUN_140d360a0` (init do jogo) | 🟡 | Cadeia headless: vários subsistemas ainda pulados/neutralizados |
+| M1 — Construtores estáticos (CRT `__xc`) | ✅ | **24.636 / 24.636** em hardware; 6.473 pulados de propósito pelo harness |
+| M2 — `WinMain` | ✅ | `WinMain` real (`FUN_140d35930`) executado em hardware |
+| M3 — `FUN_140d360a0` (init do jogo) | 🟡 | M3a (COM/paths/FindWindowA) executando; demais subsistemas ainda pulados/neutralizados |
 | M4 — Retorno do init | ✅ | Retorna OK no modo headless (Eden e hardware) |
 | M5 — Loop principal (`FUN_140d36d50`) | 🟡 | 100 iterações em Eden; apenas frames de clear color via Vulkan NVK |
 | M6 — Shutdown | 🟡 | Pulado no modo headless |
 | `Renderer::Init` real (BSGraphics) | 🟡 | Closure com **1.664 / 1.834** unidades compilando; ainda não linkada no boot |
-| PAL D3D11 real | 🟡 | Fatia real compilada; shaders DXBC → SPIR-V traduzidos; ainda não integrada ao link |
-| Pipeline Vulkan de shaders | 🟡 | `libvkd3d-shader.a` para AArch64 construída; consumidor de `PAL_OP_CREATE_SHADER` pronto em cópia |
+| PAL D3D11 real | 🟡 | Integrada ao link: PAL real + ring + `shader_dxbc` + `libvkd3d-shader.a` |
+| Pipeline Vulkan de shaders | 🟡 | Consumidor de `PAL_OP_CREATE_SHADER`/`set_shader` integrado ao renderer; falta pipeline/bind/draw |
 | Dados do jogo (`Data/`, BA2, ESM) | ❌ | `Data/` (~36 GB) ainda não está no SD; FileFinder/BA2/ESM pulados |
 | UI / Scaleform / loading menu | ❌ | `ShowLoadingMenu` / `HideLoadingMenu` pulados |
 | Job system / threads | ❌ | `FUN_140cbc250` pulado no modo headless |
@@ -54,7 +56,7 @@ Legenda: ✅ funciona · 🟡 parcial / headless · ❌ ainda não iniciado
 | **PAL Win32/D3D11** | Fatia real do PAL D3D11 (`d3d11_vk_pal.cpp`), tradutor DXBC → SPIR-V (`shader_dxbc.cpp`), `libvkd3d-shader.a` compilada para AArch64, consumidor de `PAL_OP_CREATE_SHADER` criando `VkShaderModule` |
 | **Closure do renderer** | 1.664 de 1.834 unidades da dependência de `BSGraphics::Renderer::Init` compiladas (283 → 170 falhas), com shims Win32/HID/COM e correções de artefatos de descompilação |
 | **Estabilidade dos construtores** | Série de guardas/correções para o código decompilado rodar em AArch64/GCC/libstdc++: `ActorValueInfo`, `BSSpinLock`, `RegistrationLists`, `CombatBlackboardManager`, `UI::RegisterMenu`, `BSTScatterTable`, singletons `FactoryInstance`/`FactoryManager`/`MovementFactoryManager`/`BSTFactoryManager`, `SingletonArray` (Strafe/Blackboard/OptimalRange), `FUN_142b45a60` (ABI de `std::string` MSVC vs libstdc++) |
-| **Progresso M1 em hardware** | 188 → 2.614 → 9.750 → 13.505 → 14.550 → 23.273 → 23.316 → 23.459 → 23.808 → **23.988 / 24.636** construtores |
+| **Progresso M1 em hardware** | 188 → 2.614 → 9.750 → 13.505 → 14.550 → 23.273 → 23.316 → 23.459 → 23.808 → 23.988 → **24.636 / 24.636 (M1 completo)**; M2 e M3a alcançados |
 | **Ferramentas de validação** | Eden headless isolado via `systemd-run` (limites de memória/CPU), scripts de compilação/relink, coleta de crash reports e `boot.log` do Switch via MTP |
 
 ---
@@ -63,9 +65,9 @@ Legenda: ✅ funciona · 🟡 parcial / headless · ❌ ainda não iniciado
 
 | Prioridade | Etapa | Detalhe |
 | :-: | --- | --- |
-| 1 | **Terminar os construtores (M1)** | Faltam ~648 construtores; guardas proativas para getters fracos que retornam NULL e casos de ABI MSVC/libstdc++ |
-| 2 | **M3 real** | Desfazer os skips: `Main` ctor real (hoje zerado), janela/`ApplicationWindow`, job lists/threads (`FUN_140cbc250`), grafo de cena (`FUN_140d37db0`), `Show/HideLoadingMenu`, FileStreamer, SaveLoadManager, `InitGameDataThread` |
-| 3 | **Integrar `Renderer::Init` real** | Promover a closure para o link, resolver as 170 unidades restantes (ou contornar), conflitos de símbolos e indefinidos |
+| 1 | **Construtores (M1) — concluído** | 24.636/24.636 executados; manter guardas para regressões |
+| 2 | **M3 real** | Continuar do M3a (COM/paths/`SHGetFolderPathA` real) e desfazer os skips: `Main` ctor real, janela/`ApplicationWindow`, job lists/threads (`FUN_140cbc250`), grafo de cena (`FUN_140d37db0`), `Show/HideLoadingMenu`, FileStreamer, SaveLoadManager, `InitGameDataThread` |
+| 3 | **Integrar `Renderer::Init` real** | Dry-run de link feito: recompilar a closure com `-fPIE`, escolher 1 versão nas 415 unidades sobrepostas, resolver ~5.593 símbolos reais e promover ao link |
 | 4 | **Integrar D3D11 PAL + Vulkan real** | Linkar PAL real, `d3d11_ring`, `shader_dxbc`, `libvkd3d-shader.a` e o renderer; consumir `PAL_OP_CREATE_SHADER` / `PAL_OP_SET_SHADER`; criar pipelines, bind/draw, texturas e swapchain |
 | 5 | **Caminho de dados** | Colocar `Data/` (~36 GB) no SD; implementar FileFinder/BA2/ESM/BSA e I/O no PAL mapeado para o SD; carregar `Fallout4.esm` e recursos |
 | 6 | **Subsistemas do jogo** | UI/Scaleform, loading menu, input, áudio, Havok/física, save/load, célula inicial |
