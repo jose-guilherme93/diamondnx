@@ -360,3 +360,10 @@ M6 WinMain returned rc=0; clean exit to Eden
 - Eden preflight bridge_main_check: PASS (13 marcadores, 0 excecoes) com logs [RBRIDGE] Main_InitRenderer ENTER, before/after Renderer::Init, Begin/End, EXIT; M4 OK, M5 100, M6 rc=0.
 - Varredura InitSDM: 7 objetos integrados (f4blk_1401d0000_6_f4, f4blk_1401d0000_5_o2, f4blk_140350000_d_o2, f4blk_1407a0000_f_o2, f4blk_1407b0000_8_o2, f4blk_141c90000_c_f4, f4blk_1427b0000_6_f4) + guarda BSSpinLock::Lock < 0x10000 (f4blk_140020000_4_o2) para crash hardware do lock 0x18 (MenuTopicManager). Preflight guard_sweep_check PASS.
 - NSP com renderer real empacotado: sha256 467d6ee8... (Switch em modo normal, instalacao pendente).
+
+## 33. Main::InitTextureUpdate guard + BSThread thread-proc fix + closure runtime shims
+
+- Hardware 01798310178: M3d real Renderer::Init/Begin/End executaram no Switch; crash seguinte em InitTextureUpdate (140d699b0) porque FUN_141b886a0 e stub weak -> NULL passado a FUN_140d6c290 (fault 0x50). Guarda em f4blk_140d60000_9_o2 (se NULL loga e ignora RegisterSink).
+- BSThread: thread-proc real FUN_141b15bd0(void*) (chama vtable slot1 Run(this), limpa flag +0x48) em f4_bsthread_fix.o + alias f4m_140d360a0::FUN_140d53350 -> real Start; InitGameDataThread (53350) habilitado; f4_boot_log so imprime no console na thread principal (threadGetSelf guard) para evitar svcBreak em worker thread.
+- Closure runtime: 5 missing symbols substituidos (2 defsyms reais ExtraDataList::RemoveExtra/TES::IsInteriorBuffered + 3 dados inicializados seguros), 124 no-op stubs viraram shims semanticos seguros (renderer_runtime_shims.o); preflight PASS.
+- Preflights bsthread_main_check e runtime_safe_check PASS (13 marcadores, 0 excecoes). NSP instalado e77ccfc2...024c97.

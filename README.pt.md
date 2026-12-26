@@ -36,7 +36,7 @@ continuar o M3 real e a integração do renderer.
 | Dados do jogo (`Data/`, BA2, ESM) | 15% | Caminho FileFinder/`DATA`/Archive2 registrando; `Data/` (~36 GB) ainda não está no SD e BA2/ESM ainda não carregam conteúdo real |
 | UI / Scaleform / loading menu | 20-25% | Show/HideLoadingMenu reais com guardas estreitas integrados; variante Eden passa M3f/M3g até M6; menus Scaleform completos ainda precisam de stubs MSVC-ABI-safe |
 | Input / áudio / Havok / save / start cell | 15% | Input/ControlMap e allocators Havok headless reais; jobs cooperativos passam em variante Eden; áudio, save e start cell ainda stubs |
-| **Total até boot no menu** | **40-45%** | Esqueleto de boot de pé, M3a/M3b avançando; faltam renderer linkado, dados e UI completa |
+| **Total até boot no menu** | **45-50%** | Esqueleto de boot de pé, M3a/M3b avançando; faltam renderer linkado, dados e UI completa |
 | **Total até jogável** | **12-15%** | Depois do menu ainda vêm célula inicial, física, áudio, save e caça a crashes de lógica/ABI |
 
 ---

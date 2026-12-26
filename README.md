@@ -36,7 +36,7 @@ fixes are validated in Eden before deployment.
 | Game data (`Data/`, BA2, ESM) | 15% | FileFinder/`DATA`/Archive2 registration path works; `Data/` (~36 GB) is not on SD yet and BA2/ESM content does not load yet |
 | UI / Scaleform / loading menu | 20-25% | Real Show/HideLoadingMenu with narrow callee guards integrated; Eden variant passes M3f/M3g to M6; full Scaleform menus still need MSVC-ABI-safe stubs |
 | Input / audio / Havok / save / start cell | 15% | Input/ControlMap and headless Havok allocators real; cooperative job lists pass in an Eden variant; audio, save and start cell still stubs |
-| **Total toward boot-to-menu** | **40-45%** | Boot skeleton is up, M3a/M3b advancing; linked renderer, data and full UI remain |
+| **Total toward boot-to-menu** | **45-50%** | Boot skeleton is up, M3a/M3b advancing; linked renderer, data and full UI remain |
 | **Total toward playable** | **12-15%** | After the menu: start cell, physics, audio, save and decomp/ABI bug hunting remain |
 
 ---
