@@ -346,3 +346,9 @@ M6 WinMain returned rc=0; clean exit to Eden
 - Jobs cooperativos: f4_jobs_coop.o + jobs_coop_stubs.o (sem threads) + guarda FUN_140d3ce10 -> Eden M4/M5/M6 limpo em variante main-link; nao promovido ainda.
 - Dados: stage_fo4_sd.py (tools/stage_fo4_sd.py no repo) para copiar Data/ (35.9 GB; modos minimal 848 MB, ui-crash 1.2 GB, boot-no-textures 4.1 GB, full). InitGameDataThread (53350) segue skipado: thread async crasha em Scaleform GFx::Stream::ReadU16 com PC contendo ASCII "InitGameDataThread" (corrupcao de objeto/ABI).
 - Preflight Eden + preditor estatico M3 em desenvolvimento para nao depender de rodadas manuais no Switch para crashes basicos.
+
+## 31. Preflight Eden + integracao final (Vulkan texturas, jobs coop, UI real, BGS)
+
+- tools-local/eden_preflight.sh (e tools/eden_preflight.sh): roda Eden com HOME/sdmc isolados por execucao, flags FULL_INIT=1 ALL_CTORS=1, valida marcadores M1..M6/M3c, zero ExceptionRaised/Fatal/unhandled; baseline passou em main_check_144707 e vktex_check.
+- Integrados no boot principal: Vulkan texturas/samplers/descriptors (d3d11_state/ring/shader_dxbc/d3d11_vk_pal/f4_vk_renderer atualizados), loading menu real (f4_ui_loading_guards.o), BGS TerrainVisibility guard, jobs cooperativos (f4_jobs_coop.o substitui f4blk_140cb0000_c_f4.o; jobs_coop_stubs.o; guarda FUN_140d3ce10 no 6_o2).
+- Preflight jobs_vk_check: PASS (13 marcadores, M4 OK, M5 100, M6 rc=0, 0 excecoes). NSP instalada sha256 98407207...f633f.
