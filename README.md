@@ -24,25 +24,20 @@ Latest hardware test (real Switch 1, 2026-12-26): the CRT static-constructor arr
 SDM/Archive2, TexDB). Fixes are being applied as hardware crashes appear; the newest
 fixes are validated in Eden before deployment.
 
-| Stage | State | What exists today |
+| Stage | Progress | What exists today |
 | --- | :-: | --- |
-| M0 — Harness boot | ✅ | Custom entry, mapped data blob, 2 GiB heap, `BSStringPool` fix |
-| M1 — Static constructors (CRT `__xc`) | ✅ | **24.636 / 24.636** executed on hardware; 6.473 intentionally skipped by the harness |
-| M2 — `WinMain` | ✅ | Real `WinMain` (`FUN_140d35930`) runs on hardware |
-| M3 — Game init (`FUN_140d360a0`) | 🟡 | M3a (COM, paths, `SHGetFolderPathA`, SDM/Archive2, TexDB), M3b/M3c partially active (FileFinder + `_AddPath("DATA")`), several subsystems still skipped |
-| M4 — Init return | ✅ | Returns OK in headless mode (Eden) |
-| M5 — Main loop (`FUN_140d36d50`) | 🟡 | 100 iterations in Eden; Vulkan NVK clear-color frames only |
-| M6 — Shutdown | 🟡 | Skipped in headless triage |
-| Real `Renderer::Init` (BSGraphics) | 🟡 | Closure at **1.664 / 1.834** units compiled; rebuilt as PIE; not linked into boot yet (149 unique undefined symbols left in test link) |
-| Real D3D11 PAL | 🟡 | Linked: real PAL slice, command ring, DXBC → SPIR-V translator, `libvkd3d-shader.a`, Vulkan shader-module consumer |
-| Real Vulkan pipeline/draw | ⏳ | Staged prototype in progress (pipelines, input layout, vertex/index buffers, draws) |
-| Game data (`Data/`, BA2, ESM) | 🟡 | FileFinder singleton + `_AddPath("DATA")` working, file shims in PAL, `Archive2` registration path enabled; `Data/` (~36 GB) not on SD yet, BA2/ESM not loading yet |
-| UI / Scaleform / loading menu | 🟡 | Minimal real loading-menu depth tracking; real Scaleform is not feasible on Switch without stubs, staged UI stubs in progress |
-| Job system / threads | ⏳ | Cooperative single-thread job-list prototype staged; real worker threads skipped |
-| Scene graph (`FUN_140d37db0`) | ❌ | Skipped; loop in `BSSceneGraph` being bisected in Eden |
-| Input / audio / Havok / save | 🟡 | `ControlMap`/input ctor and headless Havok allocators active; audio/save mostly stubbed; start cell not started |
-
-Legend: ✅ working · 🟡 partial / headless · ⏳ prototype staged · ❌ not started
+| M0 - Harness boot | 100% | Custom entry, mapped data blob, 2 GiB heap, `BSStringPool` fix |
+| M1 - Static constructors (CRT `__xc`) | 100% | 24.636 / 24.636 executed on hardware; 6.473 intentionally skipped by the harness |
+| M2 - `WinMain` | 100% | Real `WinMain` (`FUN_140d35930`) runs on hardware |
+| M3a/M3b - Game init (`FUN_140d360a0`) | 50-60% | COM, paths, `SHGetFolderPathA`, SDM/Archive2, SDirectory2, TexDB; FileFinder + `_AddPath("DATA")`; `db30/da70` active; input/ControlMap and headless Havok allocators real; still skips real Main ctor deps, scene graph, real job threads, `BSSystemUtility`, FileStreamer, SaveLoadManager, `InitGameDataThread`, real loading menu |
+| M3c-M3g / M4 / main loop | 20-30% | Reaches M4/M5 with 100 iterations in Eden; hardware has not passed M3a/TexDB yet |
+| Real `Renderer::Init` (BSGraphics) | 65-70% | Closure at 1.664 / 1.834 units compiled (91%), rebuilt as PIE; conservative test link is link-clean with 65 defsyms/aliases + stubs; 5 no-def symbols + 53 risky stubs (+ 71 to audit) still need real runtime-safe implementations before promotion |
+| D3D11 PAL + Vulkan shaders | 70% | Real PAL slice, command ring (with commit bug fixed), DXBC to SPIR-V translator, `libvkd3d-shader.a`, `VkShaderModule` consumer, minimal `VkPipeline`, vertex/index buffers and `vkCmdDraw*` integrated; descriptors/CB/SRV/samplers, textures, depth/stencil, render-target formats and real game calls into the PAL still missing |
+| Game data (`Data/`, BA2, ESM) | 15% | FileFinder/`DATA`/Archive2 registration path works; `Data/` (~36 GB) is not on SD yet and BA2/ESM content does not load yet |
+| UI / Scaleform / loading menu | 10-15% | Minimal loading-menu depth/counters; Eden variant proves real ShowLoadingMenu runs with narrow callee guards; real Scaleform likely needs MSVC-ABI-safe stubs |
+| Input / audio / Havok / save / start cell | 15% | Input/ControlMap and headless Havok allocators real; cooperative job lists pass in an Eden variant; audio, save and start cell still stubs |
+| **Total toward boot-to-menu** | **25-30%** | Boot skeleton is up, but M3 real, linked renderer, data and UI remain |
+| **Total toward playable** | **10-15%** | After the menu: start cell, physics, audio, save and decomp/ABI bug hunting remain |
 
 ---
 
@@ -83,7 +78,7 @@ Legend: ✅ working · 🟡 partial / headless · ⏳ prototype staged · ❌ no
 
 | Milestone | Criterion |
 | --- | --- |
-| **M1 complete** ✅ | All 24.636 constructors execute without crash on hardware |
+| **M1 complete**  | All 24.636 constructors execute without crash on hardware |
 | **M3 real** | Game init without critical skips, with real window, threads and scene |
 | **First real frame** | `Renderer::Init` + D3D11 PAL + SPIR-V shaders presenting an image to the swapchain |
 | **Data loaded** | `Data/` on SD, `Fallout4.esm` and BA2 archives accessible |

@@ -24,25 +24,20 @@ Vulkan (Mesa NVK) e os dados do jogo são lidos do cartão SD.
 O crash no M3a (`SHGetFolderPathA` stub sem preencher o buffer) já foi corrigido; próximo passo é
 continuar o M3 real e a integração do renderer.
 
-| Etapa | Estado | O que existe hoje |
+| Fase | Progresso | Evidência |
 | --- | :-: | --- |
-| M0 — Boot do harness | ✅ | Entry próprio, blob de dados mapeado, heap de 2 GiB, correção do `BSStringPool` |
-| M1 — Construtores estáticos (CRT `__xc`) | ✅ | **24.636 / 24.636** em hardware; 6.473 pulados de propósito pelo harness |
-| M2 — `WinMain` | ✅ | `WinMain` real (`FUN_140d35930`) executado em hardware |
-| M3 — `FUN_140d360a0` (init do jogo) | 🟡 | M3a (COM/paths/FindWindowA) executando; demais subsistemas ainda pulados/neutralizados |
-| M4 — Retorno do init | ✅ | Retorna OK no modo headless (Eden e hardware) |
-| M5 — Loop principal (`FUN_140d36d50`) | 🟡 | 100 iterações em Eden; apenas frames de clear color via Vulkan NVK |
-| M6 — Shutdown | 🟡 | Pulado no modo headless |
-| `Renderer::Init` real (BSGraphics) | 🟡 | Closure com **1.664 / 1.834** unidades compilando; ainda não linkada no boot |
-| PAL D3D11 real | 🟡 | Integrada ao link: PAL real + ring + `shader_dxbc` + `libvkd3d-shader.a` |
-| Pipeline Vulkan de shaders | 🟡 | Consumidor de `PAL_OP_CREATE_SHADER`/`set_shader` integrado ao renderer; falta pipeline/bind/draw |
-| Dados do jogo (`Data/`, BA2, ESM) | 🟡 | FileFinder singleton e `_AddPath("DATA")` habilitados, shims de arquivo no PAL; `Data/` (~36 GB) ainda não está no SD, BA2/ESM ainda não carregam |
-| UI / Scaleform / loading menu | ❌ | `ShowLoadingMenu` / `HideLoadingMenu` pulados |
-| Job system / threads | ❌ | `FUN_140cbc250` pulado no modo headless |
-| Grafo de cena (`FUN_140d37db0`) | ❌ | Pulado no modo headless |
-| Áudio / Havok / input / save | ❌ | Não iniciado |
-
-Legenda: ✅ funciona · 🟡 parcial / headless · ❌ ainda não iniciado
+| M0 - harness/boot | 100% | M0-M6 rodando em Eden; heap, datablob, TLS e `BSStringPool` resolvidos |
+| M1 - construtores | 100% | 24.636 / 24.636 executados no Switch real (6.473 pulados por design) |
+| M2 - `WinMain` | 100% | `WinMain` real executa no hardware |
+| M3a/M3b - init do jogo (`FUN_140d360a0`) | 50-60% | Passa COM, paths, `SHGetFolderPathA`, SDM/Archive2, SDirectory2, TexDB; FileFinder + `_AddPath("DATA")`; `db30/da70` ativos; input/ControlMap e hk allocators reais; ainda com skips em Main ctor real, grafo de cena, threads/jobs reais, `BSSystemUtility`, FileStreamer, SaveLoadManager, `InitGameDataThread`, loading menu real |
+| M3c-M3g / M4 / laço principal | 20-30% | Em Eden chega ao M4/M5 com 100 iterações; no hardware ainda não passou do M3a/TexDB |
+| `Renderer::Init` real (BSGraphics) | 65-70% | Closure com 1.664 / 1.834 unidades compilando (91%), recompilada PIE; link de teste conservador link-clean com 65 defsyms/aliases + stubs; faltam substituir 5 símbolos sem definição + 53 stubs arriscados (+ auditar 71) por implementações runtime-safe antes de promover |
+| PAL D3D11 + shaders Vulkan | 70% | PAL real, ring (com bug de commit corrigido), tradutor DXBC -> SPIR-V, `libvkd3d-shader.a`, consumidor de `VkShaderModule`, `VkPipeline` mínimo, buffers de vértice/índice e `vkCmdDraw*` integrados; faltam descritores/CB/SRV/samplers, texturas, depth/stencil, formatos de render target e o jogo chamar o PAL de verdade |
+| Dados do jogo (`Data/`, BA2, ESM) | 15% | Caminho FileFinder/`DATA`/Archive2 registrando; `Data/` (~36 GB) ainda não está no SD e BA2/ESM ainda não carregam conteúdo real |
+| UI / Scaleform / loading menu | 10-15% | Loading menu mínimo com depth/counters; variante Eden prova que o `ShowLoadingMenu` real roda com guardas estreitas nos callees; Scaleform real tende a precisar de stubs seguros para ABI MSVC |
+| Input / áudio / Havok / save / start cell | 15% | Input/ControlMap e allocators Havok headless reais; jobs cooperativos passam em variante Eden; áudio, save e start cell ainda stubs |
+| **Total até boot no menu** | **25-30%** | Esqueleto de boot de pé, mas faltam M3 real, renderer linkado, dados e UI |
+| **Total até jogável** | **10-15%** | Depois do menu ainda vêm célula inicial, física, áudio, save e caça a crashes de lógica/ABI |
 
 ---
 
