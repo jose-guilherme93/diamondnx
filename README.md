@@ -113,8 +113,27 @@ Legenda: ✅ funciona · 🟡 parcial / headless · ❌ ainda não iniciado
 
 ---
 
+## Créditos e origem do código
+
+Este port é construído sobre o **código C++ decompilado do Fallout 4 PC 1.10.163** produzido
+pela comunidade do **f4decomp.com** (o mesmo projeto que recompila o executável via
+`f4_decomp_exe`). O trabalho de descompilação dos contribuidores é dedicado ao domínio público
+sob **CC0 1.0**; a lista de contribuidores que escolheram ser creditados está em
+[`CREDITS.md`](CREDITS.md).
+
+- Projeto de descompilação: <https://f4decomp.com> (contribuidores listados em `CREDITS.md`)
+- Executável de referência/ferramenta: <https://github.com/momusdigital/f4_decomp_exe>
+- O código decompilado **não é redistribuído** neste repositório (fica apenas local, em
+  `f4_decomp/`, por questões de copyright e por exigir a cópia legal do jogo); apenas os
+  patches, shims, notas e ferramentas deste port são publicados aqui.
+- O port para Switch também usa conceitos e referências do `megaton`/`fo3Ounce`
+  (Fallout 3 no Switch), mantido apenas localmente como referência.
+- Direct3D 11 → Vulkan: Mesa NVK, `vkd3d-shader` (tradução DXBC → SPIR-V), libnx/devkitPro.
+
 ## Aviso legal
 
 Este é um projeto de fã, sem afiliação com a Bethesda Softworks ou a Nintendo.
 Nenhum arquivo de Fallout 4 é distribuído neste repositório. Para usar o port será necessária
-uma cópia legal do jogo para PC (versão 1.10.163). Marcas e direitos pertencem aos seus donos.
+uma cópia legal do jogo para PC (versão 1.10.163). O código decompilado é obra dos
+contribuidores do f4decomp.com sob CC0 1.0; Fallout 4, suas marcas, código original, dados e
+assets pertencem à Bethesda Softworks/ZeniMax. Marcas e direitos pertencem aos seus donos.
