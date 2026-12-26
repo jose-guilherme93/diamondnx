@@ -1,0 +1,270 @@
+# 23 — Boot headless completo M0–M6 no Eden (25/12)
+
+Data: 2026-12-25. Escopo: `build-local/boot/link/` (cópia viva em
+`~/.local/share/eden/sdmc` não usada), `build-local/boot/obj/`,
+`build-local/boot/norm/`, `tools-local/run_eden_headless.sh`, `notes/`.
+`f4_decomp/` e `megaton/` intocados. Sem USB/MTP ativo no momento da validação
+(console só HID `057e:2000`); NSP foi gerado e ficou pronto para envio.
+
+## 1. Segurança do host (CachyOS / systemd-oomd / OpenChamber)
+
+Duas quedas do OpenChamber em 25/12 (15:16 e 15:24) foram **systemd-oomd**:
+o `app-openchamber-<pid>.scope` (onde rodavam os terminais/Edens) chegou a
+~15 GB de RAM + 15 GB de swap (>90% do total) e o oomd matou o scope inteiro
+(482 e 219 processos). O Eden headless consome 4–8 GB; sempre rodar em um
+scope systemd próprio, com teto:
+
+```bash
+systemd-run --user --scope --unit=f4boot-eden-$$ \
+  -p MemoryHigh=7G -p MemoryMax=8G -p MemorySwapMax=1G -p CPUQuota=100% \
+  --nice=5 -- bash /tmp/opencode/runboot_iso.sh 35 /tmp/opencode/boot.log
+```
+
+- `tools-local/run_eden_headless.sh` agora detecta `app-openchamber` no
+  `/proc/self/cgroup` e se reexecuta nesse scope isolado automaticamente.
+- `/tmp/opencode/runboot.sh` recusa rodar dentro do cgroup do OpenChamber.
+- Após pular o scene graph (`FUN_140d37db0`), o boot caiu de ~7,3 GiB + 2 GiB
+  de swap para **~4,0 GiB de pico, 0 swap** no Eden; após 15:45 não houve mais
+  nenhum oom-kill nem crash do OpenChamber (PID 225412 permaneceu vivo).
+- Observação: o processo GPU do OpenChamber (Electron/Chromium + libLLVM
+  23.1 / Mesa 26.3.2) também deu SIGILL isolate em 15:39 ao subir; é um
+  problema separado do Electron/Mesa, não reproduziu nas execuções isoladas.
+
+## 2. Avanços no boot (o que estava travando após M3e)
+
+Marcador antigo parava em `[M3e JobSystem/ESM/Input]` após `SendState(0)`.
+Diagnóstico com marcadores no `boot/norm/f4blk_140d30000_6_o2.cpp`:
+
+1. **`DAT_145aa4278 = 0`**: `FUN_140d35c10` (Main ctor) era stub weak. O
+   `f4blk_140d30000_5_f4.cpp` compila adicionando forward declarations de
+   `HWND__/HINSTANCE__`, mas o objeto real traz muitos undefined de
+   `f4m_140d35c10`; por ora bridge headless em `f4_cb_overrides.cpp` zera o
+   buffer de 0x268 alocado pelo init e devolve o ponteiro.
+2. **`FUN_140d37db0` (scene graph)**: travava dentro de
+   `BSSceneGraph`/`SetCameraFOV` após 5 alocações ctx 0x68; override headless
+   `[headless] skip FUN_140d37db0 scene graph` (não é necessário para o loop).
+3. **`FUN_140cbc250`**: criava JobLists/worker threads reais e travava; skip
+   headless `[headless] skip FUN_140cbc250 job lists/threads`.
+4. **`TES::ShowLoadingMenu` / `HideLoadingMenu`** (`FUN_1400fb180`,
+   `FUN_1400fb360`, Scaleform/UI): crash PC=4/8 com subsistemas de UI ausentes;
+   skips headless.
+5. **Window singleton `FUN_14292d0e0`**: era stub weak e o init chamava
+   `Setup/IsReady` virtual em NULL (crash PC=8). Override com objeto fake
+   (vptr + vtable de 6 slots em memória mutável; `Setup` loga, `IsReady=true`).
+6. **M6 shutdown**: `Main::Shutdown` real ainda referencia subsistemas de
+   render/stubs e crashava PC=4; em headless triage `f4_bridge_shutdown` agora
+   loga skip e sai limpo (M6 rc=0).
+
+## 3. Resultado final no Eden headless (16:04:58, flag full_init/all_ctors)
+
+Log: `build-local/boot/verify/boot_full_init_20261225.log` (8.586 linhas).
+
+```
+M0 entry
+M1 CRT initterm done: xi_called=4 xc_called=18162 xc_skipped=6473 all_ctors=1
+M2 WinMain enter (FUN_140d35930)
+M3 init enter (FUN_140d360a0)
+... M3a / M3b / M3b4 / M3d / M3e ...
+[M3g] window ready / startup commands
+M3 init body reached return true
+M4 init returned 0x01 (OK)
+M5 loop enter (FUN_140d36d50), limit=100
+M5 FUN_140d36d50 iter=1/100 ... iter=100/100
+M5 loop done (100 iterations)
+M6 shutdown skipped in headless triage (clean exit to Eden)
+M6 WinMain returned rc=0; clean exit to Eden
+```
+
+- 100 iterações contíguas; nenhum `ExceptionRaised` no log do Eden.
+- Pico do scope: **~4,0 GiB, swap 0**; tempo total ~35 s.
+- O bloco M3f (Main_InitGameData/ESM/BA2) ainda é pulado porque as strings
+  `DAT_14378e8b8/8d0/8e8/900` apontam para string vazia no blob atual; e o
+  render real (D3D11/Vulkan) e subsistemas de UI/scene graph/jobs estão em
+  skips headless.
+
+## 4. Artefatos e próximo passo (Switch/DBI)
+
+- `build-local/boot/f4boot.elf` / `f4boot.nro` (link 16:04:58, rc=0).
+- NSP do boot headless: `dist/fo4_boot.nsp` (49.581.784 B,
+  sha256 `5347cf8b12a2b0e9b1ac9e51f0ff0f6d899f6ac64fd951499a9e6ab1fe0397f9`),
+  title ID `0100000000ff4000`, NSO 49.414.440 B gerado por `elf2nso`, NPDM/
+  NACP/ícone do fo4shell, sem RomFS. Cópia em
+  `HDBACKUP/diamondnx-storage/boot/f4boot.nsp`.
+- Para testar no Switch: ativar **DBI MTP Responder** (console hoje está só
+  HID `057e:2000`; MTP exige `057e:201d`), enviar o NSP para `/switch/` e,
+  se quiser full_init/all_ctors, criar os arquivos-vazio
+  `/switch/f4data/f4boot_full_init` e `/switch/f4data/f4boot_all_ctors`.
+  O log esperado no SD é `sdmc:/switch/f4data/boot.log` (mesmos marcos M0–M5).
+- Próximos bloqueios reais para jogar: M3c/M3f (FileFinder/ESM/BA2 com Data),
+  render D3D11→pal real/Vulkan NVK e retirar os skips headless gradualmente.
+
+## 5. Primeiro slice do renderer real (Vulkan NVK) — 25/12 16:28
+
+- `build-local/arm64-port/renderer/vk_clear.cpp`: probe isolado Vulkan 1.3
+  loaderless (NVK) + `VkViSurfaceNN` cria swapchain 1280x720 e limpa 180
+  frames; rodou no Eden headless com `presented=180` sem crash (log de
+  referência: `/tmp/opencode/eden_vk_clear.log`).
+- `build-local/arm64-port/renderer/f4_vk_renderer.cpp`: módulo integrado ao
+  f4boot (`f4vk_init`/`f4vk_frame`/`f4vk_shutdown`), com o mesmo bootstrap de
+  engines NVK do Megaton (`--wrap=nvGpuChannelCreate/AppendEntry`) e chamadas
+  `nvInitialize()`/`appletInitialize()` (antes o `__libc_init_array` custom
+  pulava essas inicializacoes).
+- `f4boot` agora compila/linka `libvulkan.a` (NVK, copiado do container
+  `fo3-switch-dev` para `tools-local/devkitpro/portlibs/switch/lib`), `-lzstd
+  -lexpat -lz`, `-Wl,--wrap=...`; `build.sh` gera `f4_vk_renderer.o`.
+- `f4_heap.cpp`: corrigido bug real de `memalign` (tratava payload como
+  header; gerava `invalid free` e fazia `vkCreateDevice` retornar -2). Com o
+  fix o NVK cria device; heap `__nx_heap_size` reduzido para 2 GiB para
+  liberar espaco ao NVK (~3,0 GiB de pico no Eden, 0 swap).
+- M3b4 FileStreamer/FileFinder thread init ficou em skip headless (o thread
+  start `FUN_141b15bd0` batia em alias para `Operation::FUN_141b15bd0` e
+  crashava PC=0; sem o streamer o boot chega ao loop).
+- Resultado no Eden (`boot_vk_clear_20261225.log`): M0–M3g/M4 OK; no inicio
+  do M5 `f4vk_init rc=0`, device `NVIDIA Tegra X1 (GM20B) (NVK GM20B)`,
+  swapchain 1280x720/3 imagens, **100 frames de clear animado** (`frame=1..3`,
+  `frame=100 OK`), `vk shutdown frames=100`, M5 100/100 e M6 rc=0.
+- Ainda **nao e o jogo/menu**: o PAL D3D11 continua fake/headless; Main,
+  scene graph, UI, jobs e M3f/Data/BA2 seguem em stubs/skips. O proximo
+  passo e o PAL D3D11 real (buffers/texturas/shaders DXBC TPF -> SPIR-V via
+  `libvkd3d-shader.a`) consumindo o ring e desenhando no swapchain NVK.
+
+### Artefato para o Switch (nao enviado ainda)
+- `dist/fo4_boot.nsp` (53.843.672 B, sha256
+  `d1c0442422687673be194fe9d4fabded39dc0fad030a05a94dcb1c1292f8efee`),
+  com o clear Vulkan integrado, enviado para `/switch/fo4_boot.nsp` via DBI
+  MTP em 25/12 16:33 (-03:00). Ultimo boot Eden com 0 `ExceptionRaised`
+  (`build-local/boot/verify/boot_vk_clear_20261225.log`); skip adicional de
+  `FUN_140d53350` (InitGameDataThread) e `FUN_140cec960` (SaveLoadManager)
+  para nao disparar threads com vtable do blob sem Execute resolvido.
+
+## 6. Fix do crash no Switch real: `.rodata` com relocations no segmento RO
+
+- O NSP antigo crashava antes de M0 (sem `boot.log`) com Data Abort no
+  `__nx_dynamic` (relatório Atmosfera `01798225930_0100000000ff4000.log`,
+  16:12 local). Causa: os 25k `.o` do jogo foram compilados sem `-fPIC` e o
+  linker colocou 112.192 `R_AARCH64_RELATIVE` dentro de `.rodata`, que o
+  linker script padrão (`switch.ld`) põe no 2o segmento RO. No Eden funciona,
+  mas no Switch o loader mapeia esse segmento como somente-leitura e o
+  `__nx_dynamic` falha ao aplicar as relocacoes.
+- Criado `build-local/arm64-port/renderer/switch_f4.ld` (copia de `switch.ld`
+  com `.rodata` movida para o PHDR `data`) e `switch_f4.specs`; `build.sh` do
+  f4boot agora usa esse specs. Verificado: 0 relocs em `.text`, 0 no segmento
+  RO, todas em `.rwdata` (`.rodata` agora 0x666cf10 dentro do 3o LOAD RW).
+- NSP corrigido: `dist/fo4_boot.nsp` 53.845.208 B, sha256
+  `ae4dd9f54b0925abf497d2a35beca491a5bf8b3b272b09b532e77058e0b27fa4`,
+  enviado para `/switch/fo4_boot.nsp` em 16:39 (-03:00). Eden continua
+  passando (100 frames Vulkan, 0 `ExceptionRaised`; log
+  `build-local/boot/verify/boot_vk_clear_20261225.log`).
+
+## 7. Tentativas de ligar o renderer real (16:49-16:53)
+
+- `f4g_141d09da0.cpp` (BSGraphics::Renderer::Init real) foi normalizado e compilado
+  (correcoes locais: `DXGI_RATIONAL` struct, forward `DXGI_MODE_DESC`,
+  `CreateDirectoryA`). Mas o objeto puxa dezenas de dependencias sem definicao
+  (InitWindows/InitD3D/InitOcclusionQueries, BSD3DResourceCreator, pools do
+  SmallBlockAllocator, DAT_ de diversos subsistemas), entao o link falha; o
+  experimento foi revertido.
+- Promover os `.o` em quarentena de JobSystem/Window/FileFinder
+  (`f4blk_141b50000_0_o2`, `f4blk_142920000_d_o2`, `f4blk_141b40000_e_o2`)
+  tambem quebra o link por conflito de definicoes; revertido.
+- Estado atual restaurado: link OK, boot Eden com 100 frames Vulkan e 0
+  `ExceptionRaised`.
+
+### O que falta para jogar (bloqueios reais, em ordem)
+1. Cadeia `Main_InitRenderer -> Renderer::Init -> InitD3D/InitWindows` real
+   (unidades f4g_141d09da0/f4g_141d17e10 e dependentes) sobre o PAL D3D11.
+2. PAL D3D11 real sobre Vulkan NVK (device/context/swapchain, buffers,
+   texturas, views, states, shaders DXBC TPF -> SPIR-V, draws) consumindo o ring.
+3. `Main` real, scene graph, UI/Scaleform, JobSystem e o restante de M3f
+   (FileFinder/BA2/ESM) com `Data/` no SD.
+4. Resolver conflitos/quarentena de objetos e validar o boot no hardware.
+
+## 8. Iteracao de crash no hardware apos o fix do loader (25/12 17:00-17:42)
+
+- Com o NSP corrigido o app passou a iniciar no Switch (`boot.log` com M0/M1),
+  provando que o fix de `.rodata` resolveu o crash no `__nx_dynamic`.
+- Crash seguinte: `BSFixedString` ctor (`FUN_14299fe30`) -> `GetEntry<char>`
+  -> `AlignedLock::AcquireRead` com lock em `0x80000` (BucketTable nula; o
+  getter `FUN_141b42ef0` e stub weak). Relatorios
+  `01798230009/01798230971_0100000000ff4000.log`.
+- Tentativas: zerar os globais do pool no `boot_m0` (manteve o crash) e prover o
+  getter real (no Eden travou o internamento; revertido).
+- Estado aceito: skip headless do ctor estatico `FUN_14299fe30`; Eden continua
+  M0-M6 com Vulkan 100 frames e 0 `ExceptionRaised`.
+- NSP instalado no Switch: `dist/fo4_boot.nsp` 53.844.696 B, sha256
+  `0d57872481498ccc040af5777628ba340fdd20f41455bd008c13de7a735e58fb`.
+
+## 9. Hardware: xc10650 -> xc13505, FactoryInstance NULL (26/12)
+
+- Run anterior (build scatter/PAL real) chegou a `xc[13505]` (`gcc_init[454]`, `bAnimateClothOnDead`) e crashou com fault `0x620` em `FUN_140f3b520(Factory*, id)`: `FUN_140f2f870()` retorna NULL no hardware, `manager = 8`, leitura de `manager->registry` em `0x620`.
+- Correcao na copia normalizada `f4blk_140f30000_b_o2.cpp`: guarda de NULL em `FUN_140f2f870()` (loga `[fix] FactoryInstance NULL` uma vez e retorna `factory`); tambem neutralizada chamada direta de ctor recusada pelo GCC na mesma unidade.
+- Eden apos relink: guarda disparou, M0-M6, `M5 loop done (100)`, `M6 rc=0`, 0 `ExceptionRaised`.
+- NSP instalada no Switch: sha256 `555a14d9382ed680a6375facbea0602938d8481745434ff577d517fe624ce8de`.
+
+## 10. Hardware: xc13505 -> xc14550, SingletonArray NULL (26/12)
+
+- Build anterior chegou a `xc[14550]` e crashou em `RegisterStrafeTimer` com `owner=NULL` (fault `0x18` = `owner->storageSize`): `GetSingletonArray_141195790()` retorna nulo no hardware.
+- Guarda de NULL em `RegisterStrafeTimer` (copia em /tmp compilada para `boot/obj/f4blk_142ab0000_f_o2.o`): loga `[fix] SingletonArray NULL` uma vez e ignora o registro.
+- Eden apos relink: guarda disparou, M0-M6, `M5 loop done (100)`, `M6 rc=0`, 0 `ExceptionRaised`.
+- NSP instalada no Switch: sha256 conforme `dist/fo4_boot.nsp` atual (ver sha256sum).
+
+## 11. Hardware: RegisterOptimalRangeTimer NULL (26/12)
+
+- Apos as guardas de Strafe/BlackboardMember, o run seguinte registrou as duas e crashou na terceira funcao irma: `RegisterOptimalRangeTimer(owner=NULL)` em `InitMaintainOptimalRangeRestrictionTimer`, fault `0x18`.
+- A unidade `f4blk_142ab0000_f_o2.cpp` tem exatamente tres funcoes `Register*` com `owner->storageSize`; as tres agora tem guarda de NULL.
+- Eden apos relink: as tres guardas dispararam, M0-M6, `M5 loop done (100)`, `M6 rc=0`, 0 `ExceptionRaised`.
+- NSP instalada no Switch: sha256 `07ba8c66abfe69db2e6b12cf7181f6477f822e4ac0aacb933d4372eaff15706a`.
+
+## 12. Hardware: xc14550 -> xc14700, FactoryInstance NULL (1412083c0)
+
+- Run seguinte chegou a `xc[14700]` e crashou em `FUN_1412083c0` (mesmo padrao de `FUN_140f3b520`): `FUN_140f2f870()` NULL -> `manager=8` -> fault `0x620` em `manager->registry`.
+- Guarda de NULL adicionada em `FUN_1412083c0` na unidade `f4blk_141200000_8_o2` (copia em /tmp compilada para boot/obj).
+- Eden apos relink: guarda disparou, M0-M6, `M5 loop done (100)`, `M6 rc=0`, 0 `ExceptionRaised`.
+- NSP instalada no Switch: ver sha256sum de dist/fo4_boot.nsp.
+
+## 13. Hardware: xc14700 -> xc23273, MovementFactoryManager NULL (26/12)
+
+- Apos as tres guardas de SingletonArray, o run chegou a `xc[23273/24636]` e crashou em `InsertCreator` via `RegisterCreator`: `FUN_140f2f950()` NULL -> `table = 8` -> fault `0x320` em `table->buckets` (+792).
+- Guarda de NULL em `RegisterCreator` (unidade `f4blk_142b30000_9_o2`, copia /tmp compilada para boot/obj): loga `[fix] MovementFactoryManager NULL` uma vez e retorna antes do loop de insercao.
+- Eden apos relink: guarda disparou, M0-M6, `M5 loop done (100)`, `M6 rc=0`, 0 `ExceptionRaised`.
+- NSP instalada no Switch: sha256 `2914a6004d012aaaa1deda41d3752f2badc36eb3ea94d1b57166ce086682f636`.
+
+## 14. Hardware: xc23273 -> xc23316, FactoryInstance NULL (1424f6140)
+
+- Run seguinte chegou a `xc[23316/24636]` e crashou em `FUN_1424f6140`: mesmo padrao `FUN_140f2f870()` NULL, fault `0x620` em `manager->registry` (+1560).
+- Guarda de NULL adicionada em `f4blk_1424f0000_6_o2` (copia /tmp -> boot/obj).
+- Eden apos relink: guarda disparou, M0-M6, `M5 loop done (100)`, `M6 rc=0`, 0 `ExceptionRaised`.
+- NSP instalada: sha256 `dist/fo4_boot.nsp` (ver saida).
+
+## 15. Hardware: xc23316 -> xc23325, BSTFactoryManager NULL (142b3a100/142b3a8f0)
+
+- Run chegou a `xc[23325/24636]` e crashou em `InsertEntry`: `FUN_140f2f950()` (BSTFactoryManager&) NULL -> `table = 8` -> fault `0x320` em `table->entries` (+792).
+- Unidade `f4blk_142b30000_a_f4.cpp` tem 2 funcoes init que usam `FUN_140f2f950()` (142b3a100 TweenerArbiter e 142b3a8f0 PathManagerArbiter); ambas guardadas (copia /tmp -> boot/obj). As que usam `FUN_140282470()` sao thunk real e nao precisam.
+- Eden apos relink: guarda disparou 2x, M0-M6, `M5 loop done (100)`, `M6 rc=0`, 0 `ExceptionRaised`.
+- NSP instalada (sha256 em dist/fo4_boot.nsp).
+
+## 16. Hardware: xc23325 -> xc23459, FactoryInstance NULL (142535210/1425359f0) + vkd3d-shader.a
+
+- Run chegou a `xc[23459/24636]` e crashou em `FUN_142535210` (`manager->registry` fault `0x620`).
+- Aplicado o patch proativo gerado para `f4blk_142530000_5_o2` (guarda em todos os usos de `FUN_140f2f870()` da unidade: 142535210, 1425359f0 e os AutoRegisterFactory) -> boot/obj.
+- Eden: 0 excecoes, M0-M6, M5 (100), M6 rc=0. NSP instalada: sha256 `dc0a470b7ef20de50c06ac4d8d127a737e43ca8d4332762b36eff06104270c25`.
+- Subagente concluiu `libvkd3d-shader.a` Switch/AArch64 em /tmp/opencode/vkd3d_switch/ (resolve os 8 simbolos vkd3d do shader_dxbc.o; falta d3d11_ring.o no link).
+- Tela preta longa = esperado: M1 roda ~23k construtores antes de qualquer frame; nao ha render ate M5.
+
+## 17. Lote proativo de guardas Factory aplicado (20 unidades)
+
+- Subagente gerou patches para todos os call sites restantes de FUN_140f2f870()/FUN_140f2f950() em f4staging (20 unidades, 19 .o em /tmp/opencode/proactive_factory_guards).
+- Todos os 19 .o copiados para build-local/boot/obj, relink OK. 141200000_6_o2 segue sem compilar (erro pre-existente de ctor GCC, nao relacionado a guarda).
+- Eden: dezenas de guardas New NULL dispararam, M0-M6, M5 (100), M6 rc=0, 0 ExceptionRaised.
+- NSP instalada (sha256 em dist/fo4_boot.nsp).
+
+## 18. Hardware: xc23459 -> xc23483, BSTFactoryManager NULL em f4global (142b3c960/142b3cc10)
+
+- Run chegou a `xc[23483/24636]` e crashou em `InitMovementPostUpdateArbiterCreator_142b3c960` (f4global/f4g_142b3c960.cpp), mesmo padrao FUN_140f2f950() NULL -> fault 0x320.
+- O lote proativo anterior so varreu f4staging; em f4global havia 2 unidades com o mesmo getter: f4g_142b3c960 e f4g_142b3cc10. Ambas guardadas e compiladas para boot/obj.
+- Eden: guardas dispararam 2x, M0-M6, M5 (100), M6 rc=0, 0 ExceptionRaised. NSP instalada (sha256 em dist/fo4_boot.nsp).
+
+## 19. Hardware: xc23483 -> xc23988 (+505), MSVC vs libstdc++ string ABI em FUN_142b45a60
+
+- Run chegou a `xc[23988/24636]` (faltam ~648) e crashou em `FUN_142b45a60` (f4blk_142b40000_5_o2): o decomp usa layout MSVC de std::string (buffer[16],size,capacity) mas a chamada FUN_1402627d0 resolve para std::string::assign do libstdc++ (layout diferente); no hardware escreveu em 0x3afa900 (texto RX) -> Data Abort.
+- Corrigido: FUN_142b45a60 (seed estatico de std::random_device) virou no-op com log "[fix] skip FUN_142b45a60 (MSVC string ABI)". Eden: M0-M6 ok, 0 excecoes. NSP instalada (sha256 em dist/fo4_boot.nsp).

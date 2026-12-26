@@ -1,0 +1,24 @@
+# Build artifacts and local toolchains (huge / machine-specific)
+build-local/
+tools-local/
+dist/
+hacbrewpack_backup/
+sdmc:/
+local/
+
+# Decompiled game code and upstream base (not redistributed)
+f4_decomp/
+megaton/
+
+# Built Switch artifacts inside tracked source dirs
+*.nsp
+*.nro
+*.nso
+*.elf
+*.nacp
+*.npdm
+*.map
+*.o
+*.a
+port/switch/fo4shell/build/
+port/switch/fo4shell/romfs/
