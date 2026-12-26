@@ -374,3 +374,12 @@ M6 WinMain returned rc=0; clean exit to Eden
 - Crash seguinte em FUN_140d3ef60/TraverseNameTextList: DAT_145c05fe8 (ArchiveManager) NULL -> AddName em NULL+0x1dd0; guarda adicionada em f4blk_141b70000_3_f4.o. Preflight archmgr_check2 PASS.
 - Preflight isolado (tools/eden_preflight.sh) serializado por flock; corrigido deadlock de lock aninhado separando eden_internal.lock do eden_heavy.lock dos chamadores.
 - NSP atual: 0e517733... (nao instalado? instalado sim rc=0). Subagentes ativos: ESM/BA2 instrumentado e PAL/Renderer runtime, ambos sob flock+systemd-run (4G/6G/150%).
+
+## 35. M3 completo no hardware + Renderer::Init global real/PAL NVK + swapchain -3 corrigido
+
+- Hardware 01798318756: M3 init body reached return true; M4 init returned 0x01 (OK); M5 loop enter iter=1/100; InitGameDataThread iniciou (pal_thread_trampoline); crash M5 frame 1 em DrawWorld::QGeometryListCullingProcess()->ClearSunQueries() NULL (fault 0x68); guarda no loop (cull NULL + DAT_145a59238 NULL).
+- BGSMoviePlayer ctor: FUN_141ac9a70() (UnkRenderSettings) NULL -> guarda Initialize(false).
+- UIMessageQueue::AddMessage (f4m_14204cb90) this NULL -> guarda; SetFogProperty slot NULL -> guarda FUN_1427d61b0/61d0; BSMaterialManager Create invalido -> guarda svcQueryMemory (f4_ptr_writable) no override f4_bsmat_register; ArchiveManager PATH (DAT_145c05fe8) NULL -> guarda; BSSpinLock::Lock <0x10000; FAMILIA InitSDM (7 unidades).
+- Renderer real: renderer_init_bridge (Init global real + aliases + contexto default DAT_1461ddc68) + missing_renderer_globals; InitD3D cria DXGIFactory/D3D11CreateDeviceAndSwapChain via PAL (hr=0) e armazena pDevice/pContext/pSwapChain em RendererData (+72/+80/+120); swapchain -3 corrigido adiando f4vk_init() para M5 pos-consoleExit; Eden: swapchain 1280x720 images=3 fmt=37, init OK, frame 100 OK, M4/M5/M6 PASS.
+- Preflight isolado com flock/eden_internal.lock; 3 subagentes ativos (Renderer runtime / ESM-BA2 / M3f-M3g UI) em deepseek-v4.1-flash; watcher iceman em tools/check_iceman_available.sh.
+- NSP atual empacotado c00c77c3... (nao instalado por kmtpd indisponivel); ultimo instalado d2854dc6.
