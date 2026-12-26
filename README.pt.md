@@ -31,12 +31,12 @@ continuar o M3 real e a integração do renderer.
 | M2 - `WinMain` | 100% | `WinMain` real executa no hardware |
 | M3a/M3b - init do jogo (`FUN_140d360a0`) | 60-65% | Passa COM, paths, `SHGetFolderPathA`, SDM/Archive2, SDirectory2, TexDB (hardening de NULL); FileFinder + `_AddPath("DATA")`; `db30/da70` ativos; Main ctor real, grafo de cena real direct, Show/HideLoadingMenu reais com guardas estreitas; input/ControlMap e hk allocators reais; ainda com skips em threads/jobs reais, `BSSystemUtility`, FileStreamer, SaveLoadManager, `InitGameDataThread` |
 | M3c-M3g / M4 / laço principal | 30-35% | Em Eden chega ao M4/M5 com 100 iterações; hardware chegou ao M3b3 (após `1401d6af0`) e avança |
-| `Renderer::Init` real (BSGraphics) | 70% | Closure com 1.664 / 1.834 unidades compilando (91%), recompilada PIE; link de teste conservador link-clean com 65 defsyms/aliases + stubs e passa FULL_INIT_FORCE no Eden; `Main_InitRenderer` (`FUN_140d42310`) ainda é stub weak (sem corpo decompilado), faltam 5 símbolos sem definição + 53 stubs arriscados (+ auditar 71) runtime-safe |
+| `Renderer::Init` real (BSGraphics) | 85% | Closure com 1.664 / 1.834 unidades compilando (91%), recompilada PIE; link de teste conservador link-clean com 65 defsyms/aliases + stubs e passa FULL_INIT_FORCE no Eden; `Main_InitRenderer` (`FUN_140d42310`) ainda é stub weak (sem corpo decompilado), faltam 5 símbolos sem definição + 53 stubs arriscados (+ auditar 71) runtime-safe |
 | PAL D3D11 + shaders Vulkan | 80% | PAL real, ring, tradutor DXBC -> SPIR-V, `libvkd3d-shader.a`, `VkShaderModule`, `VkPipeline`, VB/IB, `vkCmdDraw*`, descriptor sets, `VkImage`/`VkSampler`/SRV/CB/sampler em staging pronto para promover; faltam depth/stencil, formatos de render target e o jogo chamar o PAL |
 | Dados do jogo (`Data/`, BA2, ESM) | 15% | Caminho FileFinder/`DATA`/Archive2 registrando; `Data/` (~36 GB) ainda não está no SD e BA2/ESM ainda não carregam conteúdo real |
 | UI / Scaleform / loading menu | 20-25% | Show/HideLoadingMenu reais com guardas estreitas integrados; variante Eden passa M3f/M3g até M6; menus Scaleform completos ainda precisam de stubs MSVC-ABI-safe |
 | Input / áudio / Havok / save / start cell | 15% | Input/ControlMap e allocators Havok headless reais; jobs cooperativos passam em variante Eden; áudio, save e start cell ainda stubs |
-| **Total até boot no menu** | **30-35%** | Esqueleto de boot de pé, M3a/M3b avançando; faltam renderer linkado, dados e UI completa |
+| **Total até boot no menu** | **40-45%** | Esqueleto de boot de pé, M3a/M3b avançando; faltam renderer linkado, dados e UI completa |
 | **Total até jogável** | **12-15%** | Depois do menu ainda vêm célula inicial, física, áudio, save e caça a crashes de lógica/ABI |
 
 ---

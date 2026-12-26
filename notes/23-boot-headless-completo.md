@@ -352,3 +352,11 @@ M6 WinMain returned rc=0; clean exit to Eden
 - tools-local/eden_preflight.sh (e tools/eden_preflight.sh): roda Eden com HOME/sdmc isolados por execucao, flags FULL_INIT=1 ALL_CTORS=1, valida marcadores M1..M6/M3c, zero ExceptionRaised/Fatal/unhandled; baseline passou em main_check_144707 e vktex_check.
 - Integrados no boot principal: Vulkan texturas/samplers/descriptors (d3d11_state/ring/shader_dxbc/d3d11_vk_pal/f4_vk_renderer atualizados), loading menu real (f4_ui_loading_guards.o), BGS TerrainVisibility guard, jobs cooperativos (f4_jobs_coop.o substitui f4blk_140cb0000_c_f4.o; jobs_coop_stubs.o; guarda FUN_140d3ce10 no 6_o2).
 - Preflight jobs_vk_check: PASS (13 marcadores, M4 OK, M5 100, M6 rc=0, 0 excecoes). NSP instalada sha256 98407207...f633f.
+
+## 32. Renderer::Init real integrado ao boot principal + guardas InitSDM + BSSpinLock
+
+- Ponte Main_InitRenderer: f4blk_140d40000_2_o2_bridge.cpp exporta _ZN13f4m_140d360a013FUN_140d42310EPPv -> Main_InitRenderer real; integrada ao build.sh antes de @obj_list.
+- Closure conservadora integrada ao boot principal: renderer_closure_conservative.txt (1248 objs; removido f4blk_142a60000_c_f5 duplicado para mapa de xc ficar 472/472), 35 defsyms (link/renderer_defsyms.txt), missing_bss_stub.o e noop_undef_stubs.o (link-only; 5 simbolos sem def + 124 stubs ainda nao runtime-safe).
+- Eden preflight bridge_main_check: PASS (13 marcadores, 0 excecoes) com logs [RBRIDGE] Main_InitRenderer ENTER, before/after Renderer::Init, Begin/End, EXIT; M4 OK, M5 100, M6 rc=0.
+- Varredura InitSDM: 7 objetos integrados (f4blk_1401d0000_6_f4, f4blk_1401d0000_5_o2, f4blk_140350000_d_o2, f4blk_1407a0000_f_o2, f4blk_1407b0000_8_o2, f4blk_141c90000_c_f4, f4blk_1427b0000_6_f4) + guarda BSSpinLock::Lock < 0x10000 (f4blk_140020000_4_o2) para crash hardware do lock 0x18 (MenuTopicManager). Preflight guard_sweep_check PASS.
+- NSP com renderer real empacotado: sha256 467d6ee8... (Switch em modo normal, instalacao pendente).

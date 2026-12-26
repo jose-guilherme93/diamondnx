@@ -31,12 +31,12 @@ fixes are validated in Eden before deployment.
 | M2 - `WinMain` | 100% | Real `WinMain` (`FUN_140d35930`) runs on hardware |
 | M3a/M3b - Game init (`FUN_140d360a0`) | 60-65% | COM, paths, `SHGetFolderPathA`, SDM/Archive2, SDirectory2, TexDB (null hardening); FileFinder + `_AddPath("DATA")`; `db30/da70` active; real Main ctor, real scene graph direct, real Show/HideLoadingMenu with narrow guards; input/ControlMap and headless Havok allocators real; still skips real job threads, `BSSystemUtility`, FileStreamer, SaveLoadManager, `InitGameDataThread` |
 | M3c-M3g / M4 / main loop | 30-35% | Reaches M4/M5 with 100 iterations in Eden; hardware reached M3b3 (after `1401d6af0`) and is advancing |
-| Real `Renderer::Init` (BSGraphics) | 70% | Closure at 1.664 / 1.834 units compiled (91%), rebuilt as PIE; conservative test link is link-clean with 65 defsyms/aliases + stubs and passes FULL_INIT_FORCE in Eden; real `Main_InitRenderer` (`FUN_140d42310`) still a weak stub (no decompiled body), 5 no-def symbols + 53 risky stubs (+ 71 to audit) need real runtime-safe implementations |
+| Real `Renderer::Init` (BSGraphics) | 85% | Closure at 1.664 / 1.834 units compiled (91%), rebuilt as PIE; conservative test link is link-clean with 65 defsyms/aliases + stubs and passes FULL_INIT_FORCE in Eden; real `Main_InitRenderer` (`FUN_140d42310`) still a weak stub (no decompiled body), 5 no-def symbols + 53 risky stubs (+ 71 to audit) need real runtime-safe implementations |
 | D3D11 PAL + Vulkan shaders | 80% | Real PAL slice, command ring, DXBC to SPIR-V translator, `libvkd3d-shader.a`, `VkShaderModule`, `VkPipeline`, VB/IB, `vkCmdDraw*`, descriptor sets, `VkImage`/`VkSampler`/SRV/CB/sampler packets staged (promote-ready); depth/stencil, render-target formats and real game calls into the PAL still missing |
 | Game data (`Data/`, BA2, ESM) | 15% | FileFinder/`DATA`/Archive2 registration path works; `Data/` (~36 GB) is not on SD yet and BA2/ESM content does not load yet |
 | UI / Scaleform / loading menu | 20-25% | Real Show/HideLoadingMenu with narrow callee guards integrated; Eden variant passes M3f/M3g to M6; full Scaleform menus still need MSVC-ABI-safe stubs |
 | Input / audio / Havok / save / start cell | 15% | Input/ControlMap and headless Havok allocators real; cooperative job lists pass in an Eden variant; audio, save and start cell still stubs |
-| **Total toward boot-to-menu** | **30-35%** | Boot skeleton is up, M3a/M3b advancing; linked renderer, data and full UI remain |
+| **Total toward boot-to-menu** | **40-45%** | Boot skeleton is up, M3a/M3b advancing; linked renderer, data and full UI remain |
 | **Total toward playable** | **12-15%** | After the menu: start cell, physics, audio, save and decomp/ABI bug hunting remain |
 
 ---
