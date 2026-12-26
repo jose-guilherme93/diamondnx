@@ -367,3 +367,10 @@ M6 WinMain returned rc=0; clean exit to Eden
 - BSThread: thread-proc real FUN_141b15bd0(void*) (chama vtable slot1 Run(this), limpa flag +0x48) em f4_bsthread_fix.o + alias f4m_140d360a0::FUN_140d53350 -> real Start; InitGameDataThread (53350) habilitado; f4_boot_log so imprime no console na thread principal (threadGetSelf guard) para evitar svcBreak em worker thread.
 - Closure runtime: 5 missing symbols substituidos (2 defsyms reais ExtraDataList::RemoveExtra/TES::IsInteriorBuffered + 3 dados inicializados seguros), 124 no-op stubs viraram shims semanticos seguros (renderer_runtime_shims.o); preflight PASS.
 - Preflights bsthread_main_check e runtime_safe_check PASS (13 marcadores, 0 excecoes). NSP instalado e77ccfc2...024c97.
+
+## 34. Avancos ate o NSP 0e517733 (ArchiveManager guard)
+
+- Hardware com Data/ui-crash (1.26GB) no SD: M3a/M3b/M3d passaram; Renderer::Init/Begin/End reais executaram; InitTextureUpdate guard; crash P0 em FUN_140d0cc00 (DAT_145a738d0 NULL) corrigido (guardas P0/P1: FUN_140d0cc00/cc80, FUN_141b20510, DAT_145aa4278, DAT_146593be8).
+- Crash seguinte em FUN_140d3ef60/TraverseNameTextList: DAT_145c05fe8 (ArchiveManager) NULL -> AddName em NULL+0x1dd0; guarda adicionada em f4blk_141b70000_3_f4.o. Preflight archmgr_check2 PASS.
+- Preflight isolado (tools/eden_preflight.sh) serializado por flock; corrigido deadlock de lock aninhado separando eden_internal.lock do eden_heavy.lock dos chamadores.
+- NSP atual: 0e517733... (nao instalado? instalado sim rc=0). Subagentes ativos: ESM/BA2 instrumentado e PAL/Renderer runtime, ambos sob flock+systemd-run (4G/6G/150%).
