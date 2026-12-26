@@ -29,15 +29,15 @@ continuar o M3 real e a integração do renderer.
 | M0 - harness/boot | 100% | M0-M6 rodando em Eden; heap, datablob, TLS e `BSStringPool` resolvidos |
 | M1 - construtores | 100% | 24.636 / 24.636 executados no Switch real (6.473 pulados por design) |
 | M2 - `WinMain` | 100% | `WinMain` real executa no hardware |
-| M3a/M3b - init do jogo (`FUN_140d360a0`) | 50-60% | Passa COM, paths, `SHGetFolderPathA`, SDM/Archive2, SDirectory2, TexDB; FileFinder + `_AddPath("DATA")`; `db30/da70` ativos; input/ControlMap e hk allocators reais; ainda com skips em Main ctor real, grafo de cena, threads/jobs reais, `BSSystemUtility`, FileStreamer, SaveLoadManager, `InitGameDataThread`, loading menu real |
-| M3c-M3g / M4 / laço principal | 20-30% | Em Eden chega ao M4/M5 com 100 iterações; no hardware ainda não passou do M3a/TexDB |
-| `Renderer::Init` real (BSGraphics) | 65-70% | Closure com 1.664 / 1.834 unidades compilando (91%), recompilada PIE; link de teste conservador link-clean com 65 defsyms/aliases + stubs; faltam substituir 5 símbolos sem definição + 53 stubs arriscados (+ auditar 71) por implementações runtime-safe antes de promover |
-| PAL D3D11 + shaders Vulkan | 70% | PAL real, ring (com bug de commit corrigido), tradutor DXBC -> SPIR-V, `libvkd3d-shader.a`, consumidor de `VkShaderModule`, `VkPipeline` mínimo, buffers de vértice/índice e `vkCmdDraw*` integrados; faltam descritores/CB/SRV/samplers, texturas, depth/stencil, formatos de render target e o jogo chamar o PAL de verdade |
+| M3a/M3b - init do jogo (`FUN_140d360a0`) | 60-65% | Passa COM, paths, `SHGetFolderPathA`, SDM/Archive2, SDirectory2, TexDB (hardening de NULL); FileFinder + `_AddPath("DATA")`; `db30/da70` ativos; Main ctor real, grafo de cena real direct, Show/HideLoadingMenu reais com guardas estreitas; input/ControlMap e hk allocators reais; ainda com skips em threads/jobs reais, `BSSystemUtility`, FileStreamer, SaveLoadManager, `InitGameDataThread` |
+| M3c-M3g / M4 / laço principal | 30-35% | Em Eden chega ao M4/M5 com 100 iterações; hardware chegou ao M3b3 (após `1401d6af0`) e avança |
+| `Renderer::Init` real (BSGraphics) | 70% | Closure com 1.664 / 1.834 unidades compilando (91%), recompilada PIE; link de teste conservador link-clean com 65 defsyms/aliases + stubs e passa FULL_INIT_FORCE no Eden; `Main_InitRenderer` (`FUN_140d42310`) ainda é stub weak (sem corpo decompilado), faltam 5 símbolos sem definição + 53 stubs arriscados (+ auditar 71) runtime-safe |
+| PAL D3D11 + shaders Vulkan | 80% | PAL real, ring, tradutor DXBC -> SPIR-V, `libvkd3d-shader.a`, `VkShaderModule`, `VkPipeline`, VB/IB, `vkCmdDraw*`, descriptor sets, `VkImage`/`VkSampler`/SRV/CB/sampler em staging pronto para promover; faltam depth/stencil, formatos de render target e o jogo chamar o PAL |
 | Dados do jogo (`Data/`, BA2, ESM) | 15% | Caminho FileFinder/`DATA`/Archive2 registrando; `Data/` (~36 GB) ainda não está no SD e BA2/ESM ainda não carregam conteúdo real |
-| UI / Scaleform / loading menu | 10-15% | Loading menu mínimo com depth/counters; variante Eden prova que o `ShowLoadingMenu` real roda com guardas estreitas nos callees; Scaleform real tende a precisar de stubs seguros para ABI MSVC |
+| UI / Scaleform / loading menu | 20-25% | Show/HideLoadingMenu reais com guardas estreitas integrados; variante Eden passa M3f/M3g até M6; menus Scaleform completos ainda precisam de stubs MSVC-ABI-safe |
 | Input / áudio / Havok / save / start cell | 15% | Input/ControlMap e allocators Havok headless reais; jobs cooperativos passam em variante Eden; áudio, save e start cell ainda stubs |
-| **Total até boot no menu** | **25-30%** | Esqueleto de boot de pé, mas faltam M3 real, renderer linkado, dados e UI |
-| **Total até jogável** | **10-15%** | Depois do menu ainda vêm célula inicial, física, áudio, save e caça a crashes de lógica/ABI |
+| **Total até boot no menu** | **30-35%** | Esqueleto de boot de pé, M3a/M3b avançando; faltam renderer linkado, dados e UI completa |
+| **Total até jogável** | **12-15%** | Depois do menu ainda vêm célula inicial, física, áudio, save e caça a crashes de lógica/ABI |
 
 ---
 
@@ -91,6 +91,7 @@ continuar o M3 real e a integração do renderer.
 
 | Caminho | Conteúdo |
 | --- | --- |
+| `tools/` | Ferramentas auxiliares (ex.: `stage_fo4_sd.py` para copiar `Data/` para o SD) |
 | `notes/` | Diário técnico do port: inventário, orçamento de memória, threading, PAL, boot headless, renders, relatórios |
 | `port/switch/fo4shell/` | App homebrew Switch: fonte, `Makefile`, NPDM/NACP, ícone |
 | `README.md` | Estado atual, feito, faltando e marcos |

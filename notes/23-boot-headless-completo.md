@@ -268,3 +268,81 @@ M6 WinMain returned rc=0; clean exit to Eden
 
 - Run chegou a `xc[23988/24636]` (faltam ~648) e crashou em `FUN_142b45a60` (f4blk_142b40000_5_o2): o decomp usa layout MSVC de std::string (buffer[16],size,capacity) mas a chamada FUN_1402627d0 resolve para std::string::assign do libstdc++ (layout diferente); no hardware escreveu em 0x3afa900 (texto RX) -> Data Abort.
 - Corrigido: FUN_142b45a60 (seed estatico de std::random_device) virou no-op com log "[fix] skip FUN_142b45a60 (MSVC string ABI)". Eden: M0-M6 ok, 0 excecoes. NSP instalada (sha256 em dist/fo4_boot.nsp).
+
+## 20. PAL D3D11 real + ring + DXBC->SPIR-V + consumidor VK integrados no link
+
+- Promovidos para build-local/arm64-port/pal: d3d11_state.h, d3d11_vk_pal.cpp/.h, d3d11_ring.cpp (auto-init ring 1 MiB), shader_dxbc.cpp/.h; renderer/f4_vk_renderer.cpp com consumo de PAL_OP_CREATE_SHADER (vkCreateShaderModule) e PAL_OP_SET_SHADER (bound ids por stage).
+- build.sh: compila f4_vk_renderer com -I build-local/arm64-port/pal; adiciona build-local/boot/pal/d3d11_ring.o e shader_dxbc.o; linka build-local/arm64-port/vkd3d/libvkd3d-shader.a.
+- build-local/boot/pal/d3d11_vk_pal.o copiado para pal_d3d11_real.o (backup do antigo em /tmp/opencode/backup_pre_palvk).
+- Eden apos relink: M0-M6, M5 Vulkan init OK, 100 frames (clear), shutdown, 0 ExceptionRaised.
+- Subagente de construtores futuros: restantes 987 ctors (de 23484..24635, 165 skip) estao em 3 unidades f_o2 (f4blk_142b30000_f, 142b40000_f, 142b50000_f); nenhum call site de weak getter retornando NULL encontrado nelas.
+- NSP instalada (sha256 em dist/fo4_boot.nsp).
+
+## 21. Hardware: M1 COMPLETO (24636/24636) -> M2/M3a; SHGetFolderPathA real
+
+- Run chegou a `xc[24635/24636]` (ultimo), `M1 CRT initterm done`, `M2 WinMain`, `M3 init enter`, `M3a COM+paths+FindWindowA`.
+- Crash em `FUN_140d3ec60` (f4blk_140d30000_e_o2): `SHGetFolderPathA` era stub que nao escrevia em pluzPath; string na pilha ficava lixo -> `strcat_s`/`CreateDirectoryA` -> Data Abort em hash_name.
+- Implementado SHGetFolderPathA real em build-local/boot/pal/pal_core.cpp (retorna sdmc:/switch/f4data/Users/user/... conforme CSIDL; removido de pal_stub_list.h). Rebuild pal_core.o via build_core.sh, relink OK.
+- Eden: M0-M6, M5 100 frames, 0 ExceptionRaised. NSP instalada (sha256 em dist/fo4_boot.nsp).
+- Tambem integrado: PAL D3D11 real + ring + DXBC + vkd3d-shader + consumidor VK (secao 20). Repo GitHub criado: jose-guilherme93/diamondnx (WIP, sem releases).
+
+## 22. FileFinder/DATA path: shims de arquivo + M3b4 datapath (FileFinder singleton + _AddPath DATA)
+
+- Integrado build-local/arm64-port/pal/pal_file_shims.cpp (GetFullPathNameA, GetFileType, GetDiskFreeSpaceA/ExW, GetTempPathA/W, GetLogicalDrives, PathFileExistsA/W, MoveFileExA/W, CopyFileW) -> boot/pal/pal_file_shims.o no LINK_OBJS.
+- M3b4: mantido skip de Streamer::Enable (threads), mas habilitado FileFinder singleton (FUN_141b4ec90) e _AddPath("DATA") (FUN_141b4f7d0) no f4blk_140d30000_6_o2.o (fonte /tmp/opencode/data_work/f4blk_140d30000_6_o2.data-path.cpp).
+- Eden: "[datapath] FileFinder singleton constructed", M3 e M4 OK, M5 100, M6 rc=0, 0 excecoes. NSP instalada (sha256 em dist/fo4_boot.nsp).
+- Relatorio de gaps em /tmp/opencode/data_work/REPORT.md; data_root mapeia Data\* para sdmc:/switch/f4data/Data/*.
+
+## 23. Regressao xc[97] apos novos objetos: f4_xc_first_init desatualizado
+
+- Runs 01798297185/7199 crasheram em xc[97] (gcc_init[77]) dentro de __static_initialization_and_destruction_0; causa: adicionar d3d11_ring/shader_dxbc/pal_file_shims ao LINK_OBJS mudou a ordem do .init_array do ELF, mas f4_xc_skip.inc (f4_xc_first_init) ainda tinha indices do ELF antigo -> chamou _GLOBAL__sub_I da unidade errada.
+- Corrigido rodando build-local/boot/link/gen_xc_skip.py contra o ELF atual (472/472 mapeados, 6473 skip) e relinkando; verificada estabilidade (gerar 2x da o mesmo arquivo).
+- Cuidado futuro: sempre regenerar f4_xc_skip.inc apos adicionar/remover objetos com .init_array e relinkar de novo. Eden OK (M0-M6, 0 excecoes). NSP instalada (sha256 em dist/fo4_boot.nsp).
+
+## 24. M3a: set_error crash por TLS (tpidr_el0=0) no pal_core
+
+- Run 01798297756: M1 completo, M2, M3a, crash em set_error (CreateDirectoryA+0x58) escrevendo t_last_error via tpidr_el0; no harness tpidr_el0=0 -> fault 0x40. Antes ficava escondido porque SHGetFolderPathA stub crashava antes em hash_name.
+- Corrigido: remover __thread de t_last_error e t_current_thread em pal_core.cpp (single-thread por enquanto). Rebuild pal_core.o, relink, f4_xc_skip estavel. Eden OK (M0-M6, 0 excecoes). NSP instalada (sha256 em dist/fo4_boot.nsp).
+
+## 25. Data path step1 integrado: db30/da70/caee50 habilitados
+
+- Aplicado /tmp/opencode/data_work2/f4_cb_overrides.data_path_step1.cpp (remove overrides skip de FUN_141b7db30/141b7da70/FUN_141caee50; InitGameDataThread segue skip).
+- Eden: RegisterArchive2List roda (3ef60 after 141b7d9d0), M3/M4 OK, M5 100, M6 rc=0, 0 excecoes.
+- Observacao: log M3c ainda "SKIP: DAT_145be8060 is null" (FUN_141b4ec90 nao publica o global nesse caminho); FileFinder/_AddPath precisa de ajuste posterior.
+- NSP instalada (sha256 em dist/fo4_boot.nsp). Step2 (InitGameDataThread) em /tmp/opencode/data_work2/ fica para depois.
+
+## 26. M3 safe dropins (Main vptr, Window 24-slot, LoadingMenu) + caee50 re-skip
+
+- Integrados em f4_cb_overrides.cpp: Main ctor com vtable Itanium segura (memset 0x268 + vptr), fake Window 24 slots com log de Setup, Show/HideLoadingMenu minimos com depth/counters. LoadingMenu real (sem stub) ainda bloqueado por singletons UI/Scaleform.
+- Data step1: db30/da70 reais; caee50 (dtor/thread do TextureStreamer Manager) causou HANG no Eden -> re-skip mantido.
+- Eden: M3 completo, M4 OK, M5 100 frames, M6 rc=0, 0 excecoes. NSP pronta dist/fo4_boot.nsp sha256 f5c6d173... (Switch em modo normal 057e:2000, instalacao pendente).
+- Subagentes rodando: renderer closure PIE+link, Eden full-M3 triage. Concluidos: M3 real, dados, UI, subsistemas.
+
+## 27. M3a TexDB ReplicateAt: BSReadWriteLock NULL/invalido (world->collision NULL)
+
+- Run 01798299604: M3a avancou ate TexDB InitNullTextures -> ReplicateAt -> FUN_141b71750; physics world DAT_145c05ff0 NULL -> world->collision NULL -> LockForWrite((void*)0x1c58) -> fault 0x1c60.
+- Corrigido em f4blk_141b70000_1_o2.cpp (guarda world/collision NULL em FUN_141b71700 e FUN_141b71750) e guarda de ponteiro invalido (<0x10000) em BSReadWriteLock::LockForWrite (f4blk_141b10000_0_o2).
+- Eden: guarda disparou, M4 OK, M5 100, M6 rc=0, 0 excecoes. NSP instalada (sha256 em dist/fo4_boot.nsp).
+
+## 28. FileFinder/_AddPath: stubs fracos das callsites 6_o2 substituidos por f4_filefinder_fix.o
+
+- Causa do DAT_145be8060 NULL: chamadas do 6_o2 usam simbolos mangled proprios (_ZN13f4m_140d360a013FUN_141b4ec90EPvS0_ii / _ZN13f4m_140d360a013FUN_141b4f7d0EPvPKc) que eram stubs weak no boot_stubs.s.
+- Integrado build-local/boot/pal/f4_filefinder_fix.o (fonte em arm64-port/pal): publica DAT_145be8060, zera 0x18 do singleton, e _AddPath encaminha para o real FileFinder::_AddPath (f4blk_141b40000_f_f4.o).
+- Eden: "[datapath-fix] FileFinder singleton published", "[M3c] calling _AddPath DATA", "_AddPath forwarding: 'DATA'", "_AddPath done", M4 OK, M5 100, M6 rc=0, 0 excecoes. f4_xc_skip estavel. NSP instalada (sha256 em dist/fo4_boot.nsp).
+
+## 29. Main ctor real + Archive2/TexDB hardening + grafo de cena direct
+
+- Main ctor real (main_ctor_real_dropin.o): executa o fluxo decompilado de Main::Main(HWND,HINSTANCE) com stubs null-safe de mangled exato para dependencias (ScrapHeap sem VirtualAlloc, DrawWorld::Init, TaskQueueInterface, SetThreadName, Main_AudioInit, audio InitSDMs, Footstep/Impact, TLS/globais). Substitui o stub anterior no f4_cb_overrides.cpp. Eden: M0-M6 limpo, sem marcador antigo.
+- Archive2/TexDB (M3a InitNullTextures/ReplicateAt): guardas em FUN_141b71700/71750 (world/collision NULL), FUN_141b72000 (cursor/owner < 0x10000), FUN_141b71ed0 (manager NULL), FUN_141b71f00 (pIndex NULL), FUN_141b762c0/6260 (ptr invalido), ResourceTree::FUN_141b77a90 (this invalido), FUN_141b77930 (object invalido), BSSkill/BGS? BSReadWriteLock::LockForWrite/LockForRead/LockForReadAndWrite/UnlockWrite (ptr < 0x10000). Todos com log one-shot.
+- Grafo de cena: sg_direct.o substitui FUN_140d37db0 sem dispatch por vtables MSVC-stub; constroi NiNode manualmente (heap+zero+array), ShadowSceneNode vira NiNode simples, SetCameraFOV stub, SetCameraScene fix2 raw offsets; UpdateWorldData e AttachChild por vtable pulados. scene_graph unskipped no boot principal. Eden: todos os [sgd] step1..14 + done, M4 OK, M5 100, M6 rc=0, 0 excecoes.
+- Crash 1407cbd30 (BGSTerrainVisibilityDataDB::InitSDM): DAT_145a545b8 NULL porque FUN_1407cd060 e stub weak -> guarda "singleton NULL: InitSDM ignorado" em f4blk_1407c0000_b_f4.
+- Frequencia de crash: logs quiet no boot_entry.cpp (f4_boot_log forte) + consoleInit/consoleUpdate na tela; flag f4boot_verbose reativa log completo. Boot em hardware avancou ate M3b3 L (after 1401d6af0) com ~430 linhas de log.
+
+## 30. Loading menu real (narrow guards) + run do renderer closure + Vulkan texturas
+
+- UI: Show/HideLoadingMenu reais (f4blk_1400f0000_b_o2 / b_f4) com f4_ui_loading_guards.o (guardas estreitas em callees UI/fader/ImageSpace/UIMessageQueue/InterfaceStrings etc). Variante main-link match no Eden: Show/Hide reais executam, M3f/M3g, M4 OK, M5 100, M6 rc=0, 0 excecoes. Integrado ao boot principal (build.sh compila f4_ui_loading_guards.cpp).
+- Renderer closure: 1664/1664 objetos recompilados PIE (rebuild_pie.py); perfil conservador (boot + 1249 objetos so da closure + 35 defsyms + stubs) link-clean; variante FULL_INIT_FORCE no Eden limpa. Bloqueio real: FUN_140d42310 (Main_InitRenderer) e stub weak sem fonte decompilada, entao BSGraphics::Renderer::Init (presente na closure) ainda nao e chamado; 5 simbolos sem def + 53 stubs arriscados (+71 a auditar) pendentes.
+- Vulkan descritores/texturas/samplers: ring/PAL/renderer estendidos com CREATE_SRV, CREATE_SAMPLER, SET_CONSTANT_BUFFERS, SET_SHADER_RESOURCES, SET_SAMPLERS; CreateTexture2D+upload, SRV, SamplerState, VkImage/VkImageView/VkSampler/VkDescriptorSet; shader_dxbc gera bindings deterministicos (bN->N, tN->32+N, sN->288+N) + blob de reflexao F4RB. Compilado ARM64 + host sanity packets OK. Promove-ready em /tmp/opencode/vk_tex_work/promote.
+- Jobs cooperativos: f4_jobs_coop.o + jobs_coop_stubs.o (sem threads) + guarda FUN_140d3ce10 -> Eden M4/M5/M6 limpo em variante main-link; nao promovido ainda.
+- Dados: stage_fo4_sd.py (tools/stage_fo4_sd.py no repo) para copiar Data/ (35.9 GB; modos minimal 848 MB, ui-crash 1.2 GB, boot-no-textures 4.1 GB, full). InitGameDataThread (53350) segue skipado: thread async crasha em Scaleform GFx::Stream::ReadU16 com PC contendo ASCII "InitGameDataThread" (corrupcao de objeto/ABI).
+- Preflight Eden + preditor estatico M3 em desenvolvimento para nao depender de rodadas manuais no Switch para crashes basicos.

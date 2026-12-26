@@ -29,15 +29,15 @@ fixes are validated in Eden before deployment.
 | M0 - Harness boot | 100% | Custom entry, mapped data blob, 2 GiB heap, `BSStringPool` fix |
 | M1 - Static constructors (CRT `__xc`) | 100% | 24.636 / 24.636 executed on hardware; 6.473 intentionally skipped by the harness |
 | M2 - `WinMain` | 100% | Real `WinMain` (`FUN_140d35930`) runs on hardware |
-| M3a/M3b - Game init (`FUN_140d360a0`) | 50-60% | COM, paths, `SHGetFolderPathA`, SDM/Archive2, SDirectory2, TexDB; FileFinder + `_AddPath("DATA")`; `db30/da70` active; input/ControlMap and headless Havok allocators real; still skips real Main ctor deps, scene graph, real job threads, `BSSystemUtility`, FileStreamer, SaveLoadManager, `InitGameDataThread`, real loading menu |
-| M3c-M3g / M4 / main loop | 20-30% | Reaches M4/M5 with 100 iterations in Eden; hardware has not passed M3a/TexDB yet |
-| Real `Renderer::Init` (BSGraphics) | 65-70% | Closure at 1.664 / 1.834 units compiled (91%), rebuilt as PIE; conservative test link is link-clean with 65 defsyms/aliases + stubs; 5 no-def symbols + 53 risky stubs (+ 71 to audit) still need real runtime-safe implementations before promotion |
-| D3D11 PAL + Vulkan shaders | 70% | Real PAL slice, command ring (with commit bug fixed), DXBC to SPIR-V translator, `libvkd3d-shader.a`, `VkShaderModule` consumer, minimal `VkPipeline`, vertex/index buffers and `vkCmdDraw*` integrated; descriptors/CB/SRV/samplers, textures, depth/stencil, render-target formats and real game calls into the PAL still missing |
+| M3a/M3b - Game init (`FUN_140d360a0`) | 60-65% | COM, paths, `SHGetFolderPathA`, SDM/Archive2, SDirectory2, TexDB (null hardening); FileFinder + `_AddPath("DATA")`; `db30/da70` active; real Main ctor, real scene graph direct, real Show/HideLoadingMenu with narrow guards; input/ControlMap and headless Havok allocators real; still skips real job threads, `BSSystemUtility`, FileStreamer, SaveLoadManager, `InitGameDataThread` |
+| M3c-M3g / M4 / main loop | 30-35% | Reaches M4/M5 with 100 iterations in Eden; hardware reached M3b3 (after `1401d6af0`) and is advancing |
+| Real `Renderer::Init` (BSGraphics) | 70% | Closure at 1.664 / 1.834 units compiled (91%), rebuilt as PIE; conservative test link is link-clean with 65 defsyms/aliases + stubs and passes FULL_INIT_FORCE in Eden; real `Main_InitRenderer` (`FUN_140d42310`) still a weak stub (no decompiled body), 5 no-def symbols + 53 risky stubs (+ 71 to audit) need real runtime-safe implementations |
+| D3D11 PAL + Vulkan shaders | 80% | Real PAL slice, command ring, DXBC to SPIR-V translator, `libvkd3d-shader.a`, `VkShaderModule`, `VkPipeline`, VB/IB, `vkCmdDraw*`, descriptor sets, `VkImage`/`VkSampler`/SRV/CB/sampler packets staged (promote-ready); depth/stencil, render-target formats and real game calls into the PAL still missing |
 | Game data (`Data/`, BA2, ESM) | 15% | FileFinder/`DATA`/Archive2 registration path works; `Data/` (~36 GB) is not on SD yet and BA2/ESM content does not load yet |
-| UI / Scaleform / loading menu | 10-15% | Minimal loading-menu depth/counters; Eden variant proves real ShowLoadingMenu runs with narrow callee guards; real Scaleform likely needs MSVC-ABI-safe stubs |
+| UI / Scaleform / loading menu | 20-25% | Real Show/HideLoadingMenu with narrow callee guards integrated; Eden variant passes M3f/M3g to M6; full Scaleform menus still need MSVC-ABI-safe stubs |
 | Input / audio / Havok / save / start cell | 15% | Input/ControlMap and headless Havok allocators real; cooperative job lists pass in an Eden variant; audio, save and start cell still stubs |
-| **Total toward boot-to-menu** | **25-30%** | Boot skeleton is up, but M3 real, linked renderer, data and UI remain |
-| **Total toward playable** | **10-15%** | After the menu: start cell, physics, audio, save and decomp/ABI bug hunting remain |
+| **Total toward boot-to-menu** | **30-35%** | Boot skeleton is up, M3a/M3b advancing; linked renderer, data and full UI remain |
+| **Total toward playable** | **12-15%** | After the menu: start cell, physics, audio, save and decomp/ABI bug hunting remain |
 
 ---
 
@@ -97,6 +97,7 @@ fixes are validated in Eden before deployment.
 | `CREDITS.md` | Named contributors of the Fallout 4 decompilation project |
 | `LICENSE` | CC0 1.0 Universal text |
 | `NOTICE.md` | What is CC0 vs. what belongs to Bethesda/ZeniMax and third parties |
+| `tools/` | Helper tools (e.g. `stage_fo4_sd.py` to copy game `Data/` to the SD card) |
 | `notes/` | Technical engineering notes (Portuguese): inventory, memory budget, threading, PAL, headless boot, renderer reports |
 | `port/switch/fo4shell/` | Switch homebrew shell: source, `Makefile`, NPDM/NACP, icon |
 | *(not versioned)* `f4_decomp/` | Decompiled Fallout 4 C++ source (kept local only) |
