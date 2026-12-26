@@ -250,8 +250,8 @@ maybe_build_variant() {
   mkdir -p "$(dirname "$blog")"
   set +e
   env UNSKIP="$UNSKIP" FULL_INIT_FORCE="$FULL_INIT_FORCE" VARIANT="$VARIANT" \
-    systemd-run --user --scope --quiet --unit="f4pf-build-$$-$(date +%s)" \
-    -p MemoryHigh=6G -p MemoryMax=8G -p MemorySwapMax=1G -p CPUQuota=200% -- \
+    flock /tmp/opencode/eden_heavy.lock systemd-run --user --scope --quiet --unit="f4pf-build-$$-$(date +%s)" \
+    -p MemoryHigh=4G -p MemoryMax=6G -p MemorySwapMax=1G -p CPUQuota=150% -- \
     bash "$TRIAGE_BUILD" "$VARIANT" >"$blog" 2>&1
   local brc=$?
   set -e
@@ -534,8 +534,8 @@ META
   local rc=0
   set +e
   if [ "$used_isolate" -eq 1 ]; then
-    systemd-run --user --scope --quiet --unit="$unit" \
-      -p MemoryHigh=6G -p MemoryMax=8G -p MemorySwapMax=1G -p CPUQuota=200% -- \
+    flock /tmp/opencode/eden_heavy.lock systemd-run --user --scope --quiet --unit="$unit" \
+      -p MemoryHigh=4G -p MemoryMax=6G -p MemorySwapMax=1G -p CPUQuota=150% -- \
       env F4_EDEN_ISOLATED=1 \
           HOME="$ihome" \
           XDG_CONFIG_HOME="$ihome/.config" \
@@ -546,8 +546,8 @@ META
       bash "$ROOT/tools-local/run_eden_headless.sh" "$nro" "$secs" "$capture"
     rc=$?
   else
-    systemd-run --user --scope --quiet --unit="$unit" \
-      -p MemoryHigh=6G -p MemoryMax=8G -p MemorySwapMax=1G -p CPUQuota=200% -- \
+    flock /tmp/opencode/eden_heavy.lock systemd-run --user --scope --quiet --unit="$unit" \
+      -p MemoryHigh=4G -p MemoryMax=6G -p MemorySwapMax=1G -p CPUQuota=150% -- \
       env F4_EDEN_ISOLATED=1 \
           EDEN_HOME="$eden_home" \
           DISPLAY="${DISPLAY:-:0}" \
