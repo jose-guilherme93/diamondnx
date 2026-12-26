@@ -34,7 +34,7 @@ continuar o M3 real e a integração do renderer.
 | `Renderer::Init` real (BSGraphics) | 🟡 | Closure com **1.664 / 1.834** unidades compilando; ainda não linkada no boot |
 | PAL D3D11 real | 🟡 | Integrada ao link: PAL real + ring + `shader_dxbc` + `libvkd3d-shader.a` |
 | Pipeline Vulkan de shaders | 🟡 | Consumidor de `PAL_OP_CREATE_SHADER`/`set_shader` integrado ao renderer; falta pipeline/bind/draw |
-| Dados do jogo (`Data/`, BA2, ESM) | ❌ | `Data/` (~36 GB) ainda não está no SD; FileFinder/BA2/ESM pulados |
+| Dados do jogo (`Data/`, BA2, ESM) | 🟡 | FileFinder singleton e `_AddPath("DATA")` habilitados, shims de arquivo no PAL; `Data/` (~36 GB) ainda não está no SD, BA2/ESM ainda não carregam |
 | UI / Scaleform / loading menu | ❌ | `ShowLoadingMenu` / `HideLoadingMenu` pulados |
 | Job system / threads | ❌ | `FUN_140cbc250` pulado no modo headless |
 | Grafo de cena (`FUN_140d37db0`) | ❌ | Pulado no modo headless |
@@ -69,7 +69,7 @@ Legenda: ✅ funciona · 🟡 parcial / headless · ❌ ainda não iniciado
 | 2 | **M3 real** | Continuar do M3a (COM/paths/`SHGetFolderPathA` real) e desfazer os skips: `Main` ctor real, janela/`ApplicationWindow`, job lists/threads (`FUN_140cbc250`), grafo de cena (`FUN_140d37db0`), `Show/HideLoadingMenu`, FileStreamer, SaveLoadManager, `InitGameDataThread` |
 | 3 | **Integrar `Renderer::Init` real** | Dry-run de link feito: recompilar a closure com `-fPIE`, escolher 1 versão nas 415 unidades sobrepostas, resolver ~5.593 símbolos reais e promover ao link |
 | 4 | **Integrar D3D11 PAL + Vulkan real** | Linkar PAL real, `d3d11_ring`, `shader_dxbc`, `libvkd3d-shader.a` e o renderer; consumir `PAL_OP_CREATE_SHADER` / `PAL_OP_SET_SHADER`; criar pipelines, bind/draw, texturas e swapchain |
-| 5 | **Caminho de dados** | Colocar `Data/` (~36 GB) no SD; implementar FileFinder/BA2/ESM/BSA e I/O no PAL mapeado para o SD; carregar `Fallout4.esm` e recursos |
+| 5 | **Caminho de dados** | Colocar `Data/` (~36 GB) no SD; ativar BA2/ESM/BSA (FileFinder + `_AddPath("DATA")` e shims de arquivo já integrados); carregar `Fallout4.esm` e recursos |
 | 6 | **Subsistemas do jogo** | UI/Scaleform, loading menu, input, áudio, Havok/física, save/load, célula inicial |
 | 7 | **Boot real de ponta a ponta** | Main loop real → menu principal → início do jogo |
 | 8 | **Release** | Só depois de menu principal e início de jogo funcionando no Switch |
