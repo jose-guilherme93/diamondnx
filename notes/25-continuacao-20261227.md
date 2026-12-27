@@ -51,3 +51,10 @@
 - NSP pronta p/ proximo ciclo HW: /tmp/opencode/fo4_integ.nsp sha256 6dda6753c43cdff20aca2fed5515cdb3b1428368a8e770ffab704bd13b8dd8a5 (54MB limpo). Teste HW: instalar via DBI storage5, recolocar flag vk_init_eager no SD, lancar Fallout, observar 1o frame apresentado / menu.
 - HW-like Eden profile (subagente): 16 chaves (accurate CPU, unsafe opts off, async off, caches off, safe DMA, accurate fence, force clocks) — baseline/HW/paranoid todos PASS identicos; nenhum knob expos falha HW-only no caminho M0-M6 atual. Perfil reutilizavel em build-local/hweden_work/run_hweden_preflight.sh.
 - Pendentes rodando: menu_swf3 (CreateMovie pos-BA2 + tag loaders), sfheap (ABI GetInfo fix provado, vf1 ainda trava na cadeia HeapPT), jobthr (auditoria threads IGDT).
+
+## 27/12 noite3 — Eden eager PASS + ABI sfheap integrado
+- Stall Eden com vk_init_eager reproduzido e pinpointado: Swap iter1 travava em FUN_14289cb60 CopyPendingTexturesToArray (pending-count loops). Guard swap_copypending_guard integrado, MAS so funciona removendo o defsym alias em renderer_defsyms.txt:114 (defsym desviava a chamada p/ corpo real apesar do guard linkado). Apos remocao: Eden eager PASS 13/13 (antes FAIL 11/13) + modo normal PASS.
+- ABI Scaleform FUN_142112ef0/f00 (forward x1 GetInfo) integrado como repl f4blk_142110000_2_o2.sfheapabi.o; fake heap mantido (vf1->HeapPT ainda trava na variante).
+- NSP atual p/ proximo HW: /tmp/opencode/fo4_integ3.nsp sha256 (ver commit) — instalar + flag vk_init_eager. Esperado no HW: eager init OK, InitTES, M5 iter1 com pool dedicado + CopyPending guard -> frame apresentado pode passar; proximo bloqueio pode ser menu (CreateMovie/dispatcher).
+- ATENCAO integracoes futuras: qualquer variante que dependa do defsym FUN_14289cb60 (menu_swf3 precisou readicionar alias p/ trampoline no seu defsyms proprio) conflita com o guard live — reconciliar na integracao (guard live prevalece).
+- Rodando: menu_swf3 (cadeia String/ResourceLib, runs ate H), dispatch (iter3 Eden), jobthr.
