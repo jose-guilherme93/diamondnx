@@ -28,3 +28,10 @@
 - Hardware avanca: TES ctor EXIT -> InitTES ate apos plugin scan -> M5 Swap (com skip_vk). Com Vulkan ligado: hang NVK apos "swapchain images=3"/renderpass/imageview (varia), CPU core do jogo 100%, tela preta, sem crash report. vkclean2 (sem InitGameData) continua OK no HW -> regressao por estado pos-TES (heap/locks/threads). Mesa cache desabilitado nao resolveu. Subagentes gratuitos: NVK hang (analise/variante), RenderFunc/AdvanceMenus (guarda pronta em build-local/advance_work/), sdir root (wrapper removido, .o desligado), menu_swf (FileOpener real OK, CreateMovie ainda null por falta de binding).
 - Captura Eden limitada a 64MB em run_eden_headless.sh (tmpfs/swap). Limites 4G/6G/1G em todos os heavies.
 - Proximo: isolar hang NVK (init Vulkan antes do IGDT pesado vs apos), CreateMovie com FileOpener/Zlib real, concluir criacao do MainMenu (creator/registro) p/ religar AdvanceMenus real.
+
+## 27/12 tarde2 — NVK A/B hardware (bind wrap)
+- Subagente NVK entregou variantes em build-local/nvk_hang_work/: eager (init antes do IGDT) REPROVADO no Eden (hang M3f Loader2 ctor, swapchain r=-3 cedo) — nao instalar.
+- Portado p/ main (build-local/arm64-port/renderer/f4_vk_renderer.cpp): toggle runtime fopen sdmc:/switch/f4data/disable_nvk_bind_wrap (log "bind wrap DISABLED/enabled" no f4vk_init) + vlog_mem svcGetInfo (enter/after_device/after_swapchain; valores constantes no HOS, pouco uteis). Eden PASS.
+- HW run 1 (NSP 9a9cec69, toggle via stat nao disparou): hang dentro de vkCreateDevice.
+- HW run 2 (NSP def258ea71, flag presente, log DISABLED confirmado linha 167356): device r=0, swapchain images=3 OK, hang apos swapchain -> hipotese (b) bind-wrap ENFRAQUECIDA (nao e a causa). Resta hipotese (a) estado pos-TES/heap/locks ou (d) threads; hang point varia (CreateDevice..Framebuffer).
+- Proximo: isolar o que o IGDT/TES deixa mudado (threads de jobs? heap fragmentation? locks de arquivo Mesa?) — testar init Vulkan em thread limpa dedicada, ou reduzir IGDT (pular InitTES forms ja deferido) e religar por etapas no HW.
