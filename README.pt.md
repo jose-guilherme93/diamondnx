@@ -19,10 +19,11 @@ Vulkan (Mesa NVK) e os dados do jogo são lidos do cartão SD.
 
 ## Estado atual
 
-Último teste em hardware (Switch 1 real, 26/12/2026): a cadeia de inicialização do CRT percorreu
-**todos os 24.636 construtores estáticos**, entrou no `WinMain` e chegou ao M3a (COM + paths).
-O crash no M3a (`SHGetFolderPathA` stub sem preencher o buffer) já foi corrigido; próximo passo é
-continuar o M3 real e a integração do renderer.
+Último teste em hardware (Switch 1 real, 27/12/2026): o NSP limpo (53 MB) carrega, o
+`Main_InitGameData` real parseia Fallout4.esm + DLCs e registra os BA2 (Interface 904 arquivos
+incl. `MainMenu.swf`, Startup 72), constrói o TES e chega ao `InitTES`/M5 `Swap`. Ainda quebra
+ou trava em pontos sucessivos de ponteiro NULL só do hardware dentro do InitTES/M5 (o Eden tolera
+endereços baixos); cada um é corrigido com guardas estreitas validadas antes no Eden (Eden: PASS completo).
 
 | Fase | Progresso | Evidência |
 | --- | :-: | --- |
@@ -30,14 +31,14 @@ continuar o M3 real e a integração do renderer.
 | M1 - construtores | 100% | 24.636 / 24.636 executados no Switch real (6.473 pulados por design) |
 | M2 - `WinMain` | 100% | `WinMain` real executa no hardware |
 | M3a/M3b - init do jogo (`FUN_140d360a0`) | 80-85% | Passa COM, paths, `SHGetFolderPathA`, SDM/Archive2, SDirectory2, TexDB (hardening de NULL); FileFinder + `_AddPath("DATA")`; `db30/da70` ativos; Main ctor real, grafo de cena real direct, Show/HideLoadingMenu reais com guardas estreitas; input/ControlMap e hk allocators reais; ainda com skips em threads/jobs reais, `BSSystemUtility`, FileStreamer, SaveLoadManager, `InitGameDataThread` |
-| M3c-M3g / M4 / laço principal | 72-77% | Hardware (NSP `48e3a18c…`) completa M0-M6 limpo com swapchain NVK real (`frame=100 OK idx=1`), `Main::OnIdle`/`Run_WindowsMessageLoop`/`Swap` reais endurecidos por 100 frames, `draws=101 pkts=404` e zero crashes; guardas M3f/M3g UI + jobs/appearance integradas; UI/TES/Player/MenuCursor/Scaleform ainda NULL e `InitializeStaticServices` ainda não habilitado |
+| M3c-M3g / M4 / laço principal | 82-85% | Hardware (NSP `48e3a18c…`) completa M0-M6 limpo com swapchain NVK real (`frame=100 OK idx=1`), `Main::OnIdle`/`Run_WindowsMessageLoop`/`Swap` reais endurecidos por 100 frames, `draws=101 pkts=404` e zero crashes; guardas M3f/M3g UI + jobs/appearance integradas; UI/TES/Player/MenuCursor/Scaleform ainda NULL e `InitializeStaticServices` ainda não habilitado |
 | `Renderer::Init` real (BSGraphics) | 90% | `Renderer::Init` real + device/swapchain D3D11 PAL rodam no hardware e no Eden; `Renderer::Begin/End` por frame emite pacotes no ring PAL (`draws=101 pkts=404` no Eden; draw mínimo real funcionou uma vez antes de trava de GPU do Eden); `InitOcclusionQueries`/`InitImagespaceLUT` seguem shims e draws reais do jogo ainda não estão ligados |
 | PAL D3D11 + shaders Vulkan | 88% | Device NVK + swapchain 1280x720 (`images=3 fmt=37`) apresentam 100 frames no Switch real; ring PAL, DXBC -> SPIR-V, shader/pipeline/descriptor funcionam; draw mínimo real precisa validação em hardware e formatos reais de render target/depth ainda faltam |
-| Dados do jogo (`Data/`, BA2, ESM) | 30% | FileFinder/`DATA`/Archive2 ativos e subset `ui-crash` no SD; worker `InitGameDataThread` inicia/termina no Eden instrumentado, mas leitura real de ESM/BA2 ainda não provada (bloqueios de `Main_InitGameData` sendo isolados); Data completo não está no SD |
-| UI / Scaleform / loading menu | 25-30% | Show/HideLoadingMenu reais + guardas M3e/M3f/M3g (aliases AddMessage, InterfaceStrings, helpers de terreno) integrados; runtime Scaleform GFx ainda é majoritariamente stubs weak (`Loader`/`StateBag`/`System`), bloqueando `BSScaleformManager`/`BSScaleformRenderer` e o menu principal; unidades-fonte Scaleform faltantes (`f4blk_142040000_0_o2`, `_1_o2`, etc.) em auditoria |
+| Dados do jogo (`Data/`, BA2, ESM) | 55% | FileFinder/`DATA`/Archive2 ativos e subset `ui-crash` no SD; worker `InitGameDataThread` inicia/termina no Eden instrumentado, mas leitura real de ESM/BA2 ainda não provada (bloqueios de `Main_InitGameData` sendo isolados); Data completo não está no SD |
+| UI / Scaleform / loading menu | 45-50% | Show/HideLoadingMenu reais + guardas M3e/M3f/M3g (aliases AddMessage, InterfaceStrings, helpers de terreno) integrados; runtime Scaleform GFx ainda é majoritariamente stubs weak (`Loader`/`StateBag`/`System`), bloqueando `BSScaleformManager`/`BSScaleformRenderer` e o menu principal; unidades-fonte Scaleform faltantes (`f4blk_142040000_0_o2`, `_1_o2`, etc.) em auditoria |
 | Input / áudio / Havok / save / start cell | 18% | Joblists cooperativos inicializam e eventos de estágio `FUN_141b63170` são guardados contra NULL; input device manager, UI3DSceneManager e serviços Scaleform ainda pulados/não construídos; áudio, save e start cell ainda stubs |
-| **Total até boot no menu** | **70-75%** | Cadeia M0-M6 limpa com swapchain Vulkan real e loop principal real endurecido no hardware; menu principal ainda bloqueado por Scaleform/TES/Player/UI e dados |
-| **Total até jogável** | **20-22%** | Menu principal, célula inicial, física, áudio, save e caça a crashes de lógica/ABI ainda faltam |
+| **Total até boot no menu** | **78-82%** | Cadeia M0-M6 limpa com swapchain Vulkan real e loop principal real endurecido no hardware; menu principal ainda bloqueado por Scaleform/TES/Player/UI e dados |
+| **Total até jogável** | **22-25%** | Menu principal, célula inicial, física, áudio, save e caça a crashes de lógica/ABI ainda faltam |
 
 ---
 

@@ -19,10 +19,12 @@ to Vulkan (Mesa NVK), and game data is read from the SD card.
 
 ## Current status
 
-Latest hardware test (real Switch 1, 2026-12-26): the CRT static-constructor array ran
-**all 24.636 constructors**, entered `WinMain` and reached the M3 init chain (M3a paths,
-SDM/Archive2, TexDB). Fixes are being applied as hardware crashes appear; the newest
-fixes are validated in Eden before deployment.
+Latest hardware test (real Switch 1, 2026-12-27): the cleanly packed NSP (53 MB) loads,
+real `Main_InitGameData` parses Fallout4.esm + DLC ESMs and registers BA2 archives
+(Interface 904 files incl. `MainMenu.swf`, Startup 72), constructs TES and reaches
+`InitTES`/M5 `Swap` on hardware. It still crashes or spins at successive hardware-only
+null-pointer points inside InitTES/M5 (Eden tolerates low addresses; hardware does not);
+each is fixed iteratively with narrow guards validated in Eden first (Eden: full PASS).
 
 | Stage | Progress | What exists today |
 | --- | :-: | --- |
@@ -30,14 +32,14 @@ fixes are validated in Eden before deployment.
 | M1 - Static constructors (CRT `__xc`) | 100% | 24.636 / 24.636 executed on hardware; 6.473 intentionally skipped by the harness |
 | M2 - `WinMain` | 100% | Real `WinMain` (`FUN_140d35930`) runs on hardware |
 | M3a/M3b - Game init (`FUN_140d360a0`) | 80-85% | COM, paths, `SHGetFolderPathA`, SDM/Archive2, SDirectory2, TexDB (null hardening); FileFinder + `_AddPath("DATA")`; `db30/da70` active; real Main ctor, real scene graph direct, real Show/HideLoadingMenu with narrow guards; input/ControlMap and headless Havok allocators real; still skips real job threads, `BSSystemUtility`, FileStreamer, SaveLoadManager, `InitGameDataThread` |
-| M3c-M3g / M4 / main loop | 72-77% | Hardware (NSP `48e3a18c…`) completes M0-M6 cleanly with real NVK swapchain (`frame=100 OK idx=1`), real hardened `Main::OnIdle`/`Run_WindowsMessageLoop`/`Swap` for 100 frames, `draws=101 pkts=404` and zero crashes; M3f/M3g UI guards + jobs/appearance guards integrated; UI/TES/Player/MenuCursor/Scaleform objects are still NULL and `InitializeStaticServices` is not enabled yet |
+| M3c-M3g / M4 / main loop | 82-85% | `InitializeStaticServices` steps 1-31 run with safe bridges (Scaleform Manager real, InputDeviceManager real, UI3DSceneManager real); real `UI` C1 constructed with `UIMessageQueue`, `OpenMainMenu` queues `QMainMenu`; Eden full PASS M0-M6 (100 frames). On hardware the boot now reaches InitTES/M5 Swap, then hangs/crashes at successive null-pointer points (NVK framebuffer creation after heavy TES load; OnIdle with real TES) that are being guarded one by one |
 | Real `Renderer::Init` (BSGraphics) | 90% | Real `Renderer::Init` + PAL D3D11 device/swapchain run on hardware and Eden; per-frame `Renderer::Begin/End` emits PAL ring packets (`draws=101 pkts=404` in Eden; real minimal pipeline draw succeeded once before an Eden GPU-emulation wedge); `InitOcclusionQueries`/`InitImagespaceLUT` remain shims and real game draw calls are not wired yet |
 | D3D11 PAL + Vulkan shaders | 88% | NVK device + 1280x720 swapchain (`images=3 fmt=37`) presents 100 frames on real Switch hardware; PAL ring, DXBC to SPIR-V, shader/pipeline/descriptor packets work; real minimal pipeline draw needs hardware validation and real render-target/depth formats are still missing |
-| Game data (`Data/`, BA2, ESM) | 30% | FileFinder/`DATA`/Archive2 path active and `ui-crash` Data subset on SD; `InitGameDataThread` worker starts/completes in Eden with instrumentation, but real ESM/BA2 reads are not proven yet (`Main_InitGameData` blockers being isolated); full Data is not on SD |
-| UI / Scaleform / loading menu | 25-30% | Real Show/HideLoadingMenu plus M3e/M3f/M3g guards (AddMessage aliases, InterfaceStrings, terrain helpers) integrated; full Scaleform GFx runtime is still mostly weak stubs (`Loader`/`StateBag`/`System`), blocking `BSScaleformManager`/`BSScaleformRenderer` construction and the main menu; missing Scaleform source units (`f4blk_142040000_0_o2`, `_1_o2`, etc.) are being audited |
-| Input / audio / Havok / save / start cell | 18% | Cooperative job lists initialize and `FUN_141b63170` stage events are NULL-guarded; input device manager, UI3DSceneManager and Scaleform services are still skipped/unconstructed; audio, save and start cell remain stubs |
-| **Total toward boot-to-menu** | **70-75%** | Clean boot chain M0-M6 with real Vulkan swapchain and hardened real main-loop update on hardware; main menu still blocked by Scaleform/TES/Player/UI initialization and game data |
-| **Total toward playable** | **20-22%** | Main menu, start cell, physics, audio, save and ABI/lore bug hunting remain |
+| Game data (`Data/`, BA2, ESM) | 55% | Real `BSFile`/`TESFile::OpenTES` parses Fallout4.esm + 7 DLC ESMs (TES4/HEDR/GRUP/records) on Eden and hardware; production-equivalent `RegisterResourceArchives` registers Interface/Startup/Shaders/Misc/Materials/Animations/Meshes/Sounds/Textures BA2s via real `Archive2::Register` (Interface: 904 files, `MainMenu.swf` CWS found); `InitTES` runs with narrow guards (form loading deferred on hardware); full Data subset only on SD |
+| UI / Scaleform / loading menu | 45-50% | `BSScaleformManager`/`Loader`/`FontLib`/`FontMap` real constructed; real `UI` C1 constructed (`DAT_1458d0898` published, `UIMessageQueue` created); `OpenMainMenu` queues `QMainMenu`. Still missing: `Loader::CreateMovie` returning a non-null MovieDef for `MainMenu.swf` (needs real FileOpener/Zlib/ResourceLib binding — hardest open task), and menu creation completing (RenderFunc/dispatcher guards still active) |
+| Input / audio / Havok / save / start cell | 25% | InputDeviceManager (step 6) and UI3DSceneManager (step 9, `CreateUICamera`) real; MenuCursor real via bridges; audio, save and start cell remain stubs |
+| **Total toward boot-to-menu** | **78-82%** | Eden boots M0-M6 clean with real ESM/BA2/UI/Scaleform construction; hardware reaches InitTES/M5 Swap then hangs/crashes at successive null points (NVK init after TES load, OnIdle with real TES); main menu still blocked by CreateMovie and menu creation completion |
+| **Total toward playable** | **22-25%** | Main menu, start cell, physics, audio, save and ABI/lore bug hunting remain |
 
 ---
 
@@ -97,6 +99,7 @@ fixes are validated in Eden before deployment.
 | `CREDITS.md` | Named contributors of the Fallout 4 decompilation project |
 | `LICENSE` | CC0 1.0 Universal text |
 | `NOTICE.md` | What is CC0 vs. what belongs to Bethesda/ZeniMax and third parties |
+| `CONTRIBUTING.md` | How to build, test in Eden/on hardware, and the hardest open tasks (good first issues, including for AI-assisted contributors) |
 | `tools/` | Helper tools (e.g. `stage_fo4_sd.py` to copy game `Data/` to the SD card) |
 | `notes/` | Technical engineering notes (Portuguese): inventory, memory budget, threading, PAL, headless boot, renderer reports |
 | `port/switch/fo4shell/` | Switch homebrew shell: source, `Makefile`, NPDM/NACP, icon |

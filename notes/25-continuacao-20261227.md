@@ -1,0 +1,30 @@
+# 25 — Continuação do boot (27/12 manhã): step 11/12..31 does serviço
+
+## Estado do main
+- `build-local/boot/link/isvc_blur_bridge.cpp` (obj `isvc_blur_bridge.o`): overrides fortes de `FUN_1412b8890` (EventSource safe init zero 0x70 bytes em `DAT_145adc520`), `FUN_1412b8e80` (RegisterSink no-op) e `FUN_1412b8240`/`UIBlurManager` ctor (chama ctor real e retorna storage). Resolve o hang do passo 11 (`UIBlurManager`).
+- `build-local/boot/link/isvc_steps_bridge.cpp` (obj `isvc_steps_bridge.o`): copiado do subagente `/tmp/opencode/isvc_next_work/src/isvc_next_bridge.cpp` (stubs seguros passos 12 Screen, 13 FlatScreenModel, 14 HUDScreenModel, 15 FavoritesManager, 17 DataManager, 23 PlayerControls, 25, 29; passo 21 GameUIModel ainda chama ctor real e trava). Fonte `f4blk_140d30000_c_o2.isvc.cpp` recompilada do snapshot do subagente com logs `12 start/ok`.
+- Adicionado `isvc_steps_bridge.o` ao `build.sh` após `isvc_blur_bridge.o`.
+- ELF main 10:20 passou passos 1–20; subagente isvc_next (`isvc_next_2`) travou no passo 21 GameUIModel ctor (e gerou log Eden gigante 2GB; /tmp chegou a 90%, raw truncado). Próximo: stub seguro do passo 21 e seguir 22–31.
+
+## Subagentes ativos
+- isvc_next: `/tmp/opencode/isvc_next_work` — passos 12–31, já chegou ao 21; relatório final pendente.
+- ui_menu: `/tmp/opencode/ui_menu_work` — UI::UI/MainMenu/UIMessageQueue; baseline travava no 12 antes do bridge, avisado para incluir `isvc_steps_bridge.o`.
+- data_work10: `/tmp/opencode/data_work10` — ESM/BA2/BSFile/Main_InitGameData; variante IGDT chegou M5 iter1 mas crash PC=0 em `OnIdle` após Swap (1 exceção).
+
+## Switch MCP
+- sys-botbase OK em 192.168.100.55:6000; HOME do Switch com títulos: 1º Power Armor (Fallout?), 2º Vault Boy (nosso NSP), 3º DB Installer, 4º Donkey Kong; FTP 5000 e netloader 28280 fechados. Sempre usar MCP `switch_*`/`tools/switch_ctl.py`.
+- NSO staging: `tools-local/devkitpro/tools/bin/elf2nso build-local/boot/f4boot.elf .../exefs/main` gera ~53MB a partir do ELF atual.
+
+## Hardware 27/12 11:4x — crashes iterativos (Eden PASS, HW quebra)
+- NSP 236MB falhava no loader ("Não foi possível iniciar"): exefs continha main.nro extra (183MB) junto de main/main.npdm. Repack LIMPO (só main+main.npdm) = 53MB.
+- NSP limpo b1e8a551: carrega, mas crasha em runtime. boot.log HW (via DBI MTP storage0 /switch/f4data/boot.log): M3f forçado roda, BA2 Register Interface (904) OK até evento; crash Data Abort 0x1cb8 em FUN_141b79d80 via Archive2::Register (event source = manager+0x1c68, manager NULL no HW; Eden tolera endereço baixo).
+- Fix: build-local/boot/link/archive_event_guard.cpp (override callsite Archive2 FUN_141b79d80, pula se this<0x10000). Eden archguard_check PASS. NSP fo4_guard.nsp 45a33a86 instalado.
+- Novo crash HW (fo4_guard): boot.log avanca: Startup.ba2 72 entries, MainMenu.swf CWS OK, GD after FUN_141caee50, va allocs, "[fix] ResourceTree::FUN_141b77a90 this invalido: miss", crash 0x1c5c em BPTree::CursorNext chamdo de SDirectory2::ReplicateDirTo (tree=[this+368]+0x1c38, field+368 NULL). Causa raiz: FUN_140d3f290 RegisterResourceArchives ainda weak stub no main (data9 usou probe). Eden-first: subagentes gratuitos (iceman) em 3 frentes: guard BPTree, UI singleton+MainMenu SWF, wiring real RegisterResourceArchives.
+- UI ctor real simples: UISingleton publica DAT_1458d0898=this; UI::UI cria UIMessageQueue via FUN_14204cb10(&DAT_1465774d0) se null. Wrapper FUN_1420419c0 pode usar buffer estatico + C1 _ZN13f4m_1420419c02UIC1Ev.
+- ATENCAO navegacao Switch: ordem HOME muda por ultimo jogado (Skyrim/Zelda foram abertos por engano em testes cegos). Sempre screenshot antes de A e confirmar tile Vault Boy/Fallout 4 Boot (FF4000).
+
+## 27/12 tarde — hardware: InitTES alcancado, hang NVK apos TES load
+- NSPs limpos (53MB, sem main.nro no exefs) carregam no loader. Fixes HW em sequencia (todos Eden PASS antes): Archive2 event-source guard, BPTree CursorNext/CursorRelease guards, ReplicateDirTo guard (singletons NULL), PointerArray PushBack replica + Entry copy guard, BSTEventSource RegisterSink guard (objcopy rename), FUN_141b7aef0 RegistrationLists guard, settings storage p/ BSTreeManager ctor (DAT_146721b70), FUN_1410ae180 scalar guard, skip RegisterDatabase (FUN_140d111e0), deferred ESM form load no plugin scan.
+- Hardware avanca: TES ctor EXIT -> InitTES ate apos plugin scan -> M5 Swap (com skip_vk). Com Vulkan ligado: hang NVK apos "swapchain images=3"/renderpass/imageview (varia), CPU core do jogo 100%, tela preta, sem crash report. vkclean2 (sem InitGameData) continua OK no HW -> regressao por estado pos-TES (heap/locks/threads). Mesa cache desabilitado nao resolveu. Subagentes gratuitos: NVK hang (analise/variante), RenderFunc/AdvanceMenus (guarda pronta em build-local/advance_work/), sdir root (wrapper removido, .o desligado), menu_swf (FileOpener real OK, CreateMovie ainda null por falta de binding).
+- Captura Eden limitada a 64MB em run_eden_headless.sh (tmpfs/swap). Limites 4G/6G/1G em todos os heavies.
+- Proximo: isolar hang NVK (init Vulkan antes do IGDT pesado vs apos), CreateMovie com FileOpener/Zlib real, concluir criacao do MainMenu (creator/registro) p/ religar AdvanceMenus real.
