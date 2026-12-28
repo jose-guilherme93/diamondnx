@@ -61,3 +61,15 @@ Integrado e validado no Eden nesta sessão:
   (O PC=0 11/13 da variante exec era staleness da base menu_swf3_work, não o fix.)
 - NSP integ32: `local/nsp/fo4_integ32.nsp` sha256 `a69436b2…bbe8` (53MB). Switch ainda dormindo.
 - BeginSWFLoading real segue bypass (wiring StateBag/zlib stubado); Execute/Read é o caminho real.
+
+## Update: beginswf integrado (integ33)
+- `link/swf3/f4blk_142200000_2_o2.cpp`: caminho NORMAL (BeginSWFLoading genuíno:
+  pLog/pParse/pZlib do LoadStates real + passthrough) é o default; shortcut antigo só
+  com flag SD `f4swf3_begin_bypass`. Wrapper inflate->swf3_libz_inflate_dup no TU.
+- Eden beginswflive_check PASS: `BeginSWF3 NORMAL seq`, Execute ENTER/EXIT, SUCCESS,
+  init-fix, PROCESS-DEFERRED pending=7. NSP integ33 = local/nsp/fo4_integ33.nsp.
+- movieview: gap mapeado — CreateInstance (1421f8190) é stub ret, StateBagImpl
+  GetState/SetState datablob stubs, sem Movie::Advance/HAL. Precisa portar/wire.
+- sfheap4 (parcial): core rh0 PASS em cópia; forcing crash diagnosticado =
+  vtable MemoryHeapPT fake (isvc_stubs) slot5 CreateHeap NULL via
+  ResourceWeakLibC2 após System::Init; fix de layout em teste.
