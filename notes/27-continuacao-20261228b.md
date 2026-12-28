@@ -148,3 +148,17 @@ Progresso HW real, cada crash mais fundo no CreateMovie/BeginSWFLoading genuíno
 - NSP integ42: local/nsp/fo4_integ42.nsp sha 6fcc5cf5… (não instalada).
 - tesrefr: hang dentro de CreateHandle (LockForWrite spin suspeito); guard1 zerando
   campos do lock do handle-manager em teste Eden.
+
+## Update HW integ42/43 (Switch liberado pelo usuário)
+- integ42: HANG @646 — pump de áudio recusado pelo jobthr coop ([jobthr] create#1 REFUSE),
+  Initialize travado no semáforo. FIX integ43: whitelist audio_pump_proc no __wrap_CreateThread.
+- integ43: ÁUDIO 100% no HW (pump entered, Initialize EXIT). Boot prosseguiu: BuildFileList
+  achou 7 ESMs (DLCs copiados p/ SD + plugins.txt criado — faltavam no SD! pending=1 era dado faltante).
+  Log 1233 linhas. Crash: SortAndLoadPluginsFromPluginsFile -> ScrapHas data==0 com size>0
+  (allocator/grow diverge HW vs Eden; Eden PASS mesmo com plugins.txt).
+- integ43b (mesma build, com DLCs/plugins.txt no SD): log 2607 linhas, pending=7 HW ✓,
+  crash ainda no SortAndLoad (ScrapHas, PC mudou 0x287c44->0x287260). Eden não reproduz
+  (allocator ok lá; stack/heap zerados). plugins.txt também adicionado ao sdmc do Eden real.
+- sfheap5: core rh0 PASS (rebase pendente p/ integrar) + FORCING PASS em variante
+  (System::Init real executa com heap fake corrigido; segue variant-only).
+- Pendente HW: fix ScrapHas/allocator (scraphas_work no Eden c/ allocator falho).
