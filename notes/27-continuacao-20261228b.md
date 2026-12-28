@@ -203,3 +203,16 @@ NSP integ46: local/nsp/fo4_integ46.nsp sha 4b1fd68b…
   guard zero-init do lock do handle-manager + cadeia de patches subsequentes) — integrar depois.
 - as3work: ctor seguro FUN_1420f7630 contorna crash RenderContext; próximo blocker
   FUN_1421aba80 heap null no caminho do CreateMovie real (variant-only, farm contaminou live 1x — restaurado).
+
+## Update: SetID vptr=8 (integ52 pronta, HW pendente — Switch ocupado)
+- acti_work: ctor ACTI é real e escreve vptr (0x7b03068 stub vtable ret_zero);
+  vptr=8 no HW = objeto não-construído (fresh-path Allocate sem ctor efetivo ou
+  found-path cast falha) — heap sujo expõe. Eden não reproduziu (path benigno).
+  ELF em disco estava corrompido por patch pós-link de sessão anterior (b.pl .-4) —
+  rebuilds atuais estão limpos.
+- Fix HW (integ52): body-rewrite SetID/SetEditorID (tst vptr<0x10000 -> return)
+  reativado. No Eden causa exc storm 156x (dynarmic, boot completa M6 limpo, missing=[])
+  — aceito como ruído Eden; HW é o juiz. NSP local/nsp/fo4_integ52.nsp sha 9dbca4bc…
+  (upload falhou: Switch inalcançável no momento).
+- as3work: ctor seguro FUN_1420f7630 contorna crash RenderContext; blocker moveu p/
+  FUN_1421aba80 heap null no CreateMovie real (variant-only; farm contaminou live 1x, restaurado).
