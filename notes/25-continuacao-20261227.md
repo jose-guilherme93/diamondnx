@@ -65,3 +65,9 @@
 - Loop: f4_boot_loop_limit agora le sdmc:/switch/f4data/f4boot_loop_n (default 100). Com 100000 o loop real roda por muito tempo (CPU 100%, WiFi/sys-botbase cai — screenshot remoto impossivel durante; precisa HOME fisico p/ fechar).
 - O que falta pro MENU visivel: (1) layouts unificados scatter-kernel/queue (cap@+4=0, queue cap@+214=0) p/ PM Find/AddMessage reais funcionarem; (2) CreateMovie nao-null (menu_swf3: ResourceSlot ctor KeyInterface vtable slots unresolved + opener=0); (3) AdvanceMenus corpo real (layout view@+0x120/timer); (4) form loading ESM deferido religar_pos-frame1. Boot (cadeia completa + Vulkan + 1o frame apresentado) esta funcional no HW.
 - Proximos subagentes uteis: unificar structs scatter/queue recompilando unidades kernel+queue com headers consistentes; continuar menu_swf3 (ResourceSlot) ate MovieDef.
+
+## 27/12 noite5 — AdvanceMenus real integrado; menu_swf3 perto do OpenFile
+- advbody integrado live: mirror canonico stack/timer p/ view do corpo + fix copy-ctor scrap (publica dst+24=src count; era a causa raiz do crash Ptr no HW e do hang Eden2/3). Eden PASS com corpo real retornando (log [advbody]). NSP pronta: /tmp/opencode/fo4_integ19.nsp sha256 36e656a1... (teste HW pendente: Switch sem rede no momento).
+- menu_swf3 (subagente, variante): KeyInterface+ResourceSlot corrigidos, OpenFile do BA2 sucede; agora DetectFileFormat=Unknown (Read=0, File fields dump em andamento). Integracao live pendente do resultado final.
+- Layout scatter/queue: variante em link/Eden (subagente).
+--loop_n=100000 travou o Switch (rede caiu ate reboot do usuario); flag removida via FTP (renomeada .disabled) e loop curto (300) configurado — screenshot do frame apresentado ainda nao capturado (janela curta + sys-botbase timeout durante IGDT). Boot HW limpo repetido apos reboot (retorno HOME ~20s).
