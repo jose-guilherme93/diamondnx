@@ -71,3 +71,9 @@
 - menu_swf3 (subagente, variante): KeyInterface+ResourceSlot corrigidos, OpenFile do BA2 sucede; agora DetectFileFormat=Unknown (Read=0, File fields dump em andamento). Integracao live pendente do resultado final.
 - Layout scatter/queue: variante em link/Eden (subagente).
 --loop_n=100000 travou o Switch (rede caiu ate reboot do usuario); flag removida via FTP (renomeada .disabled) e loop curto (300) configurado — screenshot do frame apresentado ainda nao capturado (janela curta + sys-botbase timeout durante IGDT). Boot HW limpo repetido apos reboot (retorno HOME ~20s).
+
+## 27/12 noite6 — integ19 HW: AdvanceMenus real OK; loop_n removido
+- integ18 (loop_n file) + integ19 (advbody) testados no HW pos-reboot do usuario: boot completo limpo nas duas (HOME em ~20s/loop100; loop300 iter=300/300 logado). [advbody] no log HW: mirror + scrap fix + real body returned. frame=1 OK submit/present r=0.
+- Flags SD atuais: vk_init_eager + job_threads_coop (essenciais p/ boot limpo). f4boot_loop_n removido (renomeado .disabled2) — NAO usar valores altos (100k travou o Switch; usuario precisou reiniciar).
+- Screenshot do frame apresentado nao capturado: janela entre IGDT (~16s tela preta) e exit limpo (~20s) e curta demais p/ latencia do screenshot; prova pelo boot.log (frame=1 OK idx=0 draws=2 ok=2).
+- Pendente: menu_swf3 (OpenFile BA2 ok, DetectFileFormat/FileData), layout scatter/queue (variante Eden).
