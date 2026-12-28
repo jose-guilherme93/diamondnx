@@ -134,3 +134,17 @@ Progresso HW real, cada crash mais fundo no CreateMovie/BeginSWFLoading genuíno
   suspeito #1 compilação síncrona sem cache (bisect plan no report).
 - ATENÇÃO builders de variante: build.sh regenera obj_list.txt no dir live link —
   builds concorrentes poluem um ao outro via symlink farm. Usar cópia real do link dir.
+
+## Update: integ41/42 (Eden PASS, sem HW)
+- integ41: streamlayout (PDB Stream sizes + init defensivo + poison heap) + vkpipe fixes.
+- audio shim integrado na live (LINK_OBJS[0]): null-sink XAudio2 forte + cadeia real
+  Main_AudioInit (InitSDM->Initialize->SetMasterVolume). Eden PASS com [audio] ENTER.
+  Risco HW: pump thread vs job_threads_coop (CreateThread wrap) — testar quando HW voltar.
+- c1next integrado: 11 guards svcQueryMemory (HasMember/SetMember/AddRef/Release/
+  EnableShaded/FUN_1420f1d10/BSString260::Set/FUN_14292cfc0/BSTextureDB::Demand/
+  RegSink x2). Ordem de crash HW prevista no C1: #1 BSString Set strlen, #2 SetMember,
+  #3 HasMember, #4 RegSink FUN_1420f4210, #5 clip-null, #6 AddRef/Release, #7 FUN_14292cfc0,
+  #8 BSTextureDB, #9 RegSink FUN_1405d12a0 lockbyte.
+- NSP integ42: local/nsp/fo4_integ42.nsp sha 6fcc5cf5… (não instalada).
+- tesrefr: hang dentro de CreateHandle (LockForWrite spin suspeito); guard1 zerando
+  campos do lock do handle-manager em teste Eden.
