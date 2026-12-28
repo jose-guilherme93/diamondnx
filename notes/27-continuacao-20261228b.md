@@ -101,3 +101,19 @@ Progresso HW real, cada crash mais fundo no CreateMovie/BeginSWFLoading genuíno
   movieview: gap CreateInstance/StateBag/Advance/HAL mapeado; compilefiles: BGSExplosion
   vtable forte + boot_stubs 6367 vtables expandidas + form14 guard (variant Eden: CompileFiles
   real entrou, travou no próximo SetID TESObjectACTI); playerchar: hang dentro de ActorC2.
+
+## Update: integ41 (Eden PASS, SEM HW — usuário usando o Switch)
+- streamlayout integrado: SWFProcessInfo PDB sizes (Stream 0x270, Header@+0x270,
+  FileAttributes@+0x2F0) + init defensivo dos campos críticos do Stream PDB@+0x50
+  no ctor exec (Pos/DataSize/FilePos/TagStack/Resync/CurrentByte/UnusedBits/pBuffer/BufferSize)
+  + poison mode do fake heap (default ON no probe, flag f4swf3_nopoison desliga).
+  Achado: ctor real do Stream JÁ inicializa os campos PDB — poison 0xAA não reproduziu
+  integ40; crash HW provável é acesso com layout divergente pós-init ou outro caminho de alloc.
+- vkpipe fixes integrados: VK_BUFFER_USAGE_UNIFORM_BUFFER_BIT nos buffers CBV +
+  primitiveRestart em strips. Suspect #1 do hang: compilação síncrona NVK sem cache.
+- Havok: init REAL já roda e retorna no boot Eden (HavokSystem::Init em FUN_140d360a0,
+  M3->M4 OK); 113k símbolos hk linkados; stubs só em queries gameplay. world/step = risco futuro.
+- SetID nullsafe (5 sites cbz no defobj f4blk_140100000_f_f4.o): CompileFiles real entrou,
+  passou SetID/SetEditorID ACTI, agora TRAVA dentro (após stub __RTDynamicCast) — próximo bisect.
+- NSP integ41: local/nsp/fo4_integ41.nsp (NÃO instalada; HW quando Switch liberar).
+- Limites de recurso subidos (pedido do usuário): MemoryHigh 11G/Max 13G/Swap 4G/CPU 600%.
