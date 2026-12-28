@@ -46,3 +46,18 @@ Integrado e validado no Eden nesta sessão:
 - inittes2d_check: RegisterDatabase pre/init-fix, após FUN_1401ef280 (real, split),
   após FUN_14019bf90 (real), InitTES EXIT, frame=1 OK, M6 return 0 — PASS.
 - formload2live_check: DEFER 7 plugins pending=7 — PASS.
+
+## Update: exec_work integrado (integ32, Eden PASS com handler real)
+- Handler Execute real = `FUN_1422038a0` (slot2 datablob estava mapeado p/ FUN_142203a10).
+- Integração mínima na live: TU `link/swf3/exec_loadprocess_0_f4.cpp` (ctor PDB:
+  pLoadStates+0x18, LogBaseVptr+0x20, pBindProcess+0x30, pLoadData+0x38, ProcessInfo+0x50;
+  vtable copiada com slot2→wrapper→1422038a0) linkada explicitamente;
+  ctor antigo renomeado via objcopy em `f4blk_142200000_0_f4.oldctor.o` (repl);
+  bypass BeginSWFLoading em 2_o2 com offsets PDB (+0x50/+0x40/+0x362/+0x2e0).
+  ⚠ objcopy source deve ser caminho relativo `build-local/boot/obj/...` —
+  `$here/../obj` resolve pelo symlink físico p/ HDBACKUP e falha.
+- Eden exechandler_check PASS 13/13 COM: `[EXEC_WORK] LoadProcess::Execute ENTER/EXIT`,
+  `[SWF3] SUCCESS non-null`, RegisterDatabase init-fix, PROCESS-DEFERRED pending=7.
+  (O PC=0 11/13 da variante exec era staleness da base menu_swf3_work, não o fix.)
+- NSP integ32: `local/nsp/fo4_integ32.nsp` sha256 `a69436b2…bbe8` (53MB). Switch ainda dormindo.
+- BeginSWFLoading real segue bypass (wiring StateBag/zlib stubado); Execute/Read é o caminho real.
