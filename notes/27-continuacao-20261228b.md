@@ -191,3 +191,15 @@ NSP integ46: local/nsp/fo4_integ46.nsp sha 4b1fd68b…
 - Próximo p/ pixels: AS3Support::CreateMovie real (FUN_1422ee910 slot1; crasha PC=0 no ctor
   MovieImpl FUN_1420f7630) + MovieImpl::Init reais substituindo stubs fabricados do sb3,
   depois HAL display/render drive.
+
+## Update: integ50/51 HW + SetID vptr saga
+- integ50 HW: crash SetID ldr [x0,#520] x0=8 (vptr lixo do ACTI 0x1B) em CompileFiles real.
+- integ51: dispatch_guard wrappers fortes (SetID/SetEditorID svcQueryMemory) — Eden PASS,
+  HW crash igual (chamada intra-TU ignora wrapper forte).
+- Tentativa body-rewrite SetID (binary): Eden exc storm 156x (KillSDMEvent pcs) — revertida.
+- Tentativa dispatch() csel patch: Eden hang pós-__RTDynamicCast + 1 exc — revertida.
+- Live revertida ao estado integ51 (Eden PASS exc=0 confirmado). Causa-raiz vptr=8 em acti_work.
+- tesrefr RESOLVIDO no Eden: PlayerCharacter factory retorna (TESObjectREFRC2 preservado,
+  guard zero-init do lock do handle-manager + cadeia de patches subsequentes) — integrar depois.
+- as3work: ctor seguro FUN_1420f7630 contorna crash RenderContext; próximo blocker
+  FUN_1421aba80 heap null no caminho do CreateMovie real (variant-only, farm contaminou live 1x — restaurado).
