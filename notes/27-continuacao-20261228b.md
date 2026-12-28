@@ -117,3 +117,20 @@ Progresso HW real, cada crash mais fundo no CreateMovie/BeginSWFLoading genuíno
   passou SetID/SetEditorID ACTI, agora TRAVA dentro (após stub __RTDynamicCast) — próximo bisect.
 - NSP integ41: local/nsp/fo4_integ41.nsp (NÃO instalada; HW quando Switch liberar).
 - Limites de recurso subidos (pedido do usuário): MemoryHigh 11G/Max 13G/Swap 4G/CPU 600%.
+
+## Update wave3 (parcial, Eden-only — Switch em uso pelo usuário)
+- cellload: cadeia menu->célula mapeada; bloqueios ranqueados: 1) CreateInstance stub,
+  2) GetCanLoad stub-false (AdvanceMovie nunca consome fila new/continue/load),
+  3) CompileFiles nunca roda (guard form14 permanente em _7:332), 4) PlayerCharacter
+  nunca construído (hang TESObjectREFRC2), 5) DoBeforeNewOrLoad stubs return-0.
+- createinstance: CreateInstance real portado/linkado/entrou, crasha antes de retornar
+  (StateBag vtable stub). Próximo: statebag_work (wiring vtable + AS3/Advance).
+- setid: 5 sites nullsafe -> CompileFiles entrou, passou ACTI SetID/SetEditorID,
+  agora trava após stub __RTDynamicCast. Próximo: compilefiles2_work (bisect hang).
+- actorc2: hang = TESObjectREFRC2 (1º sub-ctor); skip inseguro. tesrefr_work bisectando dentro.
+- c1next: 11 guards prontos em cópia; FAIL Eden da variante era obj_list poluído por
+  build concorrente (setid) — builder corrigido p/ regenerar lista limpa. Aguardando PASS.
+- vkpipe: bug spec confirmado (UNIFORM_BUFFER usage bit) corrigido na live; hang NVK =
+  suspeito #1 compilação síncrona sem cache (bisect plan no report).
+- ATENÇÃO builders de variante: build.sh regenera obj_list.txt no dir live link —
+  builds concorrentes poluem um ao outro via symlink farm. Usar cópia real do link dir.
