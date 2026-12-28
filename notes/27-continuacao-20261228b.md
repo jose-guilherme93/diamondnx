@@ -73,3 +73,31 @@ Integrado e validado no Eden nesta sessão:
 - sfheap4 (parcial): core rh0 PASS em cópia; forcing crash diagnosticado =
   vtable MemoryHeapPT fake (isvc_stubs) slot5 CreateHeap NULL via
   ResourceWeakLibC2 após System::Init; fix de layout em teste.
+
+## Update HW (28/12 tarde, Switch acordado): cadeia integ34-40 no CreateMovie real
+Switch voltou (sys-botbase+FTP OK, DBI browser p/ instalar via FTP upload em /switch/*.nsp).
+Progresso HW real, cada crash mais fundo no CreateMovie/BeginSWFLoading genuínos:
+- integ34: crash Locker->EnterCriticalSection->rmutexLock svcBreak (mutex não inicializado).
+  FIX pal_win32.cpp: magic PAL_CS_MAGIC no SpinCount + auto-init em Enter/TryEnter.
+  (boot_stubs CS disease-related; host test OK.)
+- integ35: crash LoadStates::OpenFile->GetLog [0x18] (Ptr<LogState> nulo; Eden página0 tolera).
+  Tentativa logstate_guard (rename) falhou: chamadas intra-TU não são desviadas por rename.
+- integ36: idem (guard não assumiu).
+- integ37: fake LogState zerado em c_f4 (pls+0x18) -> OpenFile OK no HW! MovieDataDef criado,
+  LoadProcess PDB ctor, BeginSWFLoading NORMAL entrou. Crash: Stream::ReadU8 ldrb [pBuffer=0]
+  (Stream PDB em LoadProcess+0x50 nunca construído; TU exec constrói em +0x40).
+- integ38: crash ReadU8 addr0 (buffer null). 
+- integ39: preset pBuffer@pi+96=pi+108 (exec ctor) -> header parseia (magic CWS via File direto);
+  crash PopulateBuffer pInput@pi+32 null no SetPosition refill.
+- integ40: preset pInput@pi+32=passthrough (2_o2 NORMAL) -> PopulateBuffer (FUN_1422fa590)
+  memset p/ destino lixo (layout Stream entre TUs diverge: fbc220 vs fa590 vs exec).
+- Eden PASS mantido em todas (gate ok a cada integ). NSPs: local/nsp/fo4_integ{34..40}.nsp.
+- Lição: rename objcopy NÃO desvia chamadas intra-TU (reloc por índice de símbolo).
+- Nova frente (streamlayout_work): poison heap 0xAA no Eden p/ reproduzir classe HW e
+  unificar layout Stream/ProcessInfo PDB entre TUs. + createinstance, setid, actorc2.
+- Wave2 resultados: sfheap4 core rh0 PASS em cópia (forcing crash diag: fake heap slot5
+  CreateHeap null via ResourceWeakLibC2; fix vtable 32 slots anda, mas blocker secundário
+  heap-exec em forced real scaleform — forcing segue variant-only, core NÃO integrado ainda);
+  movieview: gap CreateInstance/StateBag/Advance/HAL mapeado; compilefiles: BGSExplosion
+  vtable forte + boot_stubs 6367 vtables expandidas + form14 guard (variant Eden: CompileFiles
+  real entrou, travou no próximo SetID TESObjectACTI); playerchar: hang dentro de ActorC2.
