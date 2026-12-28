@@ -162,3 +162,18 @@ Progresso HW real, cada crash mais fundo no CreateMovie/BeginSWFLoading genuíno
 - sfheap5: core rh0 PASS (rebase pendente p/ integrar) + FORCING PASS em variante
   (System::Init real executa com heap fake corrigido; segue variant-only).
 - Pendente HW: fix ScrapHas/allocator (scraphas_work no Eden c/ allocator falho).
+
+## Update HW integ46: BOOT LIMPO COMPLETO (primeiro com tudo real)
+Log HW 2334 linhas, sem crash novo. Marcos verificados no boot.log:
+- Áudio: Main_AudioInit EXIT (pump whitelist jobthr).
+- CreateMovie HW completo: OpenFile -> MovieDataDef::Create -> BeginSWFLoading NORMAL
+  (pInput preset) -> tail FUN_1421f6b10 returned -> Execute ENTER/EXIT -> SUCCESS non-null.
+- Formload: pending=7, PROCESS-DEFERRED ok=7/7 (Fallout4.esm 1741622 records + 6 DLCs parseados no HW).
+- SortAndLoadPluginsFromPluginsFile passou (guards ScrapHas + HeapPtrArray loop).
+- MainMenu factory chamado no HW (static pool), guards c1next dispararam sem crash;
+  ProcessMessages REAL rodou (post-ProcessMessages x100 no log M5).
+- M5 loop 100/100, frame=1 OK, M6 shutdown complete, WinMain rc=0, saída limpa p/ HOME.
+Diferença vs integ22: lá o boot limpo era com probe stubbado; integ46 é com CreateMovie
+real + áudio real + 7 ESMs. Ainda falta: CreateInstance (view) p/ pixels do menu —
+frames continuam clear-only (1 frame apresentado).
+NSP integ46: local/nsp/fo4_integ46.nsp sha 4b1fd68b…
