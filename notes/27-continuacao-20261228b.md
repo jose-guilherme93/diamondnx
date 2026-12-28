@@ -177,3 +177,17 @@ Diferença vs integ22: lá o boot limpo era com probe stubbado; integ46 é com C
 real + áudio real + 7 ESMs. Ainda falta: CreateInstance (view) p/ pixels do menu —
 frames continuam clear-only (1 frame apresentado).
 NSP integ46: local/nsp/fo4_integ46.nsp sha 4b1fd68b…
+
+## Update HW integ49: CreateInstance VIEW não-nula no HW!
+- sb3 integrado (datablob 3 quads adj16 + SetState/GetStateAddRef reais + CreateInstance
+  8190/8270 port + stubs slot10 oversize + fabricated AS3Support/MovieImpl).
+- integ48 crash HW: InitWindowsKeyMap (entries lixo) -> guard skip (keymap_guard) + PAD flood removido.
+- integ49 HW: [SB_WORK] CreateInstance_8190 => 0x5dd6cb5a0 (view não-nula!), Advance(0)
+  executou dentro do CreateInstance. Boot limpo completo (3463 linhas, M6 rc=0, pending=7,
+  PROCESS-DEFERRED ok=7/7, allocfix ativo). Frames ainda clear-only (view não renderizada).
+- compilefiles2 RESOLVIDO no Eden: CompileFiles retorna (9 root causes: CreateHandle lock spin,
+  vcalls nulos x5, __dynamic_cast, LoadQueuedPriority, ring-drain CAS). Guards destilados em
+  cf2_guards.cpp — integrar como integ50.
+- Próximo p/ pixels: AS3Support::CreateMovie real (FUN_1422ee910 slot1; crasha PC=0 no ctor
+  MovieImpl FUN_1420f7630) + MovieImpl::Init reais substituindo stubs fabricados do sb3,
+  depois HAL display/render drive.

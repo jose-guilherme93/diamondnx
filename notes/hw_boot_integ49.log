@@ -1,0 +1,3463 @@
+M0 entry (f4boot.nro headless, no Vulkan, no consoleInit)
+[jobthr] mode=COOP cap=-1 (default_mode=0 default_cap=2) base=0x4b6cfb20
+M0 heap fake=[0x5b1e00000,0x5b1e40000) sbrk_base=0xffffffffffffffff nxheap=2147483648 end=0x57434ca0 argdata=0x57435000
+M0 heap_start.0=0x0
+M0 datablob=0x52c24798
+M0 fix BSStringPool real base=0x55b7fd18
+M0 fix singleton node 0 fn=0x4d8d2484
+M0 fix singleton node 1 fn=0x4d8d2b28
+M0 fix singleton node 2 fn=0x4d960290
+M0 fix singleton node 3 fn=0x4dab2538
+M0 fix DAT_14382a4d0 vptr 0x52dd5700 -> 0x52dd56f8
+M0 fix DAT_14382a4c8 vptr 0x52dd5690 -> 0x52dd5688
+M1 CRT initterm start: xi=5 xc=24636 (mapped data blob)
+M1 TLS indices: DAT_145b02960=0 DAT_145b02f18=1
+[pal-core] stub __set_app_type
+[pal-core] stub EncodePointer
+[pal-core] stub _calloc_crt
+M1 fake INI collections: set=0x5b2bc4830 pref=0x5b2bc4980
+M1 fake INI check: expected_vt=0x52418638 set_vt=0x52418638 pref_vt=0x52418638
+[fe30] enter
+[pool] init locks/buckets once base=0x55b7fd18
+[fe30] after 141b41ca0
+[fe30] after 142936bcc
+[av] derivacao ignorada (ABI std::function MSVC)
+[av] derivacao ignorada (ABI std::function MSVC)
+[av] derivacao ignorada (ABI std::function MSVC)
+[av] derivacao ignorada (ABI std::function MSVC)
+[av] derivacao ignorada (ABI std::function MSVC)
+[av] derivacao ignorada (ABI std::function MSVC)
+[av] derivacao ignorada (ABI std::function MSVC)
+[av] derivacao ignorada (ABI std::function MSVC)
+[av] derivacao ignorada (ABI std::function MSVC)
+[av] derivacao ignorada (ABI std::function MSVC)
+[av] derivacao ignorada (ABI std::function MSVC)
+[av] derivacao ignorada (ABI std::function MSVC)
+[av] derivacao ignorada (ABI std::function MSVC)
+[av] derivacao ignorada (ABI std::function MSVC)
+[av] derivacao ignorada (ABI std::function MSVC)
+[av] derivacao ignorada (ABI std::function MSVC)
+[av] derivacao ignorada (ABI std::function MSVC)
+[av] derivacao ignorada (ABI std::function MSVC)
+[av] derivacao ignorada (ABI std::function MSVC)
+[av] derivacao ignorada (ABI std::function MSVC)
+[av] derivacao ignorada (ABI std::function MSVC)
+[av] derivacao ignorada (ABI std::function MSVC)
+[av] derivacao ignorada (ABI std::function MSVC)
+[av] derivacao ignorada (ABI std::function MSVC)
+[av] derivacao ignorada (ABI std::function MSVC)
+[av] derivacao ignorada (ABI std::function MSVC)
+[av] derivacao ignorada (ABI std::function MSVC)
+[av] derivacao ignorada (ABI std::function MSVC)
+[av] derivacao ignorada (ABI std::function MSVC)
+[av] derivacao ignorada (ABI std::function MSVC)
+[av] derivacao ignorada (ABI std::function MSVC)
+[av] derivacao ignorada (ABI std::function MSVC)
+[av] derivacao ignorada (ABI std::function MSVC)
+[av] derivacao ignorada (ABI std::function MSVC)
+[av] derivacao ignorada (ABI std::function MSVC)
+[av] derivacao ignorada (ABI std::function MSVC)
+[av] derivacao ignorada (ABI std::function MSVC)
+[av] derivacao ignorada (ABI std::function MSVC)
+[av] derivacao ignorada (ABI std::function MSVC)
+[av] derivacao ignorada (ABI std::function MSVC)
+[av] derivacao ignorada (ABI std::function MSVC)
+[av] derivacao ignorada (ABI std::function MSVC)
+[av] derivacao ignorada (ABI std::function MSVC)
+[av] derivacao ignorada (ABI std::function MSVC)
+[av] derivacao ignorada (ABI std::function MSVC)
+[av] derivacao ignorada (ABI std::function MSVC)
+[av] derivacao ignorada (ABI std::function MSVC)
+[av] derivacao ignorada (ABI std::function MSVC)
+[av] derivacao ignorada (ABI std::function MSVC)
+[av] derivacao ignorada (ABI std::function MSVC)
+[av] derivacao ignorada (ABI std::function MSVC)
+[av] derivacao ignorada (ABI std::function MSVC)
+[av] derivacao ignorada (ABI std::function MSVC)
+[av] derivacao ignorada (ABI std::function MSVC)
+[av] derivacao ignorada (ABI std::function MSVC)
+[av] derivacao ignorada (ABI std::function MSVC)
+[av] derivacao ignorada (ABI std::function MSVC)
+[av] derivacao ignorada (ABI std::function MSVC)
+[av] derivacao ignorada (ABI std::function MSVC)
+[av] derivacao ignorada (ABI std::function MSVC)
+[av] derivacao ignorada (ABI std::function MSVC)
+[av] derivacao ignorada (ABI std::function MSVC)
+[av] derivacao ignorada (ABI std::function MSVC)
+[av] derivacao ignorada (ABI std::function MSVC)
+[av] derivacao ignorada (ABI std::function MSVC)
+[av] derivacao ignorada (ABI std::function MSVC)
+[av] derivacao ignorada (ABI std::function MSVC)
+[av] derivacao ignorada (ABI std::function MSVC)
+[av] derivacao ignorada (ABI std::function MSVC)
+[av] derivacao ignorada (ABI std::function MSVC)
+[av] derivacao ignorada (ABI std::function MSVC)
+[av] derivacao ignorada (ABI std::function MSVC)
+[av] derivacao ignorada (ABI std::function MSVC)
+[av] derivacao ignorada (ABI std::function MSVC)
+[av] derivacao ignorada (ABI std::function MSVC)
+[av] derivacao ignorada (ABI std::function MSVC)
+[av] derivacao ignorada (ABI std::function MSVC)
+[av] derivacao ignorada (ABI std::function MSVC)
+[av] derivacao ignorada (ABI std::function MSVC)
+[av] derivacao ignorada (ABI std::function MSVC)
+[av] derivacao ignorada (ABI std::function MSVC)
+[av] derivacao ignorada (ABI std::function MSVC)
+[av] derivacao ignorada (ABI std::function MSVC)
+[av] derivacao ignorada (ABI std::function MSVC)
+[av] derivacao ignorada (ABI std::function MSVC)
+[av] derivacao ignorada (ABI std::function MSVC)
+[av] derivacao ignorada (ABI std::function MSVC)
+[av] derivacao ignorada (ABI std::function MSVC)
+[av] derivacao ignorada (ABI std::function MSVC)
+[av] derivacao ignorada (ABI std::function MSVC)
+[av] derivacao ignorada (ABI std::function MSVC)
+[av] derivacao ignorada (ABI std::function MSVC)
+[av] derivacao ignorada (ABI std::function MSVC)
+[av] derivacao ignorada (ABI std::function MSVC)
+[av] derivacao ignorada (ABI std::function MSVC)
+[av] derivacao ignorada (ABI std::function MSVC)
+[av] derivacao ignorada (ABI std::function MSVC)
+[av] derivacao ignorada (ABI std::function MSVC)
+[av] derivacao ignorada (ABI std::function MSVC)
+[av] derivacao ignorada (ABI std::function MSVC)
+[av] derivacao ignorada (ABI std::function MSVC)
+[av] derivacao ignorada (ABI std::function MSVC)
+[av] derivacao ignorada (ABI std::function MSVC)
+[av] derivacao ignorada (ABI std::function MSVC)
+[av] derivacao ignorada (ABI std::function MSVC)
+[av] derivacao ignorada (ABI std::function MSVC)
+[av] derivacao ignorada (ABI std::function MSVC)
+[av] derivacao ignorada (ABI std::function MSVC)
+[av] derivacao ignorada (ABI std::function MSVC)
+[av] derivacao ignorada (ABI std::function MSVC)
+[av] derivacao ignorada (ABI std::function MSVC)
+[av] derivacao ignorada (ABI std::function MSVC)
+[av] derivacao ignorada (ABI std::function MSVC)
+[av] derivacao ignorada (ABI std::function MSVC)
+[av] derivacao ignorada (ABI std::function MSVC)
+[av] derivacao ignorada (ABI std::function MSVC)
+[av] derivacao ignorada (ABI std::function MSVC)
+[av] derivacao ignorada (ABI std::function MSVC)
+[av] derivacao ignorada (ABI std::function MSVC)
+[av] derivacao ignorada (ABI std::function MSVC)
+[av] derivacao ignorada (ABI std::function MSVC)
+[av] derivacao ignorada (ABI std::function MSVC)
+[av] derivacao ignorada (ABI std::function MSVC)
+[av] derivacao ignorada (ABI std::function MSVC)
+[av] derivacao ignorada (ABI std::function MSVC)
+[av] derivacao ignorada (ABI std::function MSVC)
+[av] derivacao ignorada (ABI std::function MSVC)
+[av] derivacao ignorada (ABI std::function MSVC)
+[av] derivacao ignorada (ABI std::function MSVC)
+[av] derivacao ignorada (ABI std::function MSVC)
+[av] derivacao ignorada (ABI std::function MSVC)
+[av] derivacao ignorada (ABI std::function MSVC)
+[av] derivacao ignorada (ABI std::function MSVC)
+[av] derivacao ignorada (ABI std::function MSVC)
+[av] derivacao ignorada (ABI std::function MSVC)
+[av] derivacao ignorada (ABI std::function MSVC)
+[av] derivacao ignorada (ABI std::function MSVC)
+[av] derivacao ignorada (ABI std::function MSVC)
+[av] derivacao ignorada (ABI std::function MSVC)
+[av] derivacao ignorada (ABI std::function MSVC)
+[av] derivacao ignorada (ABI std::function MSVC)
+[av] derivacao ignorada (ABI std::function MSVC)
+[av] derivacao ignorada (ABI std::function MSVC)
+[av] derivacao ignorada (ABI std::function MSVC)
+[av] derivacao ignorada (ABI std::function MSVC)
+[av] derivacao ignorada (ABI std::function MSVC)
+[av] derivacao ignorada (ABI std::function MSVC)
+[av] derivacao ignorada (ABI std::function MSVC)
+[av] derivacao ignorada (ABI std::function MSVC)
+[av] derivacao ignorada (ABI std::function MSVC)
+[av] derivacao ignorada (ABI std::function MSVC)
+[av] derivacao ignorada (ABI std::function MSVC)
+[av] derivacao ignorada (ABI std::function MSVC)
+[av] derivacao ignorada (ABI std::function MSVC)
+[av] derivacao ignorada (ABI std::function MSVC)
+[av] derivacao ignorada (ABI std::function MSVC)
+[av] derivacao ignorada (ABI std::function MSVC)
+[av] derivacao ignorada (ABI std::function MSVC)
+[av] derivacao ignorada (ABI std::function MSVC)
+[av] derivacao ignorada (ABI std::function MSVC)
+[av] derivacao ignorada (ABI std::function MSVC)
+[av] derivacao ignorada (ABI std::function MSVC)
+[av] derivacao ignorada (ABI std::function MSVC)
+[av] derivacao ignorada (ABI std::function MSVC)
+[av] derivacao ignorada (ABI std::function MSVC)
+[av] derivacao ignorada (ABI std::function MSVC)
+[av] derivacao ignorada (ABI std::function MSVC)
+[av] derivacao ignorada (ABI std::function MSVC)
+[av] derivacao ignorada (ABI std::function MSVC)
+[av] derivacao ignorada (ABI std::function MSVC)
+[av] derivacao ignorada (ABI std::function MSVC)
+[av] derivacao ignorada (ABI std::function MSVC)
+[av] derivacao ignorada (ABI std::function MSVC)
+[av] derivacao ignorada (ABI std::function MSVC)
+[av] derivacao ignorada (ABI std::function MSVC)
+[av] derivacao ignorada (ABI std::function MSVC)
+[av] derivacao ignorada (ABI std::function MSVC)
+[av] derivacao ignorada (ABI std::function MSVC)
+[av] derivacao ignorada (ABI std::function MSVC)
+[av] derivacao ignorada (ABI std::function MSVC)
+[av] derivacao ignorada (ABI std::function MSVC)
+[av] derivacao ignorada (ABI std::function MSVC)
+[av] derivacao ignorada (ABI std::function MSVC)
+[av] derivacao ignorada (ABI std::function MSVC)
+[av] derivacao ignorada (ABI std::function MSVC)
+[av] derivacao ignorada (ABI std::function MSVC)
+[av] derivacao ignorada (ABI std::function MSVC)
+[av] derivacao ignorada (ABI std::function MSVC)
+[av] derivacao ignorada (ABI std::function MSVC)
+[av] derivacao ignorada (ABI std::function MSVC)
+[av] derivacao ignorada (ABI std::function MSVC)
+[av] derivacao ignorada (ABI std::function MSVC)
+[av] derivacao ignorada (ABI std::function MSVC)
+[av] derivacao ignorada (ABI std::function MSVC)
+[av] derivacao ignorada (ABI std::function MSVC)
+[av] derivacao ignorada (ABI std::function MSVC)
+[av] derivacao ignorada (ABI std::function MSVC)
+[av] derivacao ignorada (ABI std::function MSVC)
+[av] derivacao ignorada (ABI std::function MSVC)
+[av] derivacao ignorada (ABI std::function MSVC)
+[av] derivacao ignorada (ABI std::function MSVC)
+[av] derivacao ignorada (ABI std::function MSVC)
+[av] derivacao ignorada (ABI std::function MSVC)
+[av] derivacao ignorada (ABI std::function MSVC)
+[fix] RegistrationLists NULL: registro ignorado
+[fix] CombatBlackboardManager NULL: AddFlag ignorado
+[fix] FUN_141001b70 args invalidos: ignorado
+[dispatch] RegisterMenu('BarterMenu') UI invalid -> constructing UI first
+[ui] constructing UI via real C1 (_ZN13f4m_1420419c02UIC1Ev)
+[ui] UI real C1 constructed at=0x0000000057216520
+[ui] UI vptr=0x0000000051d913b8
+[ui] DAT_1458d0898=0x0000000057216520
+[ui] UIMessageQueue=0x000000005658fc68
+[dispatch] RegisterMenu('BarterMenu') create=0x4f80bce0 update=0x0
+[layout] RegisterMenu entries null -> static 256 buckets
+[dispatch] RegisterMenu('ButtonBarMenu') create=0x4f80bd08 update=0x0
+[dispatch] RegisterMenu('CookingMenu') create=0x4f71d2cc update=0x0
+[dispatch] RegisterMenu('ExamineConfirmMenu') create=0x4f71d2d8 update=0x0
+[dispatch] RegisterMenu('ExamineMenu') create=0x4f71d314 update=0x0
+[dispatch] RegisterMenu('GenericMenu') create=0x4f71d334 update=0x0
+[dispatch] RegisterMenu('PipboyOpeningSequenceMenu') create=0x4f71d338 update=0x0
+[dispatch] RegisterMenu('LevelUpMenu') create=0x4f71d348 update=0x0
+[dispatch] RegisterMenu('LooksMenu') create=0x4f71d360 update=0x0
+[dispatch] RegisterMenu('CreationClubMenu') create=0x4f80c034 update=0x0
+[dispatch] RegisterMenu('MultiActivateMenu') create=0x4f71d3c0 update=0x0
+[dispatch] RegisterMenu('PauseMenu') create=0x4f71d3d0 update=0x0
+[dispatch] RegisterMenu('PipboyHolotapeMenu') create=0x4f71d3e0 update=0x0
+[dispatch] RegisterMenu('TerminalHolotapeMenu') create=0x4f71d3e4 update=0x0
+[dispatch] RegisterMenu('PipboyMenu') create=0x4f80c444 update=0x0
+[dispatch] RegisterMenu('PlayBinkMenu') create=0x4f80c6b4 update=0x0
+[dispatch] RegisterMenu('PowerArmorModMenu') create=0x4f80c6c0 update=0x0
+[dispatch] RegisterMenu('PromptMenu') create=0x4f80c6e8 update=0x0
+[dispatch] RegisterMenu('RobotModMenu') create=0x4f80c708 update=0x0
+[dispatch] RegisterMenu('ScopeMenu') create=0x4f80c738 update=0x0
+[dispatch] RegisterMenu('SPECIALMenu') create=0x4f71d4c8 update=0x0
+[dispatch] RegisterMenu('StreamingInstallMenu') create=0x4f80c88c update=0x0
+[dispatch] RegisterMenu('TerminalMenu') create=0x4f80c90c update=0x0
+[dispatch] RegisterMenu('TerminalMenuButtons') create=0x4f80c904 update=0x0
+[dispatch] RegisterMenu('VATSMenu') create=0x4f80c9bc update=0x4f80c9b8
+[dispatch] RegisterMenu('VertibirdMenu') create=0x4f80ca0c update=0x0
+[dispatch] RegisterMenu('VignetteMenu') create=0x4f80ca14 update=0x0
+[dispatch] RegisterMenu('WorkshopMenu') create=0x4f80ca6c update=0x0
+[dispatch] RegisterMenu('Workshop_CaravanMenu') create=0x4f80cae4 update=0x0
+[fix] FactoryInstance NULL: registro ignorado
+[fix] SingletonArray NULL: StrafeTimer ignorado
+[fix] SingletonArray NULL: BlackboardMember ignorado
+[fix] SingletonArray NULL: OptimalRangeTimer ignorado
+[fix] FactoryInstance NULL: registro ignorado
+[dispatch] RegisterMenu('BookMenu') create=0x4f811bd0 update=0x0
+[dispatch] RegisterMenu('Console') create=0x4f811c6c update=0x0
+[dispatch] RegisterMenu('ConsoleNativeUIMenu') create=0x4f811d00 update=0x0
+[dispatch] RegisterMenu('ContainerMenu') create=0x4f811d0c update=0x0
+[dispatch] RegisterMenu('CreditsMenu') create=0x4f811d58 update=0x0
+[dispatch] RegisterMenu('CursorMenu') create=0x4f811d60 update=0x0
+[dispatch] RegisterMenu('DialogueMenu') create=0x4f811d6c update=0x0
+[dispatch] RegisterMenu('FaderMenu') create=0x4f811d94 update=0x0
+[dispatch] RegisterMenu('FavoritesMenu') create=0x4f811da0 update=0x0
+[dispatch] RegisterMenu('HUDMenu') create=0x4f811e34 update=0x0
+[dispatch] RegisterMenu('PowerArmorHUDMenu') create=0x4f811e3c update=0x0
+[dispatch] RegisterMenu('LoadingMenu') create=0x4f811f20 update=0x0
+[dispatch] RegisterMenu('LockpickingMenu') create=0x4f811f90 update=0x0
+[dispatch] RegisterMenu('MainMenu') create=0x4f812044 update=0x0
+[dispatch] RegisterMenu('MessageBoxMenu') create=0x4f8120d4 update=0x0
+[dispatch] RegisterMenu('SafeZoneMenu') create=0x4f8120dc update=0x0
+[dispatch] RegisterMenu('SitWaitMenu') create=0x4f8120e8 update=0x0
+[dispatch] RegisterMenu('SleepWaitMenu') create=0x4f812120 update=0x0
+[dispatch] RegisterMenu('TitleSequenceMenu') create=0x4f81215c update=0x0
+[dispatch] RegisterMenu('TutorialMenu') create=0x4f812178 update=0x0
+[fix] FactoryManager NULL: registro ignorado
+[fix] FactoryInstance NULL: registro ignorado
+[fix] FactoryManager NULL: registro ignorado
+[fix] FactoryManager NULL: registro ignorado
+[fix] FactoryInstance NULL: registro ignorado
+[fix] FactoryInstance NULL: registro ignorado
+[fix] FactoryInstance NULL: registro ignorado
+[fix] FactoryInstance NULL: registro ignorado
+[fix] FactoryInstance NULL: registro ignorado
+[fix] FactoryInstance NULL: registro ignorado
+[fix] FactoryInstance NULL: registro ignorado
+[fix] BSTFactoryManager NULL (142b3c960): Init ignorado
+[fix] BSTFactoryManager NULL (142b3c960): Init ignorado
+[fix] FactoryInstance NULL: registro ignorado
+[fix] FactoryInstance NULL: registro ignorado
+[fix] FactoryInstance NULL: registro ignorado
+[fix] skip FUN_142b45a60 (MSVC string ABI)
+M1 CRT initterm done: xi_called=4 xc_called=18162 xc_deferred=0 xc_skipped=6473 xc_gcc_called=472 all_ctors=1
+M1 TLS final: DAT_145b02960=2 DAT_145b02f18=1
+[pool] atexit destructor skipped (static blob pool)
+M1 GCC .init_array skipped (PE CRT arrays already run in order)
+M2 WinMain enter (FUN_140d35930)
+M3 init enter (FUN_140d360a0), hInstance=0x140000000
+M3 consoleExit early (vk_init_eager present)
+M3a COM + paths + FindWindowA
+[pal-core] stub _access
+[M3a SDM/UserIdentityCache]
+[pal-core] stub GetUserNameA
+[M3a SDM] enter
+[M3a SDM] new GlobalLocations
+[M3a SDM] call 141b82500
+[M3a SDM] call RegisterDefaultLocations
+[M3a SDM] call ReadBuffer InitSDM
+[M3a SDM] call 141b80520
+[M3a SDM] set pLocations
+[M3a SDM] call 141b80270
+[M3a SDM] call 141b803d0
+[M3a SDM] call Archive2 InitSDM
+[ArchMgr] prefix before 59d90
+[ArchMgr] prefix after 59d90 before 746e0
+[ArchMgr] prefix after 746e0
+[ArchMgr] manager after members before 7b0a0
+[ArchMgr] manager after 7b0a0 before 7aef0
+[ArchMgr] manager after 7aef0
+[M3a SDM] call SDirectory2 InitSDM
+[M3a SDM] done
+[M3a TexDB] enter
+[M3a TexDB] GetLocationRoot
+[M3a TexDB] ctor FUN_141c99400
+[M3a TexDB] InitNullTextures
+[fix] BSReadWriteLock::LockForWrite ptr invalido: ignorado
+[M3a/TexDB] 141b72000 null cursor/owner -> miss
+[fix] BSReadWriteLock::UnlockWrite ptr invalido: ignorado
+[M3a TexDB] RegisterDBForExtension 1/2/3
+[fix] skip TexDB BSResource::RegisterDBForExtension (lock layout)
+[M3a TexDB] alloc singleton
+[M3a TexDB] done
+[pal-core] stub _time64
+[dbg] 411a0 pre flag=0 slot=0x0 opt=0x5b2643510
+[dbg] 411a0 post flag=1 slot=0x5b2643570 alloc=0x5b2643540 vt=0x52e279c0
+[dbg] step FUN_141bb74a0 mgr=0x5b2643570 alloc=0x5b2643540
+[dbg] step FUN_141ba88a0 mgr=0x5b2643570 alloc=0x5b2643540
+[dbg] step FUN_141bab2f0 mgr=0x5b2643570 alloc=0x5b2643540
+[dbg] step FUN_141bd2030 mgr=0x5b2643570 alloc=0x5b2643540
+[dbg] step FUN_141bcf530 mgr=0x5b2643570 alloc=0x5b2643540
+[dbg] step FUN_141bba480 mgr=0x5b2643570 alloc=0x5b2643540
+[dbg] w7750 sz=8192 mgr=0x5b2643570 alloc=0x5b2643540 vt=0x52e279c0 e0=0x4f7174d8 e2=0x4f7174d8 e7=0x4f7174d8
+[ih] before FUN_141d6fe50
+[bhkw] enter
+[bhkw] after setcsr
+[va] n=1 addr=0x0 size=20040000 type=2000 prot=4
+[va] after committed calloc=0x5b26461c0 pages=20040
+[va] reserve -> base=0x5b3300000 sz=20040000 nres=1
+[va] n=2 addr=0x5b3300000 size=40000 type=1000 prot=4
+[bhkw] after FUN_141a7ead0
+[va] n=3 addr=0x0 size=400000 type=2000 prot=4
+[va] after committed calloc=0x5b2a8a210 pages=400
+[va] reserve -> base=0x5b2680000 sz=400000 nres=2
+[va] n=4 addr=0x5b2680000 size=400000 type=1000 prot=4
+[bhkw] after mainInit
+[bhkw] after SetMainInit
+[Havok] 699270 enter
+[Havok] router nonnull
+[Havok] router=5655bbb8 tmp=5386e108 heap=5655b9f8 dbg=5655b9f8 slv=5655b588 usr=5655b9f8 vt=52e5dc70
+[Havok] vt0=4e0555a4 vt1=4b6c2664 vt2=4b6c26ec vt3=4e0a02d4
+[Havok] before BlockAlloc
+[Havok] state=5b2a8a340 heap2=5655b9f8 dbg2=5655b9f8
+[Havok] BlockAlloc ok
+[is2] call i=0 node=5387ccb0 name='hkUuidPseudoRandomGenerator' fn=4e1b2f88 a=5658fb48 b=0 c=0 dum=0 dvt=0
+[is2] ret i=0 node=5387ccb0 name='hkUuidPseudoRandomGenerator' fn=4e1b2f88 a=5658fb48 b=5b2a8a490 c=0 dum=0 dvt=0
+[is2] stored i=0 node=5387ccb0 name='hkUuidPseudoRandomGenerator' fn=4e1b2f88 a=5658fb48 b=5b2a8a490 c=0 dum=0 dvt=0
+[is2] call i=1 node=53853618 name='hkProcessFactory' fn=4dab2538 a=55b22938 b=0 c=0 dum=0 dvt=0
+[d1200] idx=2 tls=5655bbb8 hp=5655b9f8 vp=52e5dc70 fn=4b6c2664
+[d1200] result=5b2a8aef0
+[is2] ret i=1 node=53853618 name='hkProcessFactory' fn=4dab2538 a=55b22938 b=5b2a8aef0 c=0 dum=0 dvt=0
+[is2] stored i=1 node=53853618 name='hkProcessFactory' fn=4dab2538 a=55b22938 b=5b2a8aef0 c=0 dum=0 dvt=0
+[is2] call i=2 node=5384c2b8 name='hkDebugDisplay' fn=4d9cee1c a=55b20360 b=0 c=0 dum=0 dvt=0
+[dbg-e99] tls=0x5655bbb8 heap=0x5655b9f8 vt=0x52e5dc70 slot1=0x4b6c2664
+[dbg-e99] result=0x5b2a8afd0
+[is2] ret i=2 node=5384c2b8 name='hkDebugDisplay' fn=4d9cee1c a=55b20360 b=5b2a8afd0 c=0 dum=0 dvt=0
+[is2] stored i=2 node=5384c2b8 name='hkDebugDisplay' fn=4d9cee1c a=55b20360 b=5b2a8afd0 c=0 dum=0 dvt=0
+[is2] call i=3 node=5384a3c8 name='hkDummySingleton' fn=4d964bd8 a=55b1fa08 b=0 c=0 dum=0 dvt=0
+[dbg-dummy] obj=5b2a8b090 vt=52de5ca0 u8=ffff0001
+[is2] ret i=3 node=5384a3c8 name='hkDummySingleton' fn=4d964bd8 a=55b1fa08 b=5b2a8b090 c=0 dum=0 dvt=0
+[is2] stored i=3 node=5384a3c8 name='hkDummySingleton' fn=4d964bd8 a=55b1fa08 b=5b2a8b090 c=0 dum=5b2a8b090 dvt=52de5ca0
+[is2] call i=4 node=5384a348 name='hkHardwareInfo' fn=4d960290 a=55b1f9f8 b=0 c=0 dum=5b2a8b090 dvt=52de5ca0
+[pal-core] LoadLibraryA('kernel32.dll') -> NULL
+[is2] ret i=4 node=5384a348 name='hkHardwareInfo' fn=4d960290 a=55b1f9f8 b=5b2a8b0e0 c=0 dum=5b2a8b090 dvt=52de5ca0
+[is2] stored i=4 node=5384a348 name='hkHardwareInfo' fn=4d960290 a=55b1f9f8 b=5b2a8b0e0 c=0 dum=5b2a8b090 dvt=52de5ca0
+[is2] call i=5 node=53849500 name='hknpGlobals' fn=4b6c1c90 a=55b1f860 b=0 c=0 dum=5b2a8b090 dvt=52de5ca0
+[hknp2] ctor this=5b2a8b140 arr=5b2a8b240 cap=80000000
+[hknp2] after reserve data=5b2a8b290 size=0 cap=31
+[hknp2] ctor done size=31 data=5b2a8b290
+[is2] ret i=5 node=53849500 name='hknpGlobals' fn=4b6c1c90 a=55b1f860 b=5b2a8b140 c=0 dum=5b2a8b090 dvt=52de5ca0
+[is2] stored i=5 node=53849500 name='hknpGlobals' fn=4b6c1c90 a=55b1f860 b=5b2a8b140 c=0 dum=5b2a8b090 dvt=52de5ca0
+[is2] call i=6 node=538494e0 name='hkTypeInfoRegistry' fn=4d8d1e6c a=55b1f850 b=0 c=0 dum=5b2a8b090 dvt=52de5ca0
+[is2] ret i=6 node=538494e0 name='hkTypeInfoRegistry' fn=4d8d1e6c a=55b1f850 b=5b2a8b5e0 c=0 dum=5b2a8b090 dvt=52de5ca0
+[is2] stored i=6 node=538494e0 name='hkTypeInfoRegistry' fn=4d8d1e6c a=55b1f850 b=5b2a8b5e0 c=0 dum=5b2a8b090 dvt=52de5ca0
+[is2] call i=7 node=538494c0 name='hkDefaultClassNameRegistry' fn=4d8d2b28 a=55b1f848 b=0 c=0 dum=5b2a8b090 dvt=52de5ca0
+[is2] ret i=7 node=538494c0 name='hkDefaultClassNameRegistry' fn=4d8d2b28 a=55b1f848 b=5b2a8b640 c=0 dum=5b2a8b090 dvt=52de5ca0
+[is2] stored i=7 node=538494c0 name='hkDefaultClassNameRegistry' fn=4d8d2b28 a=55b1f848 b=5b2a8b640 c=0 dum=5b2a8b090 dvt=52de5ca0
+[is2] call i=8 node=53849470 name='hkVtableClassRegistry' fn=4d8d2484 a=55b1f840 b=0 c=0 dum=5b2a8b090 dvt=52de5ca0
+[nw] n=1 bytes=20 -> 5b2a8b6a0
+[is2] ret i=8 node=53849470 name='hkVtableClassRegistry' fn=4d8d2484 a=55b1f840 b=5b2a8b6a0 c=0 dum=5b2a8b090 dvt=52de5ca0
+[is2] stored i=8 node=53849470 name='hkVtableClassRegistry' fn=4d8d2484 a=55b1f840 b=5b2a8b6a0 c=0 dum=5b2a8b090 dvt=52de5ca0
+[is2] call i=9 node=53849398 name='hkSerializeDeprecated' fn=4d8d18f4 a=55b1f820 b=0 c=0 dum=5b2a8b090 dvt=52de5ca0
+[is2] ret i=9 node=53849398 name='hkSerializeDeprecated' fn=4d8d18f4 a=55b1f820 b=55b1f828 c=0 dum=5b2a8b090 dvt=52de5ca0
+[is2] stored i=9 node=53849398 name='hkSerializeDeprecated' fn=4d8d18f4 a=55b1f820 b=55b1f828 c=0 dum=5b2a8b090 dvt=52de5ca0
+[is2] call i=10 node=53849298 name='hkVersionPatchManager' fn=4d8cd99c a=55b1f810 b=0 c=0 dum=5b2a8b090 dvt=52de5ca0
+[fix] factory 1417f7140 provider=5655b9f8 object=5b2a8b700
+[is2] ret i=10 node=53849298 name='hkVersionPatchManager' fn=4d8cd99c a=55b1f810 b=5b2a8b700 c=0 dum=5b2a8b090 dvt=52de5ca0
+[is2] stored i=10 node=53849298 name='hkVersionPatchManager' fn=4d8cd99c a=55b1f810 b=5b2a8b700 c=0 dum=5b2a8b090 dvt=52de5ca0
+[is2] call i=11 node=53842d60 name='hkBuiltinTypeRegistry' fn=4d60b14c a=55b1b328 b=0 c=0 dum=5b2a8b090 dvt=52de5ca0
+[nw] n=2 bytes=10 -> 5b2a8b820
+[fix] skip hkDefaultBuiltinTypeRegistry::init
+[is2] ret i=11 node=53842d60 name='hkBuiltinTypeRegistry' fn=4d60b14c a=55b1b328 b=5b2a8b820 c=0 dum=5b2a8b090 dvt=52de5ca0
+[is2] stored i=11 node=53842d60 name='hkBuiltinTypeRegistry' fn=4d60b14c a=55b1b328 b=5b2a8b820 c=0 dum=5b2a8b090 dvt=52de5ca0
+[is2] done i=13 node=0 name='' fn=0 a=0 b=0 c=0 dum=0 dvt=0
+[base] DAT_145b07270 obj=5b2a8b090 vt=52de5ca0 vf0=4d965ac8 vf1=4b718758 vf4=4d965bf8
+[bhkw] after hkBaseSystem::init
+[bhkw] after AddThread
+[bhkw] after RegisterLoader x5
+[bhkw] after MultithreadedSystem
+[bhkw] after BipedOrientationController
+[bhkw] after CharacterController::InitSDM
+[bhkw] after CollisionQuery::InitSDM
+[bhkw] after BSConnectPoint::RegisterLoaders
+[bhkw] after Codec+Backface
+[nw] n=3 bytes=38 -> 5b2a8ccd0
+[ht] blockAlloc n=800090 -> 5b1e41010
+[nw] n=4 bytes=38 -> 5b26410e0
+[ht] blockAlloc n=800090 -> 5d33404f0
+[bhkw] after BlockStreamAllocators
+[bhkw] pre Unk_70 tls=5655bbb8 userData=5655b9f8 vt=52e5dc70 s60=4e0a06a8
+[bhkw] skip Unk_70 (headless)
+[bhkw] after Unk_70
+[bhkw] after cloth SetSize
+[ih] after FUN_141d6fe50
+[ih] after sink
+[nw] n=5 bytes=30 -> 5b2641160
+[nw] n=6 bytes=10 -> 5b26411d0
+[headless] skip BSSystemUtility::Initialize
+[M3b INI/settings/heap]
+[M3b1 registry settings]
+[M3b2 INI collections loaded]
+[M3b2 INI loaded]
+[M3b3 settings helpers done]
+[M3b3] A after 1414813f0
+[M3b3] B after Enable
+[M3b3] C after 141b7d100
+[M3b3] D after 1401375a0
+[M3b3] E after 141c81790
+[fg] enter
+[fg] after GetLocationRoot
+[fg] before new TRI EntryDB
+[fg] after new TRI EntryDB
+[fg] before RegisterDB TRI
+[fix] skip BSResource::RegisterDBForExtension #1
+[fg] after RegisterDB TRI
+[fg] before new FG EntryDB
+[fg] after new FG EntryDB
+[fg] before RegisterDB FG
+[fix] skip BSResource::RegisterDBForExtension #2
+[fg] after RegisterDB FG
+[M3b3] F after 14066c5b0
+[M3b3] G after 140678580
+[M3b3] H after 140d4d320
+[M3b3 early systems / settings ready]
+[M3b3] I after 140630bd0
+[M3b3] J after 140d45140
+[fix] skip BSResource::RegisterDBForExtension #3
+[fix] skip BSResource::RegisterDBForExtension #4
+[fix] skip BSResource::RegisterDBForExtension #5
+[M3b3] K after 1400fdfd0
+[M3b3] L after 14061ad70
+[fix] skip BSResource::RegisterDBForExtension #6
+[fix] skip BSResource::RegisterDBForExtension #7
+[M3b3] M after 1401d6af0
+[fix] BGSTerrainVisibilityDataDB singleton NULL (FUN_1407cd060 stub): InitSDM ignorado
+[M3b3] N after 1407cbd30
+[fix] ScatterTable10200 insert skipped (bad table/entries/cap, HW guard)
+[M3b3] O after 1401e8040
+[pm] enter
+[pm] after 1401c9f70
+[pc] A create
+[cs] enter allocSize=70 sizeof=30
+[cs] storage=5b2ab1ee0
+[cs] ctor done
+[sms] self=5b2ab1ee0 old=ffff0001 size=70
+[cs] done
+[pc] A created
+[pc] A adopted
+[cs] enter allocSize=70 sizeof=30
+[cs] storage=5b2ab1f90
+[cs] ctor done
+[sms] self=5b2ab1f90 old=ffff0001 size=70
+[cs] done
+[pc] B adopted
+[cs] enter allocSize=70 sizeof=30
+[cs] storage=5b2ab2040
+[cs] ctor done
+[sms] self=5b2ab2040 old=ffff0001 size=70
+[cs] done
+[pc] done
+[pm] after 140fd1ee0
+[pm] after SetAllocSize
+[sms] self=5b2ab2190 old=ffff0001 size=c0
+[datapath] skip Streamer::Enable (threads) but init FileFinder singleton
+[datapath-fix] FileFinder singleton published (DAT_145be8060 set)
+[datapath] FileFinder singleton constructed
+[M3b4 early systems / settings utilities done]
+[M3c FileFinder DATA/BA2] calling _AddPath DATA
+[datapath-fix] _AddPath forwarding: 'DATA'
+[datapath-fix] _AddPath done
+[M3c FileFinder DATA/BA2] _AddPath DATA done
+[M3d Main_InitRenderer (D3D11/DXGI PAL)]
+[RBRIDGE] FUN_140d42310 bridge entered (forward -> Main_InitRenderer)
+[RBRIDGE] Main_InitRenderer ENTER (real f4blk_140d40000_2_o2 body)
+[RBRIDGE] before FUN_141d0b390
+[RBRIDGE] before DAT_1461e0900.Init (real Renderer::Init call)
+[RBRIDGE] namespaced Renderer::Init -> forwarding to REAL global BSGraphics::Renderer::Init
+[RINIT] width=1280
+[RINIT] height=720
+[RINIT] adapter=0
+[RINIT] initialized static default Renderer Context (DAT_1461ddc68)
+[RINIT] InitWindows shim ENTER
+[RINIT] hWnd=0x0
+[RINIT] pWndProc=0x4f77fbb8
+[RINIT] uiAdapter=0
+[RINIT] wrote pData+88 hWnd=0xf40001
+[RINIT] wrote window w=1280
+[RINIT] wrote window h=720
+[RINIT] InitWindows shim EXIT
+[RINIT] InitD3D shim ENTER (PAL + store RendererData)
+[RINIT] uiAdapter=0
+[pal-d3d11] dxgi::CreateDXGIFactory
+[RINIT] CreateDXGIFactory hr=0x0
+[RINIT] factory=0x52c04058
+[pal-d3d11] d3d11::D3D11CreateDeviceAndSwapChain
+[vk] bind wrap enabled
+[vk] mem enter used=3444572160 total=2347978752 rc=0x0/0x0
+[vk] nvInitialize rc=0x0
+[vk] appletInitialize rc=0x0
+[vk] instance r=0
+[vk] surface=0x5b2ab4ec0
+[vk] enumerate devs=1
+[vk] device NVIDIA Tegra X1 (GM20B) (NVK GM20B) qfam=0
+[vk] surface formats nf=2
+[vk]  fmt[0]=37 cs=0
+[vk]  fmt[1]=44 cs=0
+[vk] caps minImg=3 maxImg=3 curExtent=1280x720 minExtent=1x1 maxExtent=16384x16384 layers=1 xform=0x1 curXform=0x1 composite=0x3 usage=0x8009f
+[vk] present modes np=2
+[vk]  pmode[0]=2
+[vk]  pmode[1]=0
+[vk] before vkCreateDevice
+[vk_clear] bind: engines 3D/compute/M2MF/2D/copy ligados para NVK
+[vk] device r=0
+[vk] mem after_device used=3444572160 total=2347978752 rc=0x0/0x0
+[vk] draw path: emulator-safe: pipeline+clear fallback
+[vk] swapchain req fmt=37 cs=0 ext=1280x720 minImg=3 usage=0x12 xform=0x1 alpha=0x1 pmode=2
+[vk] swapchain 1280x720 images=3 fmt=37
+[vk] mem after_swapchain used=3444572160 total=2347978752 rc=0x0/0x0
+[vk] before vkCreateRenderPass
+[vk] renderpass r=0
+[vk] before vkCreateImageView i=0 img=0x5b2bc1a50
+[vk] imageview ok i=0
+[vk] before vkCreateFramebuffer i=0
+[vk] framebuffer ok i=0
+[vk] before vkCreateImageView i=1 img=0x5b2bc2a70
+[vk] imageview ok i=1
+[vk] before vkCreateFramebuffer i=1
+[vk] framebuffer ok i=1
+[vk] before vkCreateImageView i=2 img=0x5d4f49fb0
+[vk] imageview ok i=2
+[vk] before vkCreateFramebuffer i=2
+[vk] framebuffer ok i=2
+[vk] before vkCreateCommandPool
+[vk] command pool ok
+[vk] imm command pool ok
+[vk] before vkAllocateCommandBuffers
+[vk] cmdbuf ok
+[vk] init OK
+[vk] drain start write=0 sent=0 dropped=0 size=1048576
+[pal-d3d11] d3d11::f4vk_init EAGER done
+[RINIT] D3D11CreateDeviceAndSwapChain hr=0x0
+[RINIT] pDevice=0x52c04070
+[RINIT] pContext=0x52c04068
+[RINIT] pSwapChain=0x52c04060
+[RINIT] featureLevel=0xb000
+[RINIT] stored pData+72 pDevice=0x52c04070
+[RINIT] stored pData+80 pContext=0x52c04068
+[RINIT] stored pData+120 pSwapChain=0x52c04060
+[RINIT] InitD3D: PAL device/swapchain stored into RendererData
+[RINIT] InitD3D shim EXIT
+[RINIT] InitOcclusionQueries shim (no-op)
+[RINIT] InitEventQueries shim (no-op)
+[RINIT] InitImagespaceLUT shim (no-op)
+[RBRIDGE] namespaced Renderer::Init <- REAL global Init returned
+[RBRIDGE] after Renderer::Init
+[RBRIDGE] before Begin
+[RBRIDGE] Renderer::Begin flags=0
+[RBRIDGE] after Begin, before End
+[RBRIDGE] Renderer::End -> emit minimal clear/draw/present
+[RMIN] emitted minimal VS(101)/PS(102)+layout(1)
+[RBRIDGE] after End, before FUN_141d0b3b0
+[RBRIDGE] Main_InitRenderer EXIT
+[RBRIDGE] FUN_140d42310 bridge returned
+[fix] InitTextureUpdate: FUN_141b886a0() NULL, RegisterSink ignorado
+[3ef60] enter
+[3ef60] after 141b6f430
+[fix] ArchiveManager NULL (DAT_145c05fe8): AddName ignorado
+[3ef60] after 141b6f410
+[3ef60] after 141b7d9d0 RegisterArchive2List
+[3ef60] before final 141caee50
+[skip] FUN_141caee50 (delete TextureStreamer Manager)
+[3ef60] done
+[after 140d3ef60]
+[after FUN_140d3ef60 RegisterArchive2List]
+[after 140633440]
+[after FUN_140633440]
+[after 141b25e40]
+[after 141b26490]
+[after FUN_141b26490]
+[audio] Main_AudioInit ENTER (variant: real BSAudioManager chain)
+[audio] BSAudioManager::InitSDM done
+[audio] FUN_141ac9a70 mgr a=0x5d543a6d0 b=0x0
+[audio] platform before Initialize a=0x55b259b8 b=0x0
+[audio] BSAudioManager::Initialize ENTER (thread+semaphore)
+[audio] StartAudioThread (shim pump) ENTER
+[audio] pump thread entered
+=0x4b69e0f0 param=0x5d543a6d0 vt=0x100000000 lr=0x4b69e780
+[audio] StartAudioThread CreateThread handle a=0x5d544c4c0 b=0x798
+[audio] pump: InitializePlatform -> ReleaseSemaphore (platform Init skipped, null impl)
+[audio] BSAudioManager::Initialize EXIT
+[audio] pump: discarding non-init message type a=0x11 b=0x0
+ze a=0x55b259b8 b=0x0
+[audio] BSXAudio2Graph ctor (FUN_141af2610) ENTER
+[audio] XAudio2Create -> null-sink engine (S_OK)
+[audio] BSXAudio2Graph ctor done mask/ch a=0x3 b=0x2
+[audio] FUN_141af1fe0 (real graph create via shim ctor) a=0x1 b=0x0
+[audio] graph ready/mask a=0x1 b=0x3
+[audio] graph channels/engine a=0x2 b=0x5d544cab0
+[audio] X3DAudioInitialize mask a=0x3 b=0x0
+[audio] X3DAudioInitialize hr a=0x0 b=0x3
+[audio] Main_AudioInit EXIT
+[M3e JobSystem/ESM/Input]
+[bsmat] RegisterMaterial mat=58978c08 res=5d545cf90
+[fix] bsmat Create() invalido mat=58978b88 res=1 (ignorado)
+[bsmat] RegisterMaterial mat=58978b88 res=0
+[fix] bsmat Create() invalido mat=58978b80 res=f757fc2 (ignorado)
+[bsmat] RegisterMaterial mat=58978b80 res=0
+[fix] skip BSResource::RegisterDBForExtension #8
+[va] n=5 addr=0x0 size=4000000 type=2000 prot=4
+[va] after committed calloc=0x5d95f5980 pages=4000
+[va] reserve -> base=0x5d55c0000 sz=4000000 nres=3
+[va] n=6 addr=0x5d55c0000 size=10000 type=1000 prot=4
+[va] n=7 addr=0x0 size=4000000 type=2000 prot=4
+[va] after committed calloc=0x5dd6361d0 pages=4000
+[va] reserve -> base=0x5d9600000 sz=4000000 nres=4
+[va] n=8 addr=0x5d9600000 size=40000 type=1000 prot=4
+[stage] src=55abce28 size=8 data=5b32a7d60 s0=536e8018 vt=52c666e8 v=[4f7174d8 4f7174d8 b 0]
+[M3e] before 140d37db0
+[sgd] enter (direct replacement)
+[sgd] step1 BSSceneGraph
+[sg] SetCameraScene(fix2) enter
+[sg] SetCameraScene(fix2): raw AttachChild camera
+[sg] SetCameraScene(fix2): childBase null
+[sg] SetCameraScene(fix2): done (Update skipped)
+[sgd] stub SetCameraFOV skipped
+[sgd] step1 done
+[sgd] step2 ShadowSceneNode (manual plain node, no ctor call)
+[sgd] step2 manual node ready
+[sgd] step2 ctor done
+[sgd] step2b
+[sgd] no camera
+[sgd] step2c shadow cfg skipped
+[sgd] step3 attach shadow
+[sgd] AttachChild: grew capacity
+[sgd] step3 done
+[sgd] step4 obj
+[fix] FUN_1427d61b0 slot NULL: ignorado
+[sgd] step4 done
+[sgd] step5 sky
+[sgd] step5 done
+[sgd] step6 weather
+[sgd] step6 done
+[sgd] step7 FUN_140d3c770
+[sgd] step7b FUN_140d3c810
+[sgd] step7 done
+[sgd] step8 lodroot
+[sgd] step8 done
+[sgd] step9 landLOD (manual)
+[sgd] AttachChild: grew capacity
+[sgd] step9 done
+[sgd] step10 waterLOD (manual)
+[sgd] step10 done
+[sgd] step11 trees (manual)
+[sgd] step11 done
+[sgd] step12 objectLODRoot (manual)
+[sgd] step12 done
+[sgd] step13 extra
+[sgd] step13 done
+[sgd] step14 first-child translate set
+[sgd] step14 UpdateWorldData SKIPPED (vtbl traversal unsafe)
+[sgd] done
+[M3e] before 140d3ce10
+[headless] skip FUN_140d3ce10 (hang guard)
+[ui-guard] FUN_141b268c0 skip (null-safe)
+[ui-guard] FUN_1412b3310 SubtitleManager skip
+[ui-guard] FUN_142043f30 UI lock skip
+[ui-guard] FUN_1412b9410 fader skip
+[ui-guard] FUN_14204b6d0 -> empty BSFixedString
+[ui-guard] FUN_14204cb90 AddMessage q=0x5658fc68 menu= type=1
+[fix] FUN_141b41d70 skipped (bad entry ptr, HW guard)
+[layout] queue hdr after AddMessage: word@+8=80000040 ptr@+16=0x5dd671c50 size@+210=1 pad@+214=0 cap=64
+[ui-guard] FUN_142042430 UI unlock skip
+[ui-guard] FUN_140cbcea0 SetLoading(1)
+[ui-guard] FUN_1427daa90 ImageSpaceManager skip
+[ui-guard] FUN_140d0cdc0 skip
+[ui-guard] FUN_140100e90 -> NULL
+[ui-guard] FUN_14010af40 LoadingEvent skip
+[ui-guard] 140b04c70::FUN_14204a950 -> real
+[ui-guard] 140b04c70::FUN_14204cb90 q=0x5658fc68 menu= type=1
+[headless] skip 140cec960 BGSSaveLoadManager threads
+[win] fake window singleton ready (24-slot vtable)
+[M3e] ptrs 8b8=52c6431b 8d0=52c6431b 8e8=52c6431b 900=52c6431b 4388=0 e510=0 46f0=0 5fe10=0 3be8=5dd671cd0 2d0e0=57211d20
+[IGDT] M3f condition false -> forcing Main_InitGameData (work8 test)
+[IGDT] M3f calling FUN_140d3eff0 (Main_InitGameData)
+[IGDT] Main_InitGameData ENTER (via 140d360a0 alias)
+[IGDT] Main_InitGameData ENTER
+[IGDT] GD before FUN_140d3f290 RegisterResourceArchives (v3: SWF probe deferred until after this)
+[REGARCH] Main_RegisterResourceArchives (production-equiv) begin
+[ArchMgr] prefix before 59d90
+[ArchMgr] prefix after 59d90 before 746e0
+[ArchMgr] prefix after 746e0
+[ArchMgr] manager after members before 7b0a0
+[ArchMgr] manager after 7b0a0 before 7aef0
+[ArchMgr] manager after 7aef0
+[REGARCH] Archive2 manager ensured
+[REGARCH] Register begin 'Fallout4 - Startup.ba2'
+[REGARCH] open OK 'DATA\Fallout4 - Startup.ba2' size=56024998
+[fix] Archive2 Register event skipped (source NULL+off)
+[REGARCH] Register end 'Fallout4 - Startup.ba2'
+[REGARCH] Register begin 'Fallout4 - Interface.ba2'
+[REGARCH] open OK 'DATA\Fallout4 - Interface.ba2' size=472617881
+[REGARCH] Register end 'Fallout4 - Interface.ba2'
+[REGARCH] Register begin 'Fallout4 - Shaders.ba2'
+[REGARCH] open OK 'DATA\Fallout4 - Shaders.ba2' size=12795022
+[REGARCH] Register end 'Fallout4 - Shaders.ba2'
+[REGARCH] Register begin 'Fallout4 - Misc.ba2'
+[REGARCH] open OK 'DATA\Fallout4 - Misc.ba2' size=17399872
+[REGARCH] Register end 'Fallout4 - Misc.ba2'
+[REGARCH] Register begin 'Fallout4 - Materials.ba2'
+[REGARCH] open OK 'DATA\Fallout4 - Materials.ba2' size=1770500
+[REGARCH] Register end 'Fallout4 - Materials.ba2'
+[REGARCH] Register begin 'Fallout4 - Animations.ba2'
+[REGARCH] open OK 'DATA\Fallout4 - Animations.ba2' size=359787743
+[REGARCH] Register end 'Fallout4 - Animations.ba2'
+[REGARCH] Register begin 'Fallout4 - Meshes.ba2'
+[pal-core] CreateFileA fail 'DATA\Fallout4 - Meshes.ba2' -> 'sdmc:/switch/f4data/Data/Fallout4 - Meshes.ba2' (errno=2)
+[REGARCH] open MISS 'DATA\Fallout4 - Meshes.ba2'
+[REGARCH] Register end 'Fallout4 - Meshes.ba2'
+[REGARCH] Register begin 'Fallout4 - MeshesExtra.ba2'
+[pal-core] CreateFileA fail 'DATA\Fallout4 - MeshesExtra.ba2' -> 'sdmc:/switch/f4data/Data/Fallout4 - MeshesExtra.ba2' (errno=2)
+[REGARCH] open MISS 'DATA\Fallout4 - MeshesExtra.ba2'
+[REGARCH] Register end 'Fallout4 - MeshesExtra.ba2'
+[REGARCH] Register begin 'Fallout4 - Sounds.ba2'
+[pal-core] CreateFileA fail 'DATA\Fallout4 - Sounds.ba2' -> 'sdmc:/switch/f4data/Data/Fallout4 - Sounds.ba2' (errno=2)
+[REGARCH] open MISS 'DATA\Fallout4 - Sounds.ba2'
+[REGARCH] Register end 'Fallout4 - Sounds.ba2'
+[REGARCH] Register begin 'Fallout4 - Voices.ba2'
+[pal-core] CreateFileA fail 'DATA\Fallout4 - Voices.ba2' -> 'sdmc:/switch/f4data/Data/Fallout4 - Voices.ba2' (errno=2)
+[REGARCH] open MISS 'DATA\Fallout4 - Voices.ba2'
+[REGARCH] Register end 'Fallout4 - Voices.ba2'
+[REGARCH] Register begin 'Fallout4 - Voices_en.ba2'
+[pal-core] CreateFileA fail 'DATA\Fallout4 - Voices_en.ba2' -> 'sdmc:/switch/f4data/Data/Fallout4 - Voices_en.ba2' (errno=2)
+[REGARCH] open MISS 'DATA\Fallout4 - Voices_en.ba2'
+[REGARCH] Register end 'Fallout4 - Voices_en.ba2'
+[REGARCH] Register begin 'Fallout4 - Textures1.ba2'
+[pal-core] CreateFileA fail 'DATA\Fallout4 - Textures1.ba2' -> 'sdmc:/switch/f4data/Data/Fallout4 - Textures1.ba2' (errno=2)
+[REGARCH] open MISS 'DATA\Fallout4 - Textures1.ba2'
+[REGARCH] Register end 'Fallout4 - Textures1.ba2'
+[REGARCH] Register begin 'Fallout4 - Textures2.ba2'
+[pal-core] CreateFileA fail 'DATA\Fallout4 - Textures2.ba2' -> 'sdmc:/switch/f4data/Data/Fallout4 - Textures2.ba2' (errno=2)
+[REGARCH] open MISS 'DATA\Fallout4 - Textures2.ba2'
+[REGARCH] Register end 'Fallout4 - Textures2.ba2'
+[REGARCH] Register begin 'Fallout4 - Textures3.ba2'
+[pal-core] CreateFileA fail 'DATA\Fallout4 - Textures3.ba2' -> 'sdmc:/switch/f4data/Data/Fallout4 - Textures3.ba2' (errno=2)
+[REGARCH] open MISS 'DATA\Fallout4 - Textures3.ba2'
+[REGARCH] Register end 'Fallout4 - Textures3.ba2'
+[REGARCH] Register begin 'Fallout4 - Textures4.ba2'
+[pal-core] CreateFileA fail 'DATA\Fallout4 - Textures4.ba2' -> 'sdmc:/switch/f4data/Data/Fallout4 - Textures4.ba2' (errno=2)
+[REGARCH] open MISS 'DATA\Fallout4 - Textures4.ba2'
+[REGARCH] Register end 'Fallout4 - Textures4.ba2'
+[REGARCH] Register begin 'Fallout4 - Textures5.ba2'
+[pal-core] CreateFileA fail 'DATA\Fallout4 - Textures5.ba2' -> 'sdmc:/switch/f4data/Data/Fallout4 - Textures5.ba2' (errno=2)
+[REGARCH] open MISS 'DATA\Fallout4 - Textures5.ba2'
+[REGARCH] Register end 'Fallout4 - Textures5.ba2'
+[REGARCH] Register begin 'Fallout4 - Textures6.ba2'
+[pal-core] CreateFileA fail 'DATA\Fallout4 - Textures6.ba2' -> 'sdmc:/switch/f4data/Data/Fallout4 - Textures6.ba2' (errno=2)
+[REGARCH] open MISS 'DATA\Fallout4 - Textures6.ba2'
+[REGARCH] Register end 'Fallout4 - Textures6.ba2'
+[REGARCH] Register begin 'Fallout4 - Textures7.ba2'
+[pal-core] CreateFileA fail 'DATA\Fallout4 - Textures7.ba2' -> 'sdmc:/switch/f4data/Data/Fallout4 - Textures7.ba2' (errno=2)
+[REGARCH] open MISS 'DATA\Fallout4 - Textures7.ba2'
+[REGARCH] Register end 'Fallout4 - Textures7.ba2'
+[REGARCH] Register begin 'Fallout4 - Textures8.ba2'
+[pal-core] CreateFileA fail 'DATA\Fallout4 - Textures8.ba2' -> 'sdmc:/switch/f4data/Data/Fallout4 - Textures8.ba2' (errno=2)
+[REGARCH] open MISS 'DATA\Fallout4 - Textures8.ba2'
+[REGARCH] Register end 'Fallout4 - Textures8.ba2'
+[REGARCH] Register begin 'Fallout4 - Textures9.ba2'
+[pal-core] CreateFileA fail 'DATA\Fallout4 - Textures9.ba2' -> 'sdmc:/switch/f4data/Data/Fallout4 - Textures9.ba2' (errno=2)
+[REGARCH] open MISS 'DATA\Fallout4 - Textures9.ba2'
+[REGARCH] Register end 'Fallout4 - Textures9.ba2'
+[REGARCH] Register begin 'Fallout4 - Nvflex.ba2'
+[REGARCH] open OK 'DATA\Fallout4 - Nvflex.ba2' size=6385127
+[REGARCH] Register end 'Fallout4 - Nvflex.ba2'
+[REGARCH] Main_RegisterResourceArchives (production-equiv) end
+[IGDT] GD after FUN_140d3f290 / before FUN_141caee50
+[ArchMgr] prefix before 59d90
+[ArchMgr] prefix after 59d90 before 746e0
+[ArchMgr] prefix after 746e0
+[ArchMgr] manager after members before 7b0a0
+[ArchMgr] manager after 7b0a0 before 7aef0
+[ArchMgr] manager after 7aef0
+[W9BA2] === real Archive2::Register('Fallout4 - Interface.ba2') ===
+[W9BA2] Location::DoCreateStream opened 'DATA\Fallout4 - Interface.ba2' size=472617881
+[W9BA2] Stream::DoOpen this=0x57222950 size=472617881 flags=4008
+[W9BA2] Stream::DoRead pos=0 bytes=4 got=4 rc=0 first=42544458
+[W9BA2] Stream::DoReadAt off=0 bytes=1048576 got=1048576 rc=0 buf=0x5dd673420
+[W9BA2] DoReadAt off0 bytes24 magic=0x58445442 ver=1 type=0x4c524e47 count=904 strtab=0x1c2ac797
+[W9BA2] Stream::DoReadAt off=472565655 bytes=1048576 got=52226 rc=0 buf=0x5dd773440
+[W9BA2] Stream::DoReadAt off=472565655 bytes=1048576 got=52226 rc=0 buf=0x5dd773440
+[W9BA2] entry[0] dir='Interface\BarterMenu.swf' file='nterface\BarterMenu.swf' id=(ef32ebb6,00667773,d2fdf873)
+[W9BA2] entry[1] dir='Interface\Book.swf' file='nterface\Book.swf' id=(eaa17c2d,00667773,d2fdf873)
+[W9BA2] entry[2] dir='Interface\BSButtonHintBar.swf' file='nterface\BSButtonHintBar.swf' id=(8551f43d,00667773,d2fdf873)
+[W9BA2] entry[3] dir='Interface\ButtonBarMenu.swf' file='nterface\ButtonBarMenu.swf' id=(2576b68d,00667773,d2fdf873)
+[W9BA2] entry[4] dir='Interface\Console.swf' file='nterface\Console.swf' id=(ab6f10c8,00667773,d2fdf873)
+[W9BA2] entry[5] dir='Interface\ContainerMenu.swf' file='nterface\ContainerMenu.swf' id=(cca00c33,00667773,d2fdf873)
+[W9BA2] FOUND target entry 'Interface/MainMenu.swf\nterface/MainMenu.swf' id=(3397800a,00667773,d2fdf873)
+[W9BA2] Register('Fallout4 - Interface.ba2') callback entries=904 targetFound=1
+[W9BA2] === real Archive2::Register('Fallout4 - Startup.ba2') ===
+[W9BA2] Location::DoCreateStream opened 'DATA\Fallout4 - Startup.ba2' size=56024998
+[W9BA2] Stream::DoOpen this=0x57222950 size=56024998 flags=4008
+[W9BA2] Stream::DoRead pos=0 bytes=4 got=4 rc=0 first=42544458
+[W9BA2] Stream::DoReadAt off=0 bytes=1048576 got=1048576 rc=0 buf=0x5dd673920
+[W9BA2] DoReadAt off0 bytes24 magic=0x58445442 ver=1 type=0x4c524e47 count=72 strtab=0x356d250
+[W9BA2] Stream::DoReadAt off=56021584 bytes=1048576 got=3414 rc=0 buf=0x5dd773940
+[W9BA2] Stream::DoReadAt off=56021584 bytes=1048576 got=3414 rc=0 buf=0x5dd773940
+[W9BA2] entry[0] dir='Materials\Interface\HUDGlass.BGEM' file='aterials\Interface\HUDGlass.BGEM' id=(f0d2418c,6d656762,64e35ede)
+[W9BA2] entry[1] dir='Materials\Interface\ModMenuShadow.BGEM' file='aterials\Interface\ModMenuShadow.BGEM' id=(7e7c8943,6d656762,64e35ede)
+[W9BA2] entry[2] dir='Materials\Interface\LoadScreenShadow.BGEM' file='aterials\Interface\LoadScreenShadow.BGEM' id=(aed18e3c,6d656762,64e35ede)
+[W9BA2] entry[3] dir='Materials\Interface\HUDMeshRender.BGEM' file='aterials\Interface\HUDMeshRender.BGEM' id=(85e1fd7e,6d656762,64e35ede)
+[W9BA2] entry[4] dir='Materials\Interface\HUDGlassFlat.BGEM' file='aterials\Interface\HUDGlassFlat.BGEM' id=(ac6acead,6d656762,64e35ede)
+[W9BA2] entry[5] dir='Meshes\Marker_error.nif' file='eshes\Marker_error.nif' id=(8ef6f051,0066696e,0b70ce37)
+[W9BA2] Register('Fallout4 - Startup.ba2') callback entries=72 targetFound=0
+[W9BA2] Interface.ba2 header magic=BTDX version=1 type=GNRL fileCount=904 strTab=0x1c2ac797
+[W9BA2] MainMenu.swf index=24 dataOffset=0x4bbb33 packed=0 unpacked=58905
+[W9BA2] MainMenu.swf first 32 bytes: CWS.d...x...{`.E.8<O.4..I......U (hexmagic=435753)
+[skip] FUN_141caee50 (delete TextureStreamer Manager)
+[IGDT] GD after FUN_141caee50
+[IGDT] GD before menu_swf3_probe_after_archives (BA2 registration done)
+[SWF3] === probe_after_archives entry stored_loader=0x0 probed=0 ===
+[SWF3] set_archives_ready (stored loader=0x0 probed=0)
+[isvc-stub] fake Scaleform MemoryHeap installed
+[SWF3] fake heap slots 2-9,11,13 patched (CreateHeap=self, Alloc8/9, Free13)
+[SWF3] no loader stored yet; constructing BSScaleformManager (real main-path ctor) at 0x57223200 ...
+[SB3] SetState(adj16) #1 self=0x5dd673f50 a1=2 a2=0x5dd673ff0
+[SB3] SetState(adj16) RA=0x4e4aad20 impl=0x5dd673f40 implV=0x52eccfd8 implSv=0x52eccfe0 pTab=0x0 deleg=0x0
+[SB3] SetState(adj16) done #2 self=0x5dd673f40 a1=2 a2=0x5dd673ff0
+[SB3] GetState(adj16) #3 self=0x5dd673f50 a1=14 a2=0x5dd674a40
+[SB3] GetState(adj16) RA=0x4e4a908c impl=0x5dd673f40 implV=0x52eccfd8 implSv=0x52eccfe0 pTab=0x5dd674410 deleg=0x0
+[SB3] GetState(adj16) maybe words@8=1920300152 @12=1634616677 @16=577072226 @20=1713388064
+[SB3] GetState(adj16) done #4 self=0x5dd673f40 a1=14 a2=0x0
+[SB3] GetState(adj16) #5 self=0x5dd673f50 a1=25 a2=0x5dd674a80
+[SB3] GetState(adj16) RA=0x4e4a9108 impl=0x5dd673f40 implV=0x52eccfd8 implSv=0x52eccfe0 pTab=0x5dd674410 deleg=0x0
+[SB3] GetState(adj16) maybe words@8=1818314350 @12=1717989228 @16=540680226 @20=1936482662
+[SB3] GetState(adj16) done #6 self=0x5dd673f40 a1=25 a2=0x0
+[SB3] GetState(adj16) #7 self=0x5dd673f50 a1=26 a2=0x5dd674ae0
+[SB3] GetState(adj16) RA=0x4e4a91ac impl=0x5dd673f40 implV=0x52eccfd8 implSv=0x52eccfe0 pTab=0x5dd674410 deleg=0x0
+[SB3] GetState(adj16) maybe words@8=1767075703 @12=577004900 @16=1713388064 @20=1702063201
+[SB3] GetState(adj16) done #8 self=0x5dd673f40 a1=26 a2=0x0
+[sf] BSScaleformManager: BSScaleformRenderer constructed
+[sf] BSScaleformManager: Loader/FontLib/FontMap constructed
+[sf] BSScaleformManager: ParseFontConfig/translator skipped
+[sf] BSScaleformManager: calling menu_swf3_on_manager_loader
+[SWF3] on_manager_loader loader=0x5dd6732a0 archives_ready=1
+[SWF3] === main-path probe entry (loader from BSScaleformManager) loader=0x5dd6732a0 archives_ready=1 probed=0 ===
+[isvc-stub] fake Scaleform MemoryHeap installed
+[SWF3] fake heap slots 2-9,11,13 patched (CreateHeap=self, Alloc8/9, Free13)
+[SWF3] loader=0x5dd6732a0
+[SWF3] loader words vptr=0x52c207f0 pImpl=0x5dd673b20 pStrongResLib=0x5dd6732e0 flags=0
+[SWF3] pImpl words vptr=0x52ed26e0 w1=0x1 w2=0x52ed26e8 w3=0x52ed2710 pStateBag(+0x20)=0x5dd673f40 pWeakLib(+0x28)=0x5dd673700
+[SWF3] addr CreateMovie_LoadState(bf90-callsite)=0x4b6d55c0 (c320-real)=0x4b6d55c0 ReadExporterInfoTag=0x4b6d3bb0 FontTextureInfoLoader=0x4b6d4450
+[SWF3] Interface.ba2 count=904 strtab=0x1c2ac797
+[SWF3] MainMenu.swf idx=24 off=0x4bbb33 packed=0 unpacked=58905 sz=58905
+[SWF3] MainMenu.swf bytes read=58905 magic=CWS ver=15
+[SWF3] uncompress rc=-2 destLen=0 want=127836
+[SWF3] CWS->FWS decompress failed
+[SWF3] heap_poison=0 (default ON; f4swf3_nopoison disables)
+[SWF3] CreateMovie try 'Interface/MainMenu.swf' flags=0x81 ...
+[SWF3-STR] StringC1(PKc) enter #1 s='Interface/MainMenu.swf'
+[SWF3-STR] StringC1(PKc) exit ok #2 s='Interface/MainMenu.swf'
+[SWF3-STR] StringC1(PKc) enter #3 s=''
+[SWF3-STR] StringC1(PKc) exit ok #4 s=''
+[SWF3-STR] StringCopy enter #5 s='(null)'
+[SWF3-STR] StringCopy after-default #6 s='(null)'
+[SWF3-STR] StringCopy self=0x589788d8 src=0x589788f0 dd=0x5dd6b2c10 sz=22
+[SWF3-STR] StringCopy exit ok #7 s='Interface/MainMenu.swf'
+[SWF3-STR] StringCopy enter #8 s='(null)'
+[SWF3-STR] StringCopy after-default #9 s='(null)'
+[SWF3-STR] StringCopy self=0x589788e0 src=0x589788f8 dd=0x53880430 sz=0
+[SWF3-STR] StringCopy exit ok #10 s=''
+[SWF3] CreateMovie_LoadState pls=0x5dd6b23d0 loadConstants=0x81 arena=0
+[SWF3] BuildURL(ours) pls=0x5dd6b23d0 locUrl='Interface/MainMenu.swf' idSz=0 -> 'Interface/MainMenu.swf'
+[SWF3] BuildURL fileName='Interface/MainMenu.swf'
+[SWF3] opener vtable slot4 old=0x53248cd8 slot3=0x4e48eb08 -> OpenFileEx=0x4e48eb08
+[SWF3] fallback BSScaleformFileOpener constructed at 0x5dd6b3450 vptr=0x5dd6b3570
+[SWF3] opener fallback installed opener=0x5dd6b3450 bindStates=0x5dd6b27f0 (fake LogState)
+[SWF3] GetFileModifyTime bypassed, stamp=0 opener=0x5dd6b3450
+[SWF3] CreateMovieFileKey(ours) file='Interface/MainMenu.swf' stamp=0 opener=0x5dd6b3450 mem=0x5dd6b3610 DAT190=0x53885928
+[SWF3] before BindResourceKey fileDataKey opener=0x5dd6b3450
+[SWF3] keydump pKeyInterface=0x53885928 hKeyData=0x5dd6b3610 vptr=0x52ee2ed0 slot2=0x4e5a0478 slot3=0x4f7174d8 slot4=0x4f7174d8 slot5=0x4e59f330
+[SWF3] keydump hdata words w0=0x51d46a40 w1=0x1 w2=0x53880430 w3=0x5dd6b3450 w4=0x0 w5=0x0
+[SWF3] bindstates=0x5dd6b27f0 bs+0x10(fileOpener)=0x5dd6b3450 bs+0x18=0x0 bs+0x20=0x0 loaderImpl=0x5dd673b20
+[SWF3] loaderImpl words w0=0x52ed26e0 w4(stateBagImpl)=0x5dd673f40 w5=0x5dd673700
+[SWF3] stateBagImpl vptr=0x52eccfd8 slots0-5=0x4e4685f0 0x4f7174d8 0x4f7174d8 0x4b6df4a0 0x4b6df5d0 0x4b6df810
+[SWF3] stateBagImpl words w0=0x52eccfd8 w1=0xc9d1a3b000000001 w2=0x52eccfe0 w3=0x52ecd008 w4=0x0 w5=0x5dd674410 w6=0x0 w7=0xffffffff w8=0x0 w9=0x0 w10=0xf4c5000000000001 w11=0x1787e8400100100
+[SWF3] BindRK alloc mem=0x5dd6b3a30
+[SWF3] SlotCtor enter
+[SWF3] SlotCtor after pLib assign
+[SWF3] SlotCtor before Key assign
+[SWF3] SlotCtor after Key assign
+[SWF3] BindRK slot-ctor created=0x5dd6b3a30
+[SWF3] BindRK item=0x0 calling HashSet add
+[SWF3] BindHash add enter
+[SWF3] BindHash checkExpand enter
+[SWF3] BindHash checkExpand done
+[SWF3] BindHash add after-grow pTable=0x5dd6b4b20 count=0 mask=1 hash=0
+[SWF3] BindRK HashSet add returned
+[SWF3] BindResourceKey answer=RS_NeedsResolve(3)
+[SWF3] calling OpenFile('Interface/MainMenu.swf') opener=0x5dd6b3450 pLog=0x57222990
+[SWF3] OpenFileEx(ours) name='Interface/MainMenu.swf' -> buf=0x5dd6b5440 sz=58905 magic=CWS
+[SWF3-STR] StringC1(PKc) enter #11 s='Interface/MainMenu.swf'
+[SWF3-STR] StringC1(PKc) exit ok #12 s='Interface/MainMenu.swf'
+[SWF3] OpenFileEx(ours) MemoryFile obj=0x5dd6b4f40 vptr=0x522fb938
+[SWF3] OpenFile returned input=0x5dd6b4f40
+[SWF3] OpenFile('Interface/MainMenu.swf') => input=0x5dd6b4f40
+[SWF3] pre-Detect File=0x5dd6b4f40 vptr=0x522fb938 slot5(+0x28)=0x4e72e0d4 slot11(+0x58)=0x4e72e190 slot0=0x4e72e5e4 slot1=0x4e72e620 slot2=0x4e72e060 slot3=0x4e72e080 slot4=0x4e72e098
+[SWF3] File fields w0=0x522fb938 w1=0x1 w2=0x5dd6c3a80 w3=0x5dd6b5440 w4=0xe619 w5=0x1 w6=0x0 w7=0x0 w8=0x0 w9=0x0 w10=0x0
+[SWF3] DetectFileFormat => 2 (SWF=? GFX=?)
+[SWF3] calling MovieDataDef::Create dataType=1 file='Interface/MainMenu.swf'
+[SWF3] MovieDataDef ctor enter
+[SWF3] MDDef after GetShortFilename
+[SWF3] MDDef after String3 heapName
+[SWF3] MDDef after HeapDesc
+[SWF3] MDDef pre-CreateHeap heap=0x57222800 vptr=0x57222780 slot5=0x4b6dc380 name='eData "MainMenu.swf"'
+[SWF3] MovieDataDef after CreateHeap
+[SWF3] MDDef after heapName.Release
+[SWF3] MovieDataDef after Alloc528
+[SWF3] LoadTaskData body enter
+[SWF3] LoadTaskData after PathAllocator
+[SWF3] LoadTaskData before LoadUpdateSync check
+[SWF3] LoadTaskData allocating LoadUpdateSync
+[SWF3] LoadUpdateSync heap alloc mem=0x5dd6c4f20 pHeap=0x57222800
+[SWF3] LoadUpdateSync ctor body
+[SWF3] LoadTaskData after LoadUpdateSync new+assign
+[SWF3] LoadTaskData before SpriteDef block
+[SWF3] LoadTaskData after SpriteDef new
+[SWF3] SpriteDef words w0=0x52f02a48 w1=0x1 w2=0x0 w3=0x40000 w4=0x5dd6c3ea0 w5=0x0 w6=0x0 w7=0x0 w8=0x0 w9=0x0 w10=0x0 w11=0x0 w12=0x0
+[SWF3] LoadTaskData after SpriteDef InitEmptyClipDef
+[SWF3] AddResource locking
+[SWF3] AddResource locked
+[SWF3] AddResource calling hash add
+[SWF3] HashAdd enter
+[SWF3] HashAdd after-grow pTable=0x5dd6b5360 count=0 mask=1
+[SWF3] HashAdd bucket=1 next=-2
+[SWF3] HashAdd empty-branch constructed
+[SWF3] AddResource hash add returned
+[SWF3] AddResource unlocking
+[SWF3] AddResource unlocked
+[SWF3] LoadTaskData after SpriteDef AddResource
+[SWF3] LoadTaskData SpriteDef scope exited (dtor ok)
+[SWF3] LoadTaskData before TextFieldDef block
+[SWF3] LoadTaskData after TextFieldDef new
+[SWF3] LoadTaskData after TextFieldDef InitEmptyTextDef
+[SWF3] AddResource locking
+[SWF3] AddResource locked
+[SWF3] AddResource calling hash add
+[SWF3] HashAdd enter
+[SWF3] HashAdd after-grow pTable=0x5dd6b5360 count=1 mask=1
+[SWF3] HashAdd bucket=0 next=-2
+[SWF3] HashAdd empty-branch constructed
+[SWF3] AddResource hash add returned
+[SWF3] AddResource unlocking
+[SWF3] AddResource unlocked
+[SWF3] LoadTaskData after TextFieldDef AddResource
+[SWF3] Resources@+0x178 words w0=0x5dd6b5360 w1=0x0 w2=0x0 w3=0x0 w4=0x0 w5=0x0 w6=0x0 w7=0x0
+[SWF3] LoadTaskData TextFieldDef scope exited (dtor ok)
+[SWF3] LoadTaskData before ButtonDef block
+[SWF3] LoadTaskData after ButtonDef new
+[SWF3] ButtonDef obj=0x5dd6c6c70 vptr=0x52f031d8 slots=0x4e7595c4 0x4f7174d8 0x4e7598b0 0x4e3b9234 0x4e7598c4 0x4e7eb14c words w1=0x1 w2=0x0 w3=0x40000
+[SWF3] AddResource locking
+[SWF3] AddResource locked
+[SWF3] AddResource calling hash add
+[SWF3] HashAdd enter
+[SWF3] HashAdd after-grow pTable=0x5dd6c7090 count=0 mask=7
+[SWF3] HashAdd bucket=2 next=-2
+[SWF3] HashAdd after-grow pTable=0x5dd6c7090 count=1 mask=7
+[SWF3] HashAdd bucket=1 next=-2
+[SWF3] HashAdd after-grow pTable=0x5dd6c7090 count=2 mask=7
+[SWF3] HashAdd bucket=3 next=-2
+[SWF3] HashAdd empty-branch constructed
+[SWF3] AddResource hash add returned
+[SWF3] AddResource unlocking
+[SWF3] AddResource unlocked
+[SWF3] LoadTaskData after ButtonDef AddResource
+[SWF3] LoadTaskData ButtonDef scope exited (dtor ok)
+[SWF3] LoadTaskData before ShapeDef block
+[SWF3] LoadTaskData allocating ConstShapeNoStyles
+[SWF3] LoadTaskData after ConstShapeNoStyles new
+[SWF3] ConstShape obj=0x5dd6c71c0 vptr=0x57420f88 slots=0x0 0x0 0x0 0x0 0x0 0x0 0x0 0x0 0x0 0x0 0x0 0x0 0x0
+[SWF3] ConstShape vptr patched to zero-stub table
+[SWF3] LoadTaskData after ShapeDef block
+[SWF3] AddResource locking
+[SWF3] AddResource locked
+[SWF3] AddResource calling hash add
+[SWF3] HashAdd enter
+[SWF3] HashAdd after-grow pTable=0x5dd6c7090 count=3 mask=7
+[SWF3] HashAdd bucket=4 next=-2
+[SWF3] HashAdd empty-branch constructed
+[SWF3] AddResource hash add returned
+[SWF3] AddResource unlocking
+[SWF3] AddResource unlocked
+[SWF3] LoadTaskData after ShapeDef AddResource (ctor body done)
+[SWF3] LoadTaskData ShapeDef scope exited (dtors ok)
+[SWF3] MovieDataDef after LoadTaskData new+Pick
+[SWF3] MovieDataDef::Create => 0x5dd6c3ea0
+[SWF3] SetRelativePathForDataDef done
+[SWF3] calling new LoadProcess(dataDef=0x5dd6c3ea0 pls=0x5dd6b23d0 flags=0x81)
+[SWF3] LoadProcess constructed process=0x5dd6c7a00 vptr slots=0x57223630 0x4f7174d8
+[SWF3] pls slot0 obj=0x5dd6b27f0 vt=0x52ee31c8 s0=0x4e5a6b9c s1=0xd0000000c s2=0x120000000e s3=0x1e00000013 s4=0x1f s5=0x4e5a6888 w18=0x0
+[SWF3] pls slot1 obj=0x57222990 vt=0x0 s0=0x0 s1=0x0 s2=0x0 s3=0x0 s4=0x0 s5=0x0 w18=0x0
+[SWF3] pls slot2 obj=0x5dd673b30 vt=0x52ed26e8 s0=0x4e4ae6ac s1=0x4f7174d8 s2=0x4f7174d8 s3=0x4f7174d8 s4=0x4f7174d8 s5=0x4f7174d8 w18=0x5dd673700
+[SWF3] pls slot3 obj=0x5dd673b30 vt=0x52ed26e8 s0=0x4e4ae6ac s1=0x4f7174d8 s2=0x4f7174d8 s3=0x4f7174d8 s4=0x4f7174d8 s5=0x4f7174d8 w18=0x5dd673700
+[SWF3] pls slot4 obj=0x5dd673b30 vt=0x52ed26e8 s0=0x4e4ae6ac s1=0x4f7174d8 s2=0x4f7174d8 s3=0x4f7174d8 s4=0x4f7174d8 s5=0x4f7174d8 w18=0x5dd673700
+[SWF3] pls slot5 obj=0x5dd673b30 vt=0x52ed26e8 s0=0x4e4ae6ac s1=0x4f7174d8 s2=0x4f7174d8 s3=0x4f7174d8 s4=0x4f7174d8 s5=0x4f7174d8 w18=0x5dd673700
+[SWF3] pls slot6 obj=0x5dd673b30 vt=0x52ed26e8 s0=0x4e4ae6ac s1=0x4f7174d8 s2=0x4f7174d8 s3=0x4f7174d8 s4=0x4f7174d8 s5=0x4f7174d8 w18=0x5dd673700
+[SWF3] pls slot7 obj=0x0 vt=0x0 s0=0x0 s1=0x0 s2=0x0 s3=0x0 s4=0x0 s5=0x0 w18=0x0
+[SWF3] pls slot8 obj=0x5dd673b30 vt=0x52ed26e8 s0=0x4e4ae6ac s1=0x4f7174d8 s2=0x4f7174d8 s3=0x4f7174d8 s4=0x4f7174d8 s5=0x4f7174d8 w18=0x5dd673700
+[SWF3] pls slot9 obj=0x5dd673700 vt=0x51d46980 s0=0x4b6d69c0 s1=0x4b6d69d0 s2=0x0 s3=0x51d91580 s4=0x4b6d7290 s5=0x4b6d72a0 w18=0x0
+[SWF3] pls slot10 obj=0x5dd673b20 vt=0x52ed26e0 s0=0x4e4ace44 s1=0x4e4ae6ac s2=0x4f7174d8 s3=0x4f7174d8 s4=0x4f7174d8 s5=0x4f7174d8 w18=0x52ed2710
+[SWF3] pls words w0=0x51d46bc0 w1=0x1 w2=0x5dd6b27f0 w3=0x57222990 w4=0x5dd673b30 w5=0x5dd673b30 w6=0x5dd673b30 w7=0x5dd673b30 w8=0x5dd673b30 w9=0x0 w10=0x5dd673b30 w11=0x5dd673700 w12=0x5dd673b20 w13=0x53880430 w14=0x0 w15=0x0
+[SWF3] LoadProcess process=0x5dd6c7a00 calling BeginSWFLoading input=0x5dd6b4f40
+[SWF3] BeginSWF3 NORMAL seq: ctx=0x5dd6b23d0 pLog=0x57222990 pParse=0x5dd673b30 pZlib=0x5dd673b30 passthrough=0x5dd6b4f40
+[SWF3] BeginSWF3 NORMAL pInput preset to passthrough File
+[SWF3] BeginSWF3 NORMAL calling tail FUN_1421f6b10
+[SWF3] BeginSWF3 NORMAL tail returned
+[SWF3] BeginSWFLoading => 1 process=0x5dd6c7a00
+[SWF3] CMDI enter pmd=0x5dd6c3ea0 bindStates=0x5dd6b27f0
+[SWF3] BindRK alloc mem=0x5dd6c8260
+[SWF3] SlotCtor enter
+[SWF3] SlotCtor after pLib assign
+[SWF3] SlotCtor before Key assign
+[SWF3] SlotCtor after Key assign
+[SWF3] BindRK slot-ctor created=0x5dd6c8260
+[SWF3] BindRK item=0x0 calling HashSet add
+[SWF3] BindHash add enter
+[SWF3] BindHash checkExpand enter
+[SWF3] BindHash checkExpand done
+[SWF3] BindHash add after-grow pTable=0x5dd6b4b20 count=1 mask=1 hash=0
+[SWF3] BindRK HashSet add returned
+[SWF3] CMDI NeedsResolve, allocating MovieDefImpl
+[SWF3] CMDI MovieDefImpl new done bound=0x5dd6c9350
+[SWF3] CMDI before ResolveResource(bound)
+[SWF3] CMDI after ResolveResource(bound)
+[SWF3] caller before ResolveResource(dataDef)
+[SWF3] caller after ResolveResource(dataDef)
+[SWF3] dataDef=0x5dd6c3ea0 defImpl=0x5dd6c9350 loadsHere pending
+[SWF3] defImpl before load/bind stage = 0x5dd6c9350 loadsHere=1 bindWhileLoading=1
+[SWF3-STUB] _ZN13f4m_14212c3209Scaleform3GFx11LoadProcess14SetBindProcessEPNS1_16MovieBindProcessE called (count=1) -> 0/noop
+[SWF3] process vt=0x57223630 s0=0x4e5a6ad4 s1=0x4e5a81c4 s2=0x4b6de280 s3=0x4f7174d8 s4=0x4e5a8480 s5=0x4e5a69e0
+[SWF3] before Execute/SubmitBackgroundTask
+[EXEC_WORK] LoadProcess::Execute ENTER (real 1422038a0)
+[SWF3-STR] StringCopy enter #13 s='(null)'
+[SWF3-STR] StringCopy after-default #14 s='(null)'
+[EXEC_WORK] LoadProcess::Execute EXIT
+[SWF3] after Execute/SubmitBackgroundTask
+[SWF3] bindstate bypass: set BSF_LastFrameLoaded on BindTaskData=0x5dd6c9770
+[SWF3] calling BindMovieAndWait defImpl=0x5dd6c9350 pbp=0x0
+[SWF3] BindMovieAndWait => 0x5dd6c9350
+[SWF3] CreateMovie('Interface/MainMenu.swf') => 0x5dd6c9350
+[SB_WORK] MovieDef=0x5dd6c9350 - driving CreateInstance(initFirstFrame=true)
+[SB_WORK] real symbols: CreateInstance_8190=0x4b6dfb90 CreateInstance_8270=0x4b6e0220
+[SB_WORK] calling CreateInstance_8190(memParams, initFirstFrame=true) ...
+[SB3-CI] 8190 enter this= a=0x5dd6c9350 b=0x1
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI] 8190 calling sb3_make_mem_context (CreateMemoryContext virtual unreachable) a=0x0 b=0x0
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI] 8190 memContext fabricated a=0x5dd6b3030 b=0x0
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI] 8270 enter this= a=0x5dd6c9350 b=0x5dd6b3030
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI] 9400 GetASSupport enter this= a=0x5dd6c9350 b=0x0
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI] 9400 avmVersion= a=0x2 b=0x5dd6c3ea0
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI] 9400 pStateBag(+32)= a=0x5dd6ca8d0 b=0x522ea978
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI] 9400 impl words delegate(+32)/pTable(+40)= a=0x5dd673f40 b=0x0
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI] 9400 chain[0] impl=0x5dd6ca8d0 pTable=0x0 deleg=0x5dd673f40
+[SB3-CI] 9400 chain[1] impl=0x5dd673f40 pTable=0x5dd674410 deleg=0x0
+[SB3-CI] 9400 chain[1] count=1 mask=63
+[SB3-CI] 9400 chain[1] entry i=0 hash=0 state=0x5dd673ff0 sty@12=0 sty@16=2 vptr=0x52ed25b0
+[SB3] GetState(primary) #9 self=0x5dd6ca8d0 a1=38 a2=0x0
+[SB3] GetState(primary) done #10 self=0x5dd6ca8d0 a1=38 a2=0x0
+[SB3-CI] 9400 raw GetStateAddRef returned a=0x0 b=0x0
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3] GetState(primary) #11 self=0x5dd6ca8d0 a1=39 a2=0x0
+[SB3] GetState(primary) done #12 self=0x5dd6ca8d0 a1=39 a2=0x0
+[SB3-CI] 9400 fallback other-type lookup a=0x0 b=0x27
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI] 9400 fabricated AS3Support a=0x5dd6cad60 b=0x52f01168
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI] 9400 pData=0x5dd6c46e0 words c8=00000000 cc=00000000 d0=00000000 d4=00000000 d8=00000000 dc=00000000
+[SB3-CI] 8270 GetASSupport returned a=0x5dd6cad60 b=0x0
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI] 8270 ASSupport vptr/slot1(CreateMovie)= a=0x52f01168 b=0x4e716db4
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI] 8270 CreateMovie(stub) returned a=0x5dd6cb5a0 b=0x0
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI] ASMovieRoot::Init(stub) self=0x5dd6cb180 movieDef=0x5dd6c9350 -> 1
+[SB3-CI] 8270 Init ok a=0x5dd6cb5a0 b=0x0
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI] 8270 calling Advance(0) a=0x5dd6cb5a0 b=0x0
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI] MovieImpl::Advance(stub) self=0x5dd6cb5a0 dt=0.000000
+[SB3-CI] 8270 Advance(0) returned a=0x5dd6cb5a0 b=0x0
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI] 8190 8270 returned a=0x5dd6cb5a0 b=0x0
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB3-CI-PAD] flush
+[SB_WORK] CreateInstance_8190 => 0x5dd6cb5a0
+[SB_WORK] SUCCESS non-null Movie view=0x5dd6cb5a0 (initFirstFrame=true => Advance(0) executed inside CreateInstance)
+[SWF3] SUCCESS non-null MovieDef on try 0, stopping
+[SWF3] === main-path probe end ===
+[SWF3-INTEG] restored heap state after probe: global=0x0 (pre-probe) vtables_restored=1
+[sf] BSScaleformManager: menu_swf3_on_manager_loader returned
+[SWF3] BSScaleformManager ctor returned; stored_loader=0x5dd6732a0 probed=1
+[SWF3] === probe_after_archives done probed=1 ===
+[IGDT] GD after menu_swf3_probe_after_archives
+[IGDT] GD shadow scene node NULL; SetAt skipped
+[sdir] Archive2 Manager NULL -> InitSDM
+[ArchMgr] prefix before 59d90
+[ArchMgr] prefix after 59d90 before 746e0
+[ArchMgr] prefix after 746e0
+[ArchMgr] manager after members before 7b0a0
+[ArchMgr] manager after 7b0a0 before 7aef0
+[ArchMgr] manager after 7aef0
+[sdir] Archive2 Manager -> 0000000055c1e798
+[sdir] singletons ready root=0000000055c1e798
+[sdir] singletons ready cursor=0000000055c205f8
+[sdir] ReplicateDirTo real path (singletons ready)
+[va] n=9 addr=0x0 size=4000000 type=2000 prot=4
+[va] after committed calloc=0x5e1710510 pages=4000
+[va] reserve -> base=0x5dd700000 sz=4000000 nres=5
+[va] n=10 addr=0x5dd700000 size=20000 type=1000 prot=4
+[fix] ResourceTree::FUN_141b77a90 this invalido: miss
+[fix] BPTree CursorNext(141b721a0) skipped (bad tree/pager)
+[fix] FUN_141b10bf0 skipped (bad lock/obj ptr, HW crash guard)
+[IGDT] GD before FUN_141481640 awards getinstance
+[IGDT] GD after FUN_141481640 / before awards DoDestroy
+[IGDT] GD after awards DoDestroy / before DoInitialize
+[pal-core] stub SteamUserStats
+[IGDT] GD after awards DoInitialize / before DoRegister
+[IGDT] GD after awards DoRegister / before FUN_140802eb0 AnimationSystemUtils InitSDM
+[IGDT] GD SKIP FUN_140802eb0 AnimationSystemUtils::InitSDM (hang guard work8)
+[IGDT] GD after FUN_140802eb0 (skipped) / before FUN_140f90350 BGSAnimationSystemUtils InitSDM
+[IGDT] GD after FUN_140f90350
+[IGDT] GD pathing managers A
+[IGDT] GD SKIP FUN_140767f70 Pathing ctor (crash guard work8)
+[IGDT] GD after Pathing ctor A (skipped)
+[IGDT] GD after AvoidBox ctor B
+[IGDT] GD after CollisionHandler ctor C
+[IGDT] GD after EventManager ctor D
+[IGDT] GD after NavmeshBounds ctor E
+[IGDT] GD after MoveCtlDescriptions ctor F
+[IGDT] GD after StaticAvoidNode ctor G
+[IGDT] GD after MovementAvoidance ctor H
+[IGDT] GD after FUN_140db0f40 Actor MessageMapInitSDM
+[IGDT] GD before FUN_1424a48e0 BSPathManager Initialize
+[pal-core] stub GetCurrentThread
+[pal-core] stub SetThreadPriority
+[pal-core] stub ResumeThread
+[jobthr] create#2 REFUSE start=0x4b6c5560 param=0x5e1713f60 vt=0x53046ac8 lr=0x4dc4c8c8
+[IGDT] GD after FUN_1424a48e0
+[jobthr] create#3 REFUSE start=0x4b6c5560 param=0x5e171a8b0 vt=0x57421480 lr=0x4dc4c8c8
+[IGDT] GD after DynamicNavmesh ctor
+[IGDT] GD after NavMeshObstacleManager ctor
+[IGDT] GD before VMInitThread wait/delete
+[IGDT] GD before FUN_141371d90
+[IGDT] GD before FUN_140d379e0 InitTES
+[IGDT] InitTES ENTER
+[IGDT] TES ctor ENTER
+[IGDT] TES ctor after FUN_141b71500
+[IGDT] TES ctor before InitFadeOutMultipliers
+[IGDT] TES ctor after InitFadeOutMultipliers
+[IGDT] TES ctor before InitGridCellArray
+[IGDT] TES ctor SKIP InitGridCellArray (hang guard work8)
+[IGDT] TES ctor after InitGridCellArray (skipped)
+[IGDT] TES ctor before ExteriorCellLoader/IOManager/ModelLoader
+[jobthr] create#4 REFUSE start=0x4b6c5560 param=0x5e171d780 vt=0x52e46b70 lr=0x4dc4c8c8
+[jobthr] create#5 REFUSE start=0x4b6c5560 param=0x5e171e240 vt=0x0 lr=0x4dc4c8c8
+[IGDT] TES ctor after loaderContext block
+[IGDT] TES ctor before new TESDataHandler
+[IGDT] TES ctor after new TESDataHandler
+[IGDT] TES ctor before BuildFileList
+[allocfix] scrap+heap functor vtables patched to real bodies
+[formload][BFL-wrap] ENTER handler=0x558e9298 dir=DATA\
+[IGDT] BuildFileList ENTER
+[IGDT] BuildFileList after CopyPath
+[IGDT] BuildFileList before FindAndInsertFiles(pPath)
+[formload][FAI-wrap] ENTER handler=0x558e9298 dir=DATA\
+[IGDT] FAI enter dir=DATA\
+[IGDT] FAI ctor error=0 handle=5e1727000 firstEntry=1
+[IGDT] FAI entry name=Fallout4.esm attr=80 size=330745373
+[IGDT] FAI match file=Fallout4.esm size=330745373
+[IGDT] OpenTES path='DATA//Fallout4.esm' (force BSSystemFile/BSFile work9)
+[IGDT] OpenTES BSFile Open ret=1 good=1 size=330745373
+[IGDT] OpenTES before FUN_140130e60 header parse
+[formload] mode=STAGED (default staged ON; flag f4formload_defer_all absent)
+[formload] DEFER plugin='Fallout4.esm' item=0x5e17276c0 (after first frame) pending=1
+[IGDT] TES4 HEADER file='Fallout4.esm' magic=TES4 (0x34534554) dataSize=17926 flags=0x81 formID=0x0 formVersion=131 fileSize=330745373
+[IGDT] TES4 CHUNK id='HEDR' (0x52444548) size=12
+[IGDT] TES4 HEDR version=1.000 recordCount=1741622 nextFormID=0xff24a3eb
+[IGDT] TES4 GRUP magic=GRUP label='GMST' groupType=0 size=128208 at=17950
+[IGDT] TES4 REC first 'GMST' dataSize=39 flags=0x0 formID=0x24a003 in GRUP 'GMST'
+[IGDT] TES4 GRUP magic=GRUP label='KYWD' groupType=0 size=302378 at=146158
+[IGDT] TES4 REC first 'KYWD' dataSize=140 flags=0x0 formID=0x24a352 in GRUP 'KYWD'
+[IGDT] TES4 GRUP magic=GRUP label='LCRT' groupType=0 size=52703 at=448536
+[IGDT] TES4 REC first 'LCRT' dataSize=57 flags=0x0 formID=0x249958 in GRUP 'LCRT'
+[IGDT] TES4 GRUP magic=GRUP label='AACT' groupType=0 size=10366 at=501239
+[IGDT] TES4 REC first 'AACT' dataSize=54 flags=0x0 formID=0x20e952 in GRUP 'AACT'
+[IGDT] TES4 GRUP magic=GRUP label='TRNS' groupType=0 size=83663 at=511605
+[IGDT] TES4 REC first 'TRNS' dataSize=83 flags=0x0 formID=0x24a3a0 in GRUP 'TRNS'
+[IGDT] TES4 GRUP magic=GRUP label='CMPO' groupType=0 size=3366 at=595268
+[IGDT] TES4 REC first 'CMPO' dataSize=82 flags=0x0 formID=0x1223c7 in GRUP 'CMPO'
+[IGDT] TES4 GRUP magic=GRUP label='TXST' groupType=0 size=74110 at=598634
+[IGDT] TES4 REC first 'TXST' dataSize=117 flags=0x0 formID=0x247abe in GRUP 'TXST'
+[IGDT] TES4 GRUP magic=GRUP label='GLOB' groupType=0 size=89532 at=672744
+[IGDT] TES4 REC first 'GLOB' dataSize=45 flags=0x40 formID=0x24a3c7 in GRUP 'GLOB'
+[IGDT] TES4 WALK summed groups=8 recordsLogged=8
+[IGDT] OpenTES after FUN_140130e60
+[IGDT] OpenTES EXIT result=1 chunk=52444548 ver=1.000 size=330745373
+[IGDT] TESFile ctor path=DATA\ name=Fallout4.esm opened=1 size=330745373
+[IGDT] TESFile SKIP LoadTESInfo helper (OpenTES parse work9)
+[IGDT] FAI TESFile created file=Fallout4.esm ptr=5e17276c0
+[IGDT] FAI entry name=Fallout4 - Startup.ba2 attr=80 size=56024998
+[IGDT] FAI entry name=Fallout4 - Interface.ba2 attr=80 size=472617881
+[IGDT] FAI entry name=Fallout4 - Shaders.ba2 attr=80 size=12795022
+[IGDT] FAI entry name=Fallout4 - Misc.ba2 attr=80 size=17399872
+[IGDT] FAI entry name=Fallout4 - Animations.ba2 attr=80 size=359787743
+[IGDT] FAI entry name=Fallout4 - Materials.ba2 attr=80 size=1770500
+[IGDT] FAI entry name=Fallout4 - Nvflex.ba2 attr=80 size=6385127
+[IGDT] FAI entry name=DLCCoast.esm attr=80 size=74565260
+[IGDT] FAI match file=DLCCoast.esm size=74565260
+[IGDT] OpenTES path='DATA//DLCCoast.esm' (force BSSystemFile/BSFile work9)
+[IGDT] OpenTES BSFile Open ret=1 good=1 size=74565260
+[IGDT] OpenTES before FUN_140130e60 header parse
+[formload] DEFER plugin='DLCCoast.esm' item=0x5e17291e0 (after first frame) pending=2
+[IGDT] TES4 HEADER file='DLCCoast.esm' magic=TES4 (0x34534554) dataSize=4115 flags=0x81 formID=0x0 formVersion=131 fileSize=74565260
+[IGDT] TES4 CHUNK id='HEDR' (0x52444548) size=12
+[IGDT] TES4 HEDR version=0.950 recordCount=320320 nextFormID=0xff04a80c
+[IGDT] TES4 GRUP magic=GRUP label='KYWD' groupType=0 size=20363 at=4139
+[IGDT] TES4 REC first 'KYWD' dataSize=47 flags=0x0 formID=0x105d897 in GRUP 'KYWD'
+[IGDT] TES4 WALK summed groups=1 recordsLogged=1
+[IGDT] OpenTES after FUN_140130e60
+[IGDT] OpenTES EXIT result=1 chunk=52444548 ver=0.950 size=74565260
+[IGDT] TESFile ctor path=DATA\ name=DLCCoast.esm opened=1 size=74565260
+[IGDT] FAI TESFile created file=DLCCoast.esm ptr=5e17291e0
+[pal-core] stub CompareFileTime
+[IGDT] FAI entry name=DLCworkshop01.esm attr=80 size=633592
+[IGDT] FAI match file=DLCworkshop01.esm size=633592
+[IGDT] OpenTES path='DATA//DLCworkshop01.esm' (force BSSystemFile/BSFile work9)
+[IGDT] OpenTES BSFile Open ret=1 good=1 size=633592
+[IGDT] OpenTES before FUN_140130e60 header parse
+[formload] DEFER plugin='DLCworkshop01.esm' item=0x5e1729cc0 (after first frame) pending=3
+[IGDT] TES4 HEADER file='DLCworkshop01.esm' magic=TES4 (0x34534554) dataSize=99 flags=0x81 formID=0x0 formVersion=131 fileSize=633592
+[IGDT] TES4 CHUNK id='HEDR' (0x52444548) size=12
+[IGDT] TES4 HEDR version=0.950 recordCount=1528 nextFormID=0xff000ebb
+[IGDT] TES4 GRUP magic=GRUP label='KYWD' groupType=0 size=3346 at=123
+[IGDT] TES4 REC first 'KYWD' dataSize=96 flags=0x0 formID=0x1000bd8 in GRUP 'KYWD'
+[IGDT] TES4 WALK summed groups=1 recordsLogged=1
+[IGDT] OpenTES after FUN_140130e60
+[IGDT] OpenTES EXIT result=1 chunk=52444548 ver=0.950 size=633592
+[IGDT] TESFile ctor path=DATA\ name=DLCworkshop01.esm opened=1 size=633592
+[IGDT] FAI TESFile created file=DLCworkshop01.esm ptr=5e1729cc0
+[IGDT] FAI entry name=DLCRobot.esm attr=80 size=8012051
+[IGDT] FAI match file=DLCRobot.esm size=8012051
+[IGDT] OpenTES path='DATA//DLCRobot.esm' (force BSSystemFile/BSFile work9)
+[IGDT] OpenTES BSFile Open ret=1 good=1 size=8012051
+[IGDT] OpenTES before FUN_140130e60 header parse
+[formload] DEFER plugin='DLCRobot.esm' item=0x5e172a7a0 (after first frame) pending=4
+[IGDT] TES4 HEADER file='DLCRobot.esm' magic=TES4 (0x34534554) dataSize=1651 flags=0x81 formID=0x0 formVersion=131 fileSize=8012051
+[IGDT] TES4 CHUNK id='HEDR' (0x52444548) size=12
+[IGDT] TES4 HEDR version=0.950 recordCount=50532 nextFormID=0xff002eb1
+[IGDT] TES4 GRUP magic=GRUP label='GMST' groupType=0 size=655 at=1675
+[IGDT] TES4 REC first 'GMST' dataSize=33 flags=0x0 formID=0x1002eaf in GRUP 'GMST'
+[IGDT] TES4 WALK summed groups=1 recordsLogged=1
+[IGDT] OpenTES after FUN_140130e60
+[IGDT] OpenTES EXIT result=1 chunk=52444548 ver=0.950 size=8012051
+[IGDT] TESFile ctor path=DATA\ name=DLCRobot.esm opened=1 size=8012051
+[IGDT] FAI TESFile created file=DLCRobot.esm ptr=5e172a7a0
+[IGDT] FAI entry name=DLCworkshop02.esm attr=80 size=677786
+[IGDT] FAI match file=DLCworkshop02.esm size=677786
+[IGDT] OpenTES path='DATA//DLCworkshop02.esm' (force BSSystemFile/BSFile work9)
+[IGDT] OpenTES BSFile Open ret=1 good=1 size=677786
+[IGDT] OpenTES before FUN_140130e60 header parse
+[formload] DEFER plugin='DLCworkshop02.esm' item=0x5e172b280 (after first frame) pending=5
+[IGDT] TES4 HEADER file='DLCworkshop02.esm' magic=TES4 (0x34534554) dataSize=85 flags=0x81 formID=0x0 formVersion=131 fileSize=677786
+[IGDT] TES4 CHUNK id='HEDR' (0x52444548) size=12
+[IGDT] TES4 HEDR version=0.950 recordCount=1759 nextFormID=0xff000824
+[IGDT] TES4 GRUP magic=GRUP label='KYWD' groupType=0 size=6743 at=109
+[IGDT] TES4 REC first 'KYWD' dataSize=53 flags=0x0 formID=0x1000f33 in GRUP 'KYWD'
+[IGDT] TES4 WALK summed groups=1 recordsLogged=1
+[IGDT] OpenTES after FUN_140130e60
+[IGDT] OpenTES EXIT result=1 chunk=52444548 ver=0.950 size=677786
+[IGDT] TESFile ctor path=DATA\ name=DLCworkshop02.esm opened=1 size=677786
+[IGDT] FAI TESFile created file=DLCworkshop02.esm ptr=5e172b280
+[IGDT] FAI entry name=DLCworkshop03.esm attr=80 size=2971385
+[IGDT] FAI match file=DLCworkshop03.esm size=2971385
+[IGDT] OpenTES path='DATA//DLCworkshop03.esm' (force BSSystemFile/BSFile work9)
+[IGDT] OpenTES BSFile Open ret=1 good=1 size=2971385
+[IGDT] OpenTES before FUN_140130e60 header parse
+[formload] DEFER plugin='DLCworkshop03.esm' item=0x5e172bd60 (after first frame) pending=6
+[IGDT] TES4 HEADER file='DLCworkshop03.esm' magic=TES4 (0x34534554) dataSize=595 flags=0x81 formID=0x0 formVersion=131 fileSize=2971385
+[IGDT] TES4 CHUNK id='HEDR' (0x52444548) size=12
+[IGDT] TES4 HEDR version=0.950 recordCount=12749 nextFormID=0xff00257d
+[IGDT] TES4 GRUP magic=GRUP label='KYWD' groupType=0 size=7513 at=619
+[IGDT] TES4 REC first 'KYWD' dataSize=53 flags=0x0 formID=0x100219f in GRUP 'KYWD'
+[IGDT] TES4 WALK summed groups=1 recordsLogged=1
+[IGDT] OpenTES after FUN_140130e60
+[IGDT] OpenTES EXIT result=1 chunk=52444548 ver=0.950 size=2971385
+[IGDT] TESFile ctor path=DATA\ name=DLCworkshop03.esm opened=1 size=2971385
+[IGDT] FAI TESFile created file=DLCworkshop03.esm ptr=5e172bd60
+[IGDT] FAI entry name=DLCNukaWorld.esm attr=80 size=64313805
+[IGDT] FAI match file=DLCNukaWorld.esm size=64313805
+[IGDT] OpenTES path='DATA//DLCNukaWorld.esm' (force BSSystemFile/BSFile work9)
+[IGDT] OpenTES BSFile Open ret=1 good=1 size=64313805
+[IGDT] OpenTES before FUN_140130e60 header parse
+[formload] DEFER plugin='DLCNukaWorld.esm' item=0x5e172c840 (after first frame) pending=7
+[IGDT] TES4 HEADER file='DLCNukaWorld.esm' magic=TES4 (0x34534554) dataSize=4571 flags=0x81 formID=0x0 formVersion=131 fileSize=64313805
+[IGDT] TES4 CHUNK id='HEDR' (0x52444548) size=12
+[IGDT] TES4 HEDR version=0.950 recordCount=282868 nextFormID=0xff057133
+[IGDT] TES4 GRUP magic=GRUP label='GMST' groupType=0 size=89 at=4595
+[IGDT] TES4 REC first 'GMST' dataSize=41 flags=0x0 formID=0x1027409 in GRUP 'GMST'
+[IGDT] TES4 WALK summed groups=1 recordsLogged=1
+[IGDT] OpenTES after FUN_140130e60
+[IGDT] OpenTES EXIT result=1 chunk=52444548 ver=0.950 size=64313805
+[IGDT] TESFile ctor path=DATA\ name=DLCNukaWorld.esm opened=1 size=64313805
+[IGDT] FAI TESFile created file=DLCNukaWorld.esm ptr=5e172c840
+[IGDT] FAI entry name=plugins.txt attr=80 size=117
+[formload][FAI-wrap] EXIT handler=0x558e9298 dir=DATA\; queue-scan
+[formload] DEFER plugin='DLCNukaWorld.esm' item=0x5e172c840 already queued (pending=7)
+[formload][FAI-wrap-scan] node[0] esm='DLCNukaWorld.esm' item=0x5e172c840 flags=0x0 fileSize=64313805
+[formload] DEFER plugin='DLCworkshop03.esm' item=0x5e172bd60 already queued (pending=7)
+[formload][FAI-wrap-scan] node[1] esm='DLCworkshop03.esm' item=0x5e172bd60 flags=0x0 fileSize=2971385
+[formload] DEFER plugin='DLCworkshop02.esm' item=0x5e172b280 already queued (pending=7)
+[formload][FAI-wrap-scan] node[2] esm='DLCworkshop02.esm' item=0x5e172b280 flags=0x0 fileSize=677786
+[formload] DEFER plugin='DLCRobot.esm' item=0x5e172a7a0 already queued (pending=7)
+[formload][FAI-wrap-scan] node[3] esm='DLCRobot.esm' item=0x5e172a7a0 flags=0x0 fileSize=8012051
+[formload] DEFER plugin='DLCworkshop01.esm' item=0x5e1729cc0 already queued (pending=7)
+[formload][FAI-wrap-scan] node[4] esm='DLCworkshop01.esm' item=0x5e1729cc0 flags=0x0 fileSize=633592
+[formload] DEFER plugin='DLCCoast.esm' item=0x5e17291e0 already queued (pending=7)
+[formload][FAI-wrap-scan] node[5] esm='DLCCoast.esm' item=0x5e17291e0 flags=0x0 fileSize=74565260
+[formload] DEFER plugin='Fallout4.esm' item=0x5e17276c0 already queued (pending=7)
+[formload][FAI-wrap-scan] node[6] esm='Fallout4.esm' item=0x5e17276c0 flags=0x0 fileSize=330745373
+[formload][FAI-wrap-scan] done seen=7 esm_queued_or_present=7 pending=7
+[IGDT] BuildFileList after FindAndInsertFiles(pPath)
+[pal-core] stub SteamAPI_RegisterCallback
+[IGDT] OpenTES path='Data//' (force BSSystemFile/BSFile work9)
+[pal-core] CreateFileA fail 'Data//' -> 'sdmc:/switch/f4data/' (errno=2)
+[IGDT] BSFile Open FAILED 'Data//'
+[IGDT] OpenTES BSFile Open ret=0 good=0 size=0
+[IGDT] TESFile ctor path=Data\ name= opened=0 size=0
+[IGDT] BuildFileList after DLC loop
+[IGDT] BuildFileList before mods FindAndInsertFiles
+[formload][FAI-wrap] ENTER handler=0x558e9298 dir=data/
+[IGDT] FAI enter dir=data/
+[IGDT] FAI ctor error=0 handle=5e172d320 firstEntry=1
+[IGDT] FAI entry name=Fallout4.esm attr=80 size=330745373
+[IGDT] FAI match file=Fallout4.esm size=330745373
+[IGDT] FAI entry name=Fallout4 - Startup.ba2 attr=80 size=56024998
+[IGDT] FAI entry name=Fallout4 - Interface.ba2 attr=80 size=472617881
+[IGDT] FAI entry name=Fallout4 - Shaders.ba2 attr=80 size=12795022
+[IGDT] FAI entry name=Fallout4 - Misc.ba2 attr=80 size=17399872
+[IGDT] FAI entry name=Fallout4 - Animations.ba2 attr=80 size=359787743
+[IGDT] FAI entry name=Fallout4 - Materials.ba2 attr=80 size=1770500
+[IGDT] FAI entry name=Fallout4 - Nvflex.ba2 attr=80 size=6385127
+[IGDT] FAI entry name=DLCCoast.esm attr=80 size=74565260
+[IGDT] FAI match file=DLCCoast.esm size=74565260
+[IGDT] FAI entry name=DLCworkshop01.esm attr=80 size=633592
+[IGDT] FAI match file=DLCworkshop01.esm size=633592
+[IGDT] FAI entry name=DLCRobot.esm attr=80 size=8012051
+[IGDT] FAI match file=DLCRobot.esm size=8012051
+[IGDT] FAI entry name=DLCworkshop02.esm attr=80 size=677786
+[IGDT] FAI match file=DLCworkshop02.esm size=677786
+[IGDT] FAI entry name=DLCworkshop03.esm attr=80 size=2971385
+[IGDT] FAI match file=DLCworkshop03.esm size=2971385
+[IGDT] FAI entry name=DLCNukaWorld.esm attr=80 size=64313805
+[IGDT] FAI match file=DLCNukaWorld.esm size=64313805
+[IGDT] FAI entry name=plugins.txt attr=80 size=117
+[formload][FAI-wrap] EXIT handler=0x558e9298 dir=data/; queue-scan
+[formload] DEFER plugin='DLCNukaWorld.esm' item=0x5e172c840 already queued (pending=7)
+[formload][FAI-wrap-scan] node[0] esm='DLCNukaWorld.esm' item=0x5e172c840 flags=0x0 fileSize=64313805
+[formload] DEFER plugin='DLCworkshop03.esm' item=0x5e172bd60 already queued (pending=7)
+[formload][FAI-wrap-scan] node[1] esm='DLCworkshop03.esm' item=0x5e172bd60 flags=0x0 fileSize=2971385
+[formload] DEFER plugin='DLCworkshop02.esm' item=0x5e172b280 already queued (pending=7)
+[formload][FAI-wrap-scan] node[2] esm='DLCworkshop02.esm' item=0x5e172b280 flags=0x0 fileSize=677786
+[formload] DEFER plugin='DLCRobot.esm' item=0x5e172a7a0 already queued (pending=7)
+[formload][FAI-wrap-scan] node[3] esm='DLCRobot.esm' item=0x5e172a7a0 flags=0x0 fileSize=8012051
+[formload] DEFER plugin='DLCworkshop01.esm' item=0x5e1729cc0 already queued (pending=7)
+[formload][FAI-wrap-scan] node[4] esm='DLCworkshop01.esm' item=0x5e1729cc0 flags=0x0 fileSize=633592
+[formload] DEFER plugin='DLCCoast.esm' item=0x5e17291e0 already queued (pending=7)
+[formload][FAI-wrap-scan] node[5] esm='DLCCoast.esm' item=0x5e17291e0 flags=0x0 fileSize=74565260
+[formload] DEFER plugin='Fallout4.esm' item=0x5e17276c0 already queued (pending=7)
+[formload][FAI-wrap-scan] node[6] esm='Fallout4.esm' item=0x5e17276c0 flags=0x0 fileSize=330745373
+[formload][FAI-wrap-scan] done seen=8 esm_queued_or_present=7 pending=7
+[IGDT] BuildFileList after mods FindAndInsertFiles
+[IGDT] BuildFileList before SortAndLoadPluginsFromPluginsFile
+[IGDT] BuildFileList after SortAndLoadPluginsFromPluginsFile
+[IGDT] BuildFileList notifying PostBuildFileList
+[IGDT] BuildFileList EXIT true
+[formload][BFL-wrap] EXIT handler=0x558e9298 dir=DATA\ ret=1; queue-scan
+[formload] DEFER plugin='DLCRobot.esm' item=0x5e172a7a0 already queued (pending=7)
+[formload][BFL-wrap-scan] node[0] esm='DLCRobot.esm' item=0x5e172a7a0 flags=0x0 fileSize=8012051
+[formload] DEFER plugin='DLCworkshop01.esm' item=0x5e1729cc0 already queued (pending=7)
+[formload][BFL-wrap-scan] node[1] esm='DLCworkshop01.esm' item=0x5e1729cc0 flags=0x0 fileSize=633592
+[formload] DEFER plugin='DLCCoast.esm' item=0x5e17291e0 already queued (pending=7)
+[formload][BFL-wrap-scan] node[2] esm='DLCCoast.esm' item=0x5e17291e0 flags=0x0 fileSize=74565260
+[formload] DEFER plugin='DLCworkshop02.esm' item=0x5e172b280 already queued (pending=7)
+[formload][BFL-wrap-scan] node[3] esm='DLCworkshop02.esm' item=0x5e172b280 flags=0x0 fileSize=677786
+[formload] DEFER plugin='DLCworkshop03.esm' item=0x5e172bd60 already queued (pending=7)
+[formload][BFL-wrap-scan] node[4] esm='DLCworkshop03.esm' item=0x5e172bd60 flags=0x0 fileSize=2971385
+[formload] DEFER plugin='DLCNukaWorld.esm' item=0x5e172c840 already queued (pending=7)
+[formload][BFL-wrap-scan] node[5] esm='DLCNukaWorld.esm' item=0x5e172c840 flags=0x0 fileSize=64313805
+[formload] DEFER plugin='DLCNukaWorld.esm' item=0x5e172c840 already queued (pending=7)
+[formload][BFL-wrap-scan] node[6] esm='DLCNukaWorld.esm' item=0x5e172c840 flags=0x0 fileSize=64313805
+[formload] DEFER plugin='DLCworkshop03.esm' item=0x5e172bd60 already queued (pending=7)
+[formload][BFL-wrap-scan] node[7] esm='DLCworkshop03.esm' item=0x5e172bd60 flags=0x0 fileSize=2971385
+[formload] DEFER plugin='DLCworkshop02.esm' item=0x5e172b280 already queued (pending=7)
+[formload][BFL-wrap-scan] node[8] esm='DLCworkshop02.esm' item=0x5e172b280 flags=0x0 fileSize=677786
+[formload] DEFER plugin='DLCRobot.esm' item=0x5e172a7a0 already queued (pending=7)
+[formload][BFL-wrap-scan] node[9] esm='DLCRobot.esm' item=0x5e172a7a0 flags=0x0 fileSize=8012051
+[formload] DEFER plugin='DLCworkshop01.esm' item=0x5e1729cc0 already queued (pending=7)
+[formload][BFL-wrap-scan] node[10] esm='DLCworkshop01.esm' item=0x5e1729cc0 flags=0x0 fileSize=633592
+[formload] DEFER plugin='DLCCoast.esm' item=0x5e17291e0 already queued (pending=7)
+[formload][BFL-wrap-scan] node[11] esm='DLCCoast.esm' item=0x5e17291e0 flags=0x0 fileSize=74565260
+[formload] DEFER plugin='Fallout4.esm' item=0x5e17276c0 already queued (pending=7)
+[formload][BFL-wrap-scan] node[12] esm='Fallout4.esm' item=0x5e17276c0 flags=0x0 fileSize=330745373
+[formload][BFL-wrap-scan] done seen=14 esm_queued_or_present=13 pending=7
+[IGDT] TES ctor after BuildFileList / before BGSSaveLoadGame::Create
+[pal-core] CreateFileA fail 'DATA\Fallout4 - Textures9.ba2' -> 'sdmc:/switch/f4data/Data/Fallout4 - Textures9.ba2' (errno=2)
+[IGDT] BA2-PROBE CreateFileA failed
+[IGDT] TES ctor SKIP BGSSaveLoadGame::Create (hang guard work8)
+[IGDT] TES ctor after BGSSaveLoadGame::Create (skipped)
+[IGDT] TES ctor EXIT
+[IGDT] InitTES TES constructed
+[IGDT] InitTES SKIP FUN_1400f5370 InitializeWater (crash guard work8)
+[IGDT] InitTES after InitializeWater (skipped)
+[IGDT] InitTES before FUN_140180690 BGSDecalManager
+[IGDT] InitTES SKIP FUN_140180690 (hang guard work9)
+[IGDT] InitTES before FUN_1402ada70 Dismemberment
+[IGDT] InitTES SKIP FUN_1402ada70 (hang guard work9)
+[IGDT] InitTES before tree manager
+[IGDT] InitTES after FUN_140694ff0
+[IGDT] InitTES after FUN_14018b890
+[IGDT] InitTES after FUN_14037a0d0
+[fix] FUN_1410ae180 skipped (scalar owner NULL headless)
+[IGDT] InitTES SKIP FUN_141ba3be0 gather (scene graph crash guard work8)
+[IGDT] InitTES before plugin scan loop
+[IGDT] InitTES after plugin scan / before FUN_140d111e0
+[IGDT] InitTES RegisterDatabase pre: mgr=5e171c240 db_nonnull=10/14 firstnull=4 nullmask=0x1230
+[IGDT] InitTES RegisterDatabase init-fix: assigned static storage to 4 null DB(s) mask=0x1230
+[IGDT] InitTES after FUN_140d111e0 (real)
+[IGDT] InitTES after FUN_140d111e0 / before FUN_140d3e620
+[IGDT] InitTES Player pre: mgr=558e9298 tes=56aa5158 player=0
+[IGDT] InitTES FUN_140d3e620 guarded: ctor hangs in Eden (see report), skipped
+[IGDT] InitTES after FUN_140d3e620 / before FUN_140116c20
+[IGDT] InitTES CompileFiles pre: handler=558e9298 tes=56aa5158 player=0 form14=0
+[IGDT] InitTES FUN_140116c20 guarded: form14/handler/tes null (SetID+InitAllForms crash evidence), skipped
+[IGDT] InitTES after FUN_140116c20 / before FUN_141caee50
+[skip] FUN_141caee50 (delete TextureStreamer Manager)
+[IGDT] InitTES after FUN_141caee50 / before FUN_1414813f0
+[IGDT] InitTES before FUN_1401ef280
+[IGDT] ws1 FUN_140436ad0 enter
+[IGDT] ws1 returned
+[IGDT] ws2 register (getter NULL stub) enter
+[IGDT] ws2 returned
+[IGDT] ws3 FUN_140161f20 enter
+[IGDT] ws3 returned
+[IGDT] ws4 FUN_14037d500 enter
+[IGDT] ws4 returned
+[IGDT] ws5 FUN_1402126e0 enter
+[IGDT] ws5 returned
+[IGDT] ws6 register (getter NULL stub) enter
+[IGDT] ws6 returned
+[IGDT] InitTES after FUN_1401ef280 (real, split; ws2/ws6 via init sources)
+[IGDT] InitTES before FUN_14019bf90
+[IGDT] InitTES after FUN_14019bf90 (real)
+[IGDT] InitTES EXIT
+[IGDT] GD after FUN_140d379e0 InitTES / before FUN_140d3e910 PostInitTES
+[IGDT] GD after FUN_140d3e910 PostInitTES
+[IGDT] GD DAT_145a73360 NULL (iGlobalFlags skipped)
+[IGDT] GD after SetESMDataReady(1)
+[IGDT] Main_InitGameData EXIT
+[IGDT] Main_InitGameData EXIT (via 140d360a0 alias)
+[M3f] after 140d3eff0
+[IGDT] M3f SKIP FUN_141ca3a10 LoadQueuedPriority (hang guard work9)
+[M3f] after 141ca3a10 (skipped)
+[stage] src=55abce28 size=8 data=5b32a7d60 s0=536e8018 vt=52c666e8 v=[4f7174d8 4f7174d8 b 0]
+[M3f] after SendState(2)
+[M3f] before 142571ec0
+[M3f] after 142571ec0
+[M3g] before running=true
+[M3g] before window Setup
+[win] Setup windowed=1 w=0 h=0 f=0 g=0 (headless fake)
+[M3g] after window Setup
+[M3g] after window IsReady
+[ui-guard] FUN_14204b970 -> real MainMenu data=0x5b32ad390
+[ui-guard] FUN_14204cb90 AddMessage q=0x5658fc68 menu= type=1
+[M3g] before HideLoadingMenu
+[ui-guard] SkipVisibleDistantFadeForLoadedCells skip
+[ui-guard] JobListManager::SetLoading skip
+[ui-guard] UIMessageQueue::AddMessage(ns) self=0x5658fc68 menu=LoadingMenu type=3
+[ui-guard] UI::GetMenuOpen -> false
+[ui-guard] UIMessageQueue::HasMessage -> false
+[ui-guard] SendUIMessage::ShowFaderMenu skip
+[ui-guard] UIMessageQueue::AddMessage(ns) self=0x5658fc68 menu=MainMenu type=10
+[ui-guard] UI::ProcessMessages -> real
+[dispatch] PMprobe cap=256 entries=0x572185d0 hash=1931807119 mmdata=0x5b32ad390
+[dispatch] PMprobe RMview entries=0x572185d0 term=0x5721add0 size=0
+[layout] PMprobe bucket[143] step0 entry=0x57219c28 key=0x5b32ad390 pCreate=0x4f812044 next=0x5721ad08
+[layout] PMprobe FOUND MainMenu entry
+[layout] PM skip pCreate heap-null non-MainMenu
+[layout] MainMenu factory called
+[dispatch] MainMenu factory heap invalid (0x0) -> static pool 0
+[fix] FUN_141b41ed0 skipped (bad dst/src/node, HW guard)
+[layout] intro video play skipped (headless MoviePlayer)
+[layout] FUN_1409e5b20 skipped (headless ViewSwitcher views)
+[fix] BSTEventSource RegisterSink FUN_1405d12a0 skipped (bad source/arrays, HW guard c1next)
+[layout] OpenClose Notify skipped (headless sink ABI)
+[ui-guard] MessageMenuManager::ShowMessages skip
+[ui-guard] LoadingStatusChanged::Notify skip
+[M3g] after HideLoadingMenu
+[M3g] before 142485670
+[M3g] after 142485670
+[M3g] after 140267d70
+[M3g window ready / startup commands]
+M3 init body reached return true
+M4 init returned 0x01 (OK)
+M5 Vulkan NVK init rc=0
+M5 loop enter (FUN_140d36d50), limit=100
+M5 FUN_140d36d50 iter=1/100
+[RBRIDGE] Renderer::Begin flags=0
+[RBRIDGE] Renderer::End -> emit minimal clear/draw/present
+[vk] drain start write=1824 sent=17 dropped=0 size=1048576
+[vk] CREATE_SHADER stage=VS id=101 spirv_words=271 sha256=0000000000000000... vk=0
+[vk] CREATE_SHADER stage=PS id=102 spirv_words=95 sha256=0000000000000000... vk=0
+[vk] CREATE_INPUT_LAYOUT id=1 elems=0
+[vk] SET_INPUT_LAYOUT id=1
+[vk] SET_SHADER stage=VS(1) id=101 prev=0 known=1
+[vk] SET_SHADER stage=PS(0) id=102 prev=0 known=1
+[vk] DRAW count=3 start=0 vs=101 ps=102 il=1
+[vk] SET_INPUT_LAYOUT id=1
+[vk] SET_SHADER stage=VS(1) id=101 prev=101 known=1
+[vk] SET_SHADER stage=PS(0) id=102 prev=102 known=1
+[vk] DRAW count=3 start=0 vs=101 ps=102 il=1
+[vk] frame drain done, waiting fence
+[vk] frame fence status=0 wait2s=0 frame=0
+[vk] frame fence ok, acquiring
+[vk] frame fence reset done
+[vk] frame cmdbuf alloc r=0
+[vk] frame acquire r=0 idx=0
+[vk] frame before begin cmdbuf
+[vk] frame begin cmdbuf r=0
+[vk] frame descriptors skipped any=0 skip=0
+[vk] frame begin renderpass fb=0
+[vk] frame renderpass begun
+[vk] frame exec draws=2
+[vk] DRAW fallback: pipeline creation skipped, clear attachment color emitted
+[vk] frame exec done
+[vk] frame ending renderpass
+[vk] frame renderpass ended, ending cmdbuf
+[vk] frame cmdbuf ended r=0
+[vk] frame submitting
+[vk] frame submit r=0, presenting
+[formload] DEFER plugin='DLCRobot.esm' item=0x5e172a7a0 already queued (pending=7)
+[formload][deferred-pre-scan] node[0] esm='DLCRobot.esm' item=0x5e172a7a0 flags=0x0 fileSize=8012051
+[formload] DEFER plugin='DLCworkshop01.esm' item=0x5e1729cc0 already queued (pending=7)
+[formload][deferred-pre-scan] node[1] esm='DLCworkshop01.esm' item=0x5e1729cc0 flags=0x0 fileSize=633592
+[formload] DEFER plugin='DLCCoast.esm' item=0x5e17291e0 already queued (pending=7)
+[formload][deferred-pre-scan] node[2] esm='DLCCoast.esm' item=0x5e17291e0 flags=0x0 fileSize=74565260
+[formload] DEFER plugin='DLCworkshop02.esm' item=0x5e172b280 already queued (pending=7)
+[formload][deferred-pre-scan] node[3] esm='DLCworkshop02.esm' item=0x5e172b280 flags=0x0 fileSize=677786
+[formload] DEFER plugin='DLCworkshop03.esm' item=0x5e172bd60 already queued (pending=7)
+[formload][deferred-pre-scan] node[4] esm='DLCworkshop03.esm' item=0x5e172bd60 flags=0x0 fileSize=2971385
+[formload] DEFER plugin='DLCNukaWorld.esm' item=0x5e172c840 already queued (pending=7)
+[formload][deferred-pre-scan] node[5] esm='DLCNukaWorld.esm' item=0x5e172c840 flags=0x0 fileSize=64313805
+[formload] DEFER plugin='DLCRobot.esm' item=0x5e172a7a0 already queued (pending=7)
+[formload][deferred-pre-scan] node[6] esm='DLCRobot.esm' item=0x5e172a7a0 flags=0x0 fileSize=8012051
+[formload] DEFER plugin='DLCworkshop01.esm' item=0x5e1729cc0 already queued (pending=7)
+[formload][deferred-pre-scan] node[7] esm='DLCworkshop01.esm' item=0x5e1729cc0 flags=0x0 fileSize=633592
+[formload] DEFER plugin='DLCCoast.esm' item=0x5e17291e0 already queued (pending=7)
+[formload][deferred-pre-scan] node[8] esm='DLCCoast.esm' item=0x5e17291e0 flags=0x0 fileSize=74565260
+[formload] DEFER plugin='DLCworkshop02.esm' item=0x5e172b280 already queued (pending=7)
+[formload][deferred-pre-scan] node[9] esm='DLCworkshop02.esm' item=0x5e172b280 flags=0x0 fileSize=677786
+[formload] DEFER plugin='DLCworkshop03.esm' item=0x5e172bd60 already queued (pending=7)
+[formload][deferred-pre-scan] node[10] esm='DLCworkshop03.esm' item=0x5e172bd60 flags=0x0 fileSize=2971385
+[formload] DEFER plugin='DLCNukaWorld.esm' item=0x5e172c840 already queued (pending=7)
+[formload][deferred-pre-scan] node[11] esm='DLCNukaWorld.esm' item=0x5e172c840 flags=0x0 fileSize=64313805
+[formload] DEFER plugin='DLCNukaWorld.esm' item=0x5e172c840 already queued (pending=7)
+[formload][deferred-pre-scan] node[12] esm='DLCNukaWorld.esm' item=0x5e172c840 flags=0x0 fileSize=64313805
+[formload] DEFER plugin='DLCworkshop03.esm' item=0x5e172bd60 already queued (pending=7)
+[formload][deferred-pre-scan] node[13] esm='DLCworkshop03.esm' item=0x5e172bd60 flags=0x0 fileSize=2971385
+[formload] DEFER plugin='DLCworkshop02.esm' item=0x5e172b280 already queued (pending=7)
+[formload][deferred-pre-scan] node[14] esm='DLCworkshop02.esm' item=0x5e172b280 flags=0x0 fileSize=677786
+[formload] DEFER plugin='DLCRobot.esm' item=0x5e172a7a0 already queued (pending=7)
+[formload][deferred-pre-scan] node[15] esm='DLCRobot.esm' item=0x5e172a7a0 flags=0x0 fileSize=8012051
+[formload] DEFER plugin='DLCworkshop01.esm' item=0x5e1729cc0 already queued (pending=7)
+[formload][deferred-pre-scan] node[16] esm='DLCworkshop01.esm' item=0x5e1729cc0 flags=0x0 fileSize=633592
+[formload] DEFER plugin='DLCCoast.esm' item=0x5e17291e0 already queued (pending=7)
+[formload][deferred-pre-scan] node[17] esm='DLCCoast.esm' item=0x5e17291e0 flags=0x0 fileSize=74565260
+[formload] DEFER plugin='Fallout4.esm' item=0x5e17276c0 already queued (pending=7)
+[formload][deferred-pre-scan] node[18] esm='Fallout4.esm' item=0x5e17276c0 flags=0x0 fileSize=330745373
+[formload][deferred-pre-scan] done seen=20 esm_queued_or_present=19 pending=7
+[formload][after-frame1] PROCESS-DEFERRED begin pending=7 handler=0x558e9298
+[formload][after-frame1] LOAD plugin='Fallout4.esm' item=0x5e17276c0 flags_before=0x0 fileSize=330745373
+[formload] FUN_140132020 SetChecked item=0x5e17276c0 name='Fallout4.esm' flag=1 flags=0x0->0x4
+[formload] DEFER plugin='Fallout4.esm' item=0x5e17276c0 DROPPED (queue already processed)
+[formload] DEFER plugin='Fallout4.esm' item=0x5e17276c0 DROPPED (queue already processed)
+[IGDT] TES4 HEADER file='Fallout4.esm' magic=TES4 (0x34534554) dataSize=17926 flags=0x81 formID=0x0 formVersion=131 fileSize=330745373
+[IGDT] TES4 CHUNK id='HEDR' (0x52444548) size=12
+[IGDT] TES4 HEDR version=1.000 recordCount=1741622 nextFormID=0xff24a3eb
+[IGDT] TES4 GRUP magic=GRUP label='GMST' groupType=0 size=128208 at=17950
+[IGDT] TES4 REC first 'GMST' dataSize=39 flags=0x0 formID=0x24a003 in GRUP 'GMST'
+[IGDT] TES4 GRUP magic=GRUP label='KYWD' groupType=0 size=302378 at=146158
+[IGDT] TES4 REC first 'KYWD' dataSize=140 flags=0x0 formID=0x24a352 in GRUP 'KYWD'
+[IGDT] TES4 GRUP magic=GRUP label='LCRT' groupType=0 size=52703 at=448536
+[IGDT] TES4 REC first 'LCRT' dataSize=57 flags=0x0 formID=0x249958 in GRUP 'LCRT'
+[IGDT] TES4 GRUP magic=GRUP label='AACT' groupType=0 size=10366 at=501239
+[IGDT] TES4 REC first 'AACT' dataSize=54 flags=0x0 formID=0x20e952 in GRUP 'AACT'
+[IGDT] TES4 GRUP magic=GRUP label='TRNS' groupType=0 size=83663 at=511605
+[IGDT] TES4 REC first 'TRNS' dataSize=83 flags=0x0 formID=0x24a3a0 in GRUP 'TRNS'
+[IGDT] TES4 GRUP magic=GRUP label='CMPO' groupType=0 size=3366 at=595268
+[IGDT] TES4 REC first 'CMPO' dataSize=82 flags=0x0 formID=0x1223c7 in GRUP 'CMPO'
+[IGDT] TES4 GRUP magic=GRUP label='TXST' groupType=0 size=74110 at=598634
+[IGDT] TES4 REC first 'TXST' dataSize=117 flags=0x0 formID=0x247abe in GRUP 'TXST'
+[IGDT] TES4 GRUP magic=GRUP label='GLOB' groupType=0 size=89532 at=672744
+[IGDT] TES4 REC first 'GLOB' dataSize=45 flags=0x40 formID=0x24a3c7 in GRUP 'GLOB'
+[IGDT] TES4 WALK summed groups=8 recordsLogged=8
+[formload][after-frame1] PARSED plugin='Fallout4.esm' recordCount=1741622 version=1.000 nextFormID=0xff24a3eb fileSize=330745373 flags=0x4 checked_bit=1
+[formload] heap after [formload][after-frame1] sbrk0=0x5b1e00000
+[formload][after-frame1] LOAD plugin='DLCCoast.esm' item=0x5e17291e0 flags_before=0x0 fileSize=74565260
+[formload] FUN_140132020 SetChecked item=0x5e17291e0 name='DLCCoast.esm' flag=1 flags=0x0->0x4
+[formload] DEFER plugin='DLCCoast.esm' item=0x5e17291e0 DROPPED (queue already processed)
+[formload] DEFER plugin='DLCCoast.esm' item=0x5e17291e0 DROPPED (queue already processed)
+[IGDT] TES4 HEADER file='DLCCoast.esm' magic=TES4 (0x34534554) dataSize=4115 flags=0x81 formID=0x0 formVersion=131 fileSize=74565260
+[IGDT] TES4 CHUNK id='HEDR' (0x52444548) size=12
+[IGDT] TES4 HEDR version=0.950 recordCount=320320 nextFormID=0xff04a80c
+[IGDT] TES4 GRUP magic=GRUP label='KYWD' groupType=0 size=20363 at=4139
+[IGDT] TES4 REC first 'KYWD' dataSize=47 flags=0x0 formID=0x105d897 in GRUP 'KYWD'
+[IGDT] TES4 WALK summed groups=1 recordsLogged=1
+[formload][after-frame1] PARSED plugin='DLCCoast.esm' recordCount=320320 version=0.950 nextFormID=0xff04a80c fileSize=74565260 flags=0x4 checked_bit=1
+[formload] heap after [formload][after-frame1] sbrk0=0x5b1e00000
+[formload][after-frame1] LOAD plugin='DLCworkshop01.esm' item=0x5e1729cc0 flags_before=0x0 fileSize=633592
+[formload] FUN_140132020 SetChecked item=0x5e1729cc0 name='DLCworkshop01.esm' flag=1 flags=0x0->0x4
+[formload] DEFER plugin='DLCworkshop01.esm' item=0x5e1729cc0 DROPPED (queue already processed)
+[formload] DEFER plugin='DLCworkshop01.esm' item=0x5e1729cc0 DROPPED (queue already processed)
+[IGDT] TES4 HEADER file='DLCworkshop01.esm' magic=TES4 (0x34534554) dataSize=99 flags=0x81 formID=0x0 formVersion=131 fileSize=633592
+[IGDT] TES4 CHUNK id='HEDR' (0x52444548) size=12
+[IGDT] TES4 HEDR version=0.950 recordCount=1528 nextFormID=0xff000ebb
+[IGDT] TES4 GRUP magic=GRUP label='KYWD' groupType=0 size=3346 at=123
+[IGDT] TES4 REC first 'KYWD' dataSize=96 flags=0x0 formID=0x1000bd8 in GRUP 'KYWD'
+[IGDT] TES4 WALK summed groups=1 recordsLogged=1
+[formload][after-frame1] PARSED plugin='DLCworkshop01.esm' recordCount=1528 version=0.950 nextFormID=0xff000ebb fileSize=633592 flags=0x4 checked_bit=1
+[formload] heap after [formload][after-frame1] sbrk0=0x5b1e00000
+[formload][after-frame1] LOAD plugin='DLCRobot.esm' item=0x5e172a7a0 flags_before=0x0 fileSize=8012051
+[formload] FUN_140132020 SetChecked item=0x5e172a7a0 name='DLCRobot.esm' flag=1 flags=0x0->0x4
+[formload] DEFER plugin='DLCRobot.esm' item=0x5e172a7a0 DROPPED (queue already processed)
+[formload] DEFER plugin='DLCRobot.esm' item=0x5e172a7a0 DROPPED (queue already processed)
+[IGDT] TES4 HEADER file='DLCRobot.esm' magic=TES4 (0x34534554) dataSize=1651 flags=0x81 formID=0x0 formVersion=131 fileSize=8012051
+[IGDT] TES4 CHUNK id='HEDR' (0x52444548) size=12
+[IGDT] TES4 HEDR version=0.950 recordCount=50532 nextFormID=0xff002eb1
+[IGDT] TES4 GRUP magic=GRUP label='GMST' groupType=0 size=655 at=1675
+[IGDT] TES4 REC first 'GMST' dataSize=33 flags=0x0 formID=0x1002eaf in GRUP 'GMST'
+[IGDT] TES4 WALK summed groups=1 recordsLogged=1
+[formload][after-frame1] PARSED plugin='DLCRobot.esm' recordCount=50532 version=0.950 nextFormID=0xff002eb1 fileSize=8012051 flags=0x4 checked_bit=1
+[formload] heap after [formload][after-frame1] sbrk0=0x5b1e00000
+[formload][after-frame1] LOAD plugin='DLCworkshop02.esm' item=0x5e172b280 flags_before=0x0 fileSize=677786
+[formload] FUN_140132020 SetChecked item=0x5e172b280 name='DLCworkshop02.esm' flag=1 flags=0x0->0x4
+[formload] DEFER plugin='DLCworkshop02.esm' item=0x5e172b280 DROPPED (queue already processed)
+[formload] DEFER plugin='DLCworkshop02.esm' item=0x5e172b280 DROPPED (queue already processed)
+[IGDT] TES4 HEADER file='DLCworkshop02.esm' magic=TES4 (0x34534554) dataSize=85 flags=0x81 formID=0x0 formVersion=131 fileSize=677786
+[IGDT] TES4 CHUNK id='HEDR' (0x52444548) size=12
+[IGDT] TES4 HEDR version=0.950 recordCount=1759 nextFormID=0xff000824
+[IGDT] TES4 GRUP magic=GRUP label='KYWD' groupType=0 size=6743 at=109
+[IGDT] TES4 REC first 'KYWD' dataSize=53 flags=0x0 formID=0x1000f33 in GRUP 'KYWD'
+[IGDT] TES4 WALK summed groups=1 recordsLogged=1
+[formload][after-frame1] PARSED plugin='DLCworkshop02.esm' recordCount=1759 version=0.950 nextFormID=0xff000824 fileSize=677786 flags=0x4 checked_bit=1
+[formload] heap after [formload][after-frame1] sbrk0=0x5b1e00000
+[formload][after-frame1] LOAD plugin='DLCworkshop03.esm' item=0x5e172bd60 flags_before=0x0 fileSize=2971385
+[formload] FUN_140132020 SetChecked item=0x5e172bd60 name='DLCworkshop03.esm' flag=1 flags=0x0->0x4
+[formload] DEFER plugin='DLCworkshop03.esm' item=0x5e172bd60 DROPPED (queue already processed)
+[formload] DEFER plugin='DLCworkshop03.esm' item=0x5e172bd60 DROPPED (queue already processed)
+[IGDT] TES4 HEADER file='DLCworkshop03.esm' magic=TES4 (0x34534554) dataSize=595 flags=0x81 formID=0x0 formVersion=131 fileSize=2971385
+[IGDT] TES4 CHUNK id='HEDR' (0x52444548) size=12
+[IGDT] TES4 HEDR version=0.950 recordCount=12749 nextFormID=0xff00257d
+[IGDT] TES4 GRUP magic=GRUP label='KYWD' groupType=0 size=7513 at=619
+[IGDT] TES4 REC first 'KYWD' dataSize=53 flags=0x0 formID=0x100219f in GRUP 'KYWD'
+[IGDT] TES4 WALK summed groups=1 recordsLogged=1
+[formload][after-frame1] PARSED plugin='DLCworkshop03.esm' recordCount=12749 version=0.950 nextFormID=0xff00257d fileSize=2971385 flags=0x4 checked_bit=1
+[formload] heap after [formload][after-frame1] sbrk0=0x5b1e00000
+[formload][after-frame1] LOAD plugin='DLCNukaWorld.esm' item=0x5e172c840 flags_before=0x0 fileSize=64313805
+[formload] FUN_140132020 SetChecked item=0x5e172c840 name='DLCNukaWorld.esm' flag=1 flags=0x0->0x4
+[formload] DEFER plugin='DLCNukaWorld.esm' item=0x5e172c840 DROPPED (queue already processed)
+[formload] DEFER plugin='DLCNukaWorld.esm' item=0x5e172c840 DROPPED (queue already processed)
+[IGDT] TES4 HEADER file='DLCNukaWorld.esm' magic=TES4 (0x34534554) dataSize=4571 flags=0x81 formID=0x0 formVersion=131 fileSize=64313805
+[IGDT] TES4 CHUNK id='HEDR' (0x52444548) size=12
+[IGDT] TES4 HEDR version=0.950 recordCount=282868 nextFormID=0xff057133
+[IGDT] TES4 GRUP magic=GRUP label='GMST' groupType=0 size=89 at=4595
+[IGDT] TES4 REC first 'GMST' dataSize=41 flags=0x0 formID=0x1027409 in GRUP 'GMST'
+[IGDT] TES4 WALK summed groups=1 recordsLogged=1
+[formload][after-frame1] PARSED plugin='DLCNukaWorld.esm' recordCount=282868 version=0.950 nextFormID=0xff057133 fileSize=64313805 flags=0x4 checked_bit=1
+[formload] heap after [formload][after-frame1] sbrk0=0x5b1e00000
+[formload][after-frame1] PROCESS-DEFERRED done ok=7/7
+[vk] frame=1 OK idx=0 draws=2 ok=2 skip=0 pkts=17
+[m5] Run_WindowsMessageLoop enter (hardened)
+[fix] M5 Run_WindowsMessageLoop: MenuCursor DAT_145a67210 NULL (cursor/clip skipped)
+[fix] M5 Run_WindowsMessageLoop: DAT_145a5f668 NULL (FUN_141b2bf70 skipped)
+[m5] OnIdle enter (hardened)
+[pal-core] stub GetAsyncKeyState
+[fix] M5 OnIdle: TES/Player NULL (UpdateCurrentGridCell skipped)
+[fix] FUN_141b63170: stage event group/events NULL (SetEvent skipped)
+[fix] M5 OnIdle_MultiBoundCulling skipped (TES NULL)
+[fix] M5 OnIdle_UpdateHighActorsArraySorted skipped (headless)
+[fix] M5 Swap: EngineGlobals/ScaleformRenderer root NULL (Initialize skipped)
+[fix] M5 Swap: AppearanceManager update skipped (manager arrays uninitialized)
+[fix] M5 Swap CopyPendingTexturesToArray skipped (eager-stall guard)
+[fix] Swap UI renderer entry skipped (renderer chain invalid headless)
+[dispatch] post-ProcessMessages +190=0x4 +198=1 +1a0=10000000000 +1a8=fa000000cf
+[fix] Swap AdvanceMenusRender skipped (partial MainMenu headless)
+[dispatch] menuStack count=1 data=0x5e17253d0
+[dispatch]  menu[0]=0x5721ae10 vptr=0x52da34e0 +0x38=0x4e48a4d4 +0x30=0x4c6fa57c +0x40=0x4c73f5ec
+[dispatch] FUN_142043980 ScreenSpace skipped (renderer chain invalid)
+[sfrend] UI=0x57216520 canonical data+188=0x5e17253d0 size+198=1 | tail-view data+190=0x4 count+1a0=0 (0x0)
+[sfrend] probe GfxObj+58=0x52c04070 +60=0x52c04068 devGlob88=0x52c04070 ctxGlob98=0x52c04068 pData=0x561f90a8 +72=0x52c04070 +80=0x52c04068 ctx68=0x57212240
+[sfrend] probe1 mgr=0x57223200 +10=0x5dd674f50 +18=0x0 +20=0x0 +28=0x0
+[sfrend] probe1 renderer=0x5dd674f50 spRenderer+58=0x5dd6adee0 spHAL+60=0x5dd675310 spTex+68=0x0 bInit+390=0
+[sfrend] probe1 R2D=0x5dd6adee0 vptr=0x52ed3df8 impl+10=0x5dd6ae300
+[sfrend] probe1 HAL=0x5dd675310 vptr=0x52ed4708 +c=0 +10=3 devSub+38690=0x0 slots28=0x4e77380c 30=0x4e7751e8 48=0x4e4cfeb8 50=0x4e4d2e38
+[sfrend] post-construct mgr=0x57223200 +10=0x5dd674f50 +18=0x0 +20=0x0 +28=0x0
+[sfrend] post-construct renderer=0x5dd674f50 spRenderer+58=0x5dd6adee0 spHAL+60=0x5dd675310 spTex+68=0x0 bInit+390=0
+[sfrend] post-construct R2D=0x5dd6adee0 vptr=0x52ed3df8 impl+10=0x5dd6ae300
+[sfrend] post-construct HAL=0x5dd675310 vptr=0x52ed4708 +c=0 +10=3 devSub+38690=0x0 slots28=0x4e77380c 30=0x4e7751e8 48=0x4e4cfeb8 50=0x4e4d2e38
+[sfrend] mirrored renderer mgr+10 -> mgr+18 = 0x5dd674f50
+[sfrend] minimal finalize: bInitialized=1 (real Initialize skipped, faulted iter5 in TextureManager ctor)
+[sfrend] post-init mgr=0x57223200 +10=0x5dd674f50 +18=0x5dd674f50 +20=0x0 +28=0x0
+[sfrend] post-init renderer=0x5dd674f50 spRenderer+58=0x5dd6adee0 spHAL+60=0x5dd675310 spTex+68=0x0 bInit+390=1
+[sfrend] post-init R2D=0x5dd6adee0 vptr=0x52ed3df8 impl+10=0x5dd6ae300
+[sfrend] post-init HAL=0x5dd675310 vptr=0x52ed4708 +c=0 +10=3 devSub+38690=0x0 slots28=0x4e77380c 30=0x4e7751e8 48=0x4e4cfeb8 50=0x4e4d2e38
+[sfrend] HAL not InitHAL'd (devSub=0x0): clearing HAL+0x10 flags 3 -> 0 (Begin/EndFrame gates)
+[sfrend] ensure result=1 mgr=0x57223200 renderer=0x5dd674f50 r2d=0x5dd6adee0 hal=0x5dd675310 bInit=1
+[sfrend] probing real BeginScene(renderer)
+[sfrend] BeginScene probe returned
+[sfrend] probing real EndScene(renderer)
+[sfrend] EndScene probe returned
+[sfrend] real tail FUN_142043af0 returned (iter)
+[sg] SetCameraScene(fix2) enter
+[sg] SetCameraScene(fix2): raw AttachChild camera
+[sg] SetCameraScene(fix2): childBase null
+[sg] SetCameraScene(fix2): done (Update skipped)
+[m5] OnIdle: after Swap
+[ui] UI::AdvanceMenus real active (C1 UI)
+[advbody] canonical entry[0]=0x5721ae10 invalid (vptr/slots) -> mirrored size truncated to 0
+[advbody] AdvanceMenus: canon size=1 eff=0 data=0x5e17253d0 mirrored view@+0x120 timer +0x200->+0x190; calling real body
+[advbody] scrap copy-ctor: dst size@+24 unpublished by real ctor -> set to src count=0
+[advbody] AdvanceMenus real body returned (timer written back to +0x200, canonical stack/map + view restored)
+[ui] UI::AdvanceMenus real first-call returned
+[IGDT] M5 OnIdle_UpdateVegetationCollisions: Player NULL -> slots reset (guard work9)
+[m5] OnIdle: after UpdateVegetationCollisions
+[m5] OnIdle: frame end
+M5 FUN_140d36d50 iter=2/100
+[IGDT] M5 f4vk_frame skipped after iter1 (Eden speed work9)
+[dispatch] post-ProcessMessages +190=0x4 +198=1 +1a0=10000000000 +1a8=fa000000cf
+[sg] SetCameraScene(fix2) enter
+[sg] SetCameraScene(fix2): raw AttachChild camera
+[sg] SetCameraScene(fix2): childBase null
+[sg] SetCameraScene(fix2): done (Update skipped)
+M5 FUN_140d36d50 iter=3/100
+[dispatch] post-ProcessMessages +190=0x4 +198=1 +1a0=10000000000 +1a8=fa000000cf
+[sg] SetCameraScene(fix2) enter
+[sg] SetCameraScene(fix2): raw AttachChild camera
+[sg] SetCameraScene(fix2): childBase null
+[sg] SetCameraScene(fix2): done (Update skipped)
+M5 FUN_140d36d50 iter=4/100
+[dispatch] post-ProcessMessages +190=0x4 +198=1 +1a0=10000000000 +1a8=fa000000cf
+[sg] SetCameraScene(fix2) enter
+[sg] SetCameraScene(fix2): raw AttachChild camera
+[sg] SetCameraScene(fix2): childBase null
+[sg] SetCameraScene(fix2): done (Update skipped)
+M5 FUN_140d36d50 iter=5/100
+[dispatch] post-ProcessMessages +190=0x4 +198=1 +1a0=10000000000 +1a8=fa000000cf
+[sg] SetCameraScene(fix2) enter
+[sg] SetCameraScene(fix2): raw AttachChild camera
+[sg] SetCameraScene(fix2): childBase null
+[sg] SetCameraScene(fix2): done (Update skipped)
+M5 FUN_140d36d50 iter=6/100
+[dispatch] post-ProcessMessages +190=0x4 +198=1 +1a0=10000000000 +1a8=fa000000cf
+[sg] SetCameraScene(fix2) enter
+[sg] SetCameraScene(fix2): raw AttachChild camera
+[sg] SetCameraScene(fix2): childBase null
+[sg] SetCameraScene(fix2): done (Update skipped)
+M5 FUN_140d36d50 iter=7/100
+[dispatch] post-ProcessMessages +190=0x4 +198=1 +1a0=10000000000 +1a8=fa000000cf
+[sg] SetCameraScene(fix2) enter
+[sg] SetCameraScene(fix2): raw AttachChild camera
+[sg] SetCameraScene(fix2): childBase null
+[sg] SetCameraScene(fix2): done (Update skipped)
+M5 FUN_140d36d50 iter=8/100
+[dispatch] post-ProcessMessages +190=0x4 +198=1 +1a0=10000000000 +1a8=fa000000cf
+[sg] SetCameraScene(fix2) enter
+[sg] SetCameraScene(fix2): raw AttachChild camera
+[sg] SetCameraScene(fix2): childBase null
+[sg] SetCameraScene(fix2): done (Update skipped)
+M5 FUN_140d36d50 iter=9/100
+[dispatch] post-ProcessMessages +190=0x4 +198=1 +1a0=10000000000 +1a8=fa000000cf
+[sg] SetCameraScene(fix2) enter
+[sg] SetCameraScene(fix2): raw AttachChild camera
+[sg] SetCameraScene(fix2): childBase null
+[sg] SetCameraScene(fix2): done (Update skipped)
+M5 FUN_140d36d50 iter=10/100
+[dispatch] post-ProcessMessages +190=0x4 +198=1 +1a0=10000000000 +1a8=fa000000cf
+[sg] SetCameraScene(fix2) enter
+[sg] SetCameraScene(fix2): raw AttachChild camera
+[sg] SetCameraScene(fix2): childBase null
+[sg] SetCameraScene(fix2): done (Update skipped)
+M5 FUN_140d36d50 iter=11/100
+[dispatch] post-ProcessMessages +190=0x4 +198=1 +1a0=10000000000 +1a8=fa000000cf
+[sg] SetCameraScene(fix2) enter
+[sg] SetCameraScene(fix2): raw AttachChild camera
+[sg] SetCameraScene(fix2): childBase null
+[sg] SetCameraScene(fix2): done (Update skipped)
+M5 FUN_140d36d50 iter=12/100
+[dispatch] post-ProcessMessages +190=0x4 +198=1 +1a0=10000000000 +1a8=fa000000cf
+[sg] SetCameraScene(fix2) enter
+[sg] SetCameraScene(fix2): raw AttachChild camera
+[sg] SetCameraScene(fix2): childBase null
+[sg] SetCameraScene(fix2): done (Update skipped)
+M5 FUN_140d36d50 iter=13/100
+[dispatch] post-ProcessMessages +190=0x4 +198=1 +1a0=10000000000 +1a8=fa000000cf
+[sg] SetCameraScene(fix2) enter
+[sg] SetCameraScene(fix2): raw AttachChild camera
+[sg] SetCameraScene(fix2): childBase null
+[sg] SetCameraScene(fix2): done (Update skipped)
+M5 FUN_140d36d50 iter=14/100
+[dispatch] post-ProcessMessages +190=0x4 +198=1 +1a0=10000000000 +1a8=fa000000cf
+[sg] SetCameraScene(fix2) enter
+[sg] SetCameraScene(fix2): raw AttachChild camera
+[sg] SetCameraScene(fix2): childBase null
+[sg] SetCameraScene(fix2): done (Update skipped)
+M5 FUN_140d36d50 iter=15/100
+[dispatch] post-ProcessMessages +190=0x4 +198=1 +1a0=10000000000 +1a8=fa000000cf
+[sg] SetCameraScene(fix2) enter
+[sg] SetCameraScene(fix2): raw AttachChild camera
+[sg] SetCameraScene(fix2): childBase null
+[sg] SetCameraScene(fix2): done (Update skipped)
+M5 FUN_140d36d50 iter=16/100
+[dispatch] post-ProcessMessages +190=0x4 +198=1 +1a0=10000000000 +1a8=fa000000cf
+[sg] SetCameraScene(fix2) enter
+[sg] SetCameraScene(fix2): raw AttachChild camera
+[sg] SetCameraScene(fix2): childBase null
+[sg] SetCameraScene(fix2): done (Update skipped)
+M5 FUN_140d36d50 iter=17/100
+[dispatch] post-ProcessMessages +190=0x4 +198=1 +1a0=10000000000 +1a8=fa000000cf
+[sg] SetCameraScene(fix2) enter
+[sg] SetCameraScene(fix2): raw AttachChild camera
+[sg] SetCameraScene(fix2): childBase null
+[sg] SetCameraScene(fix2): done (Update skipped)
+M5 FUN_140d36d50 iter=18/100
+[dispatch] post-ProcessMessages +190=0x4 +198=1 +1a0=10000000000 +1a8=fa000000cf
+[sg] SetCameraScene(fix2) enter
+[sg] SetCameraScene(fix2): raw AttachChild camera
+[sg] SetCameraScene(fix2): childBase null
+[sg] SetCameraScene(fix2): done (Update skipped)
+M5 FUN_140d36d50 iter=19/100
+[dispatch] post-ProcessMessages +190=0x4 +198=1 +1a0=10000000000 +1a8=fa000000cf
+[sg] SetCameraScene(fix2) enter
+[sg] SetCameraScene(fix2): raw AttachChild camera
+[sg] SetCameraScene(fix2): childBase null
+[sg] SetCameraScene(fix2): done (Update skipped)
+M5 FUN_140d36d50 iter=20/100
+[dispatch] post-ProcessMessages +190=0x4 +198=1 +1a0=10000000000 +1a8=fa000000cf
+[sg] SetCameraScene(fix2) enter
+[sg] SetCameraScene(fix2): raw AttachChild camera
+[sg] SetCameraScene(fix2): childBase null
+[sg] SetCameraScene(fix2): done (Update skipped)
+M5 FUN_140d36d50 iter=21/100
+[dispatch] post-ProcessMessages +190=0x4 +198=1 +1a0=10000000000 +1a8=fa000000cf
+[sg] SetCameraScene(fix2) enter
+[sg] SetCameraScene(fix2): raw AttachChild camera
+[sg] SetCameraScene(fix2): childBase null
+[sg] SetCameraScene(fix2): done (Update skipped)
+M5 FUN_140d36d50 iter=22/100
+[dispatch] post-ProcessMessages +190=0x4 +198=1 +1a0=10000000000 +1a8=fa000000cf
+[sg] SetCameraScene(fix2) enter
+[sg] SetCameraScene(fix2): raw AttachChild camera
+[sg] SetCameraScene(fix2): childBase null
+[sg] SetCameraScene(fix2): done (Update skipped)
+M5 FUN_140d36d50 iter=23/100
+[dispatch] post-ProcessMessages +190=0x4 +198=1 +1a0=10000000000 +1a8=fa000000cf
+[sg] SetCameraScene(fix2) enter
+[sg] SetCameraScene(fix2): raw AttachChild camera
+[sg] SetCameraScene(fix2): childBase null
+[sg] SetCameraScene(fix2): done (Update skipped)
+M5 FUN_140d36d50 iter=24/100
+[dispatch] post-ProcessMessages +190=0x4 +198=1 +1a0=10000000000 +1a8=fa000000cf
+[sg] SetCameraScene(fix2) enter
+[sg] SetCameraScene(fix2): raw AttachChild camera
+[sg] SetCameraScene(fix2): childBase null
+[sg] SetCameraScene(fix2): done (Update skipped)
+M5 FUN_140d36d50 iter=25/100
+[dispatch] post-ProcessMessages +190=0x4 +198=1 +1a0=10000000000 +1a8=fa000000cf
+[sg] SetCameraScene(fix2) enter
+[sg] SetCameraScene(fix2): raw AttachChild camera
+[sg] SetCameraScene(fix2): childBase null
+[sg] SetCameraScene(fix2): done (Update skipped)
+M5 FUN_140d36d50 iter=26/100
+[dispatch] post-ProcessMessages +190=0x4 +198=1 +1a0=10000000000 +1a8=fa000000cf
+[sg] SetCameraScene(fix2) enter
+[sg] SetCameraScene(fix2): raw AttachChild camera
+[sg] SetCameraScene(fix2): childBase null
+[sg] SetCameraScene(fix2): done (Update skipped)
+M5 FUN_140d36d50 iter=27/100
+[dispatch] post-ProcessMessages +190=0x4 +198=1 +1a0=10000000000 +1a8=fa000000cf
+[sg] SetCameraScene(fix2) enter
+[sg] SetCameraScene(fix2): raw AttachChild camera
+[sg] SetCameraScene(fix2): childBase null
+[sg] SetCameraScene(fix2): done (Update skipped)
+M5 FUN_140d36d50 iter=28/100
+[dispatch] post-ProcessMessages +190=0x4 +198=1 +1a0=10000000000 +1a8=fa000000cf
+[sg] SetCameraScene(fix2) enter
+[sg] SetCameraScene(fix2): raw AttachChild camera
+[sg] SetCameraScene(fix2): childBase null
+[sg] SetCameraScene(fix2): done (Update skipped)
+M5 FUN_140d36d50 iter=29/100
+[dispatch] post-ProcessMessages +190=0x4 +198=1 +1a0=10000000000 +1a8=fa000000cf
+[sg] SetCameraScene(fix2) enter
+[sg] SetCameraScene(fix2): raw AttachChild camera
+[sg] SetCameraScene(fix2): childBase null
+[sg] SetCameraScene(fix2): done (Update skipped)
+M5 FUN_140d36d50 iter=30/100
+[dispatch] post-ProcessMessages +190=0x4 +198=1 +1a0=10000000000 +1a8=fa000000cf
+[sg] SetCameraScene(fix2) enter
+[sg] SetCameraScene(fix2): raw AttachChild camera
+[sg] SetCameraScene(fix2): childBase null
+[sg] SetCameraScene(fix2): done (Update skipped)
+M5 FUN_140d36d50 iter=31/100
+[dispatch] post-ProcessMessages +190=0x4 +198=1 +1a0=10000000000 +1a8=fa000000cf
+[sg] SetCameraScene(fix2) enter
+[sg] SetCameraScene(fix2): raw AttachChild camera
+[sg] SetCameraScene(fix2): childBase null
+[sg] SetCameraScene(fix2): done (Update skipped)
+M5 FUN_140d36d50 iter=32/100
+[dispatch] post-ProcessMessages +190=0x4 +198=1 +1a0=10000000000 +1a8=fa000000cf
+[sg] SetCameraScene(fix2) enter
+[sg] SetCameraScene(fix2): raw AttachChild camera
+[sg] SetCameraScene(fix2): childBase null
+[sg] SetCameraScene(fix2): done (Update skipped)
+M5 FUN_140d36d50 iter=33/100
+[dispatch] post-ProcessMessages +190=0x4 +198=1 +1a0=10000000000 +1a8=fa000000cf
+[sg] SetCameraScene(fix2) enter
+[sg] SetCameraScene(fix2): raw AttachChild camera
+[sg] SetCameraScene(fix2): childBase null
+[sg] SetCameraScene(fix2): done (Update skipped)
+M5 FUN_140d36d50 iter=34/100
+[dispatch] post-ProcessMessages +190=0x4 +198=1 +1a0=10000000000 +1a8=fa000000cf
+[sg] SetCameraScene(fix2) enter
+[sg] SetCameraScene(fix2): raw AttachChild camera
+[sg] SetCameraScene(fix2): childBase null
+[sg] SetCameraScene(fix2): done (Update skipped)
+M5 FUN_140d36d50 iter=35/100
+[dispatch] post-ProcessMessages +190=0x4 +198=1 +1a0=10000000000 +1a8=fa000000cf
+[sg] SetCameraScene(fix2) enter
+[sg] SetCameraScene(fix2): raw AttachChild camera
+[sg] SetCameraScene(fix2): childBase null
+[sg] SetCameraScene(fix2): done (Update skipped)
+M5 FUN_140d36d50 iter=36/100
+[dispatch] post-ProcessMessages +190=0x4 +198=1 +1a0=10000000000 +1a8=fa000000cf
+[sg] SetCameraScene(fix2) enter
+[sg] SetCameraScene(fix2): raw AttachChild camera
+[sg] SetCameraScene(fix2): childBase null
+[sg] SetCameraScene(fix2): done (Update skipped)
+M5 FUN_140d36d50 iter=37/100
+[dispatch] post-ProcessMessages +190=0x4 +198=1 +1a0=10000000000 +1a8=fa000000cf
+[sg] SetCameraScene(fix2) enter
+[sg] SetCameraScene(fix2): raw AttachChild camera
+[sg] SetCameraScene(fix2): childBase null
+[sg] SetCameraScene(fix2): done (Update skipped)
+M5 FUN_140d36d50 iter=38/100
+[dispatch] post-ProcessMessages +190=0x4 +198=1 +1a0=10000000000 +1a8=fa000000cf
+[sg] SetCameraScene(fix2) enter
+[sg] SetCameraScene(fix2): raw AttachChild camera
+[sg] SetCameraScene(fix2): childBase null
+[sg] SetCameraScene(fix2): done (Update skipped)
+M5 FUN_140d36d50 iter=39/100
+[dispatch] post-ProcessMessages +190=0x4 +198=1 +1a0=10000000000 +1a8=fa000000cf
+[sg] SetCameraScene(fix2) enter
+[sg] SetCameraScene(fix2): raw AttachChild camera
+[sg] SetCameraScene(fix2): childBase null
+[sg] SetCameraScene(fix2): done (Update skipped)
+M5 FUN_140d36d50 iter=40/100
+[dispatch] post-ProcessMessages +190=0x4 +198=1 +1a0=10000000000 +1a8=fa000000cf
+[sg] SetCameraScene(fix2) enter
+[sg] SetCameraScene(fix2): raw AttachChild camera
+[sg] SetCameraScene(fix2): childBase null
+[sg] SetCameraScene(fix2): done (Update skipped)
+M5 FUN_140d36d50 iter=41/100
+[dispatch] post-ProcessMessages +190=0x4 +198=1 +1a0=10000000000 +1a8=fa000000cf
+[sg] SetCameraScene(fix2) enter
+[sg] SetCameraScene(fix2): raw AttachChild camera
+[sg] SetCameraScene(fix2): childBase null
+[sg] SetCameraScene(fix2): done (Update skipped)
+M5 FUN_140d36d50 iter=42/100
+[dispatch] post-ProcessMessages +190=0x4 +198=1 +1a0=10000000000 +1a8=fa000000cf
+[sg] SetCameraScene(fix2) enter
+[sg] SetCameraScene(fix2): raw AttachChild camera
+[sg] SetCameraScene(fix2): childBase null
+[sg] SetCameraScene(fix2): done (Update skipped)
+M5 FUN_140d36d50 iter=43/100
+[dispatch] post-ProcessMessages +190=0x4 +198=1 +1a0=10000000000 +1a8=fa000000cf
+[sg] SetCameraScene(fix2) enter
+[sg] SetCameraScene(fix2): raw AttachChild camera
+[sg] SetCameraScene(fix2): childBase null
+[sg] SetCameraScene(fix2): done (Update skipped)
+M5 FUN_140d36d50 iter=44/100
+[dispatch] post-ProcessMessages +190=0x4 +198=1 +1a0=10000000000 +1a8=fa000000cf
+[sg] SetCameraScene(fix2) enter
+[sg] SetCameraScene(fix2): raw AttachChild camera
+[sg] SetCameraScene(fix2): childBase null
+[sg] SetCameraScene(fix2): done (Update skipped)
+M5 FUN_140d36d50 iter=45/100
+[dispatch] post-ProcessMessages +190=0x4 +198=1 +1a0=10000000000 +1a8=fa000000cf
+[sg] SetCameraScene(fix2) enter
+[sg] SetCameraScene(fix2): raw AttachChild camera
+[sg] SetCameraScene(fix2): childBase null
+[sg] SetCameraScene(fix2): done (Update skipped)
+M5 FUN_140d36d50 iter=46/100
+[dispatch] post-ProcessMessages +190=0x4 +198=1 +1a0=10000000000 +1a8=fa000000cf
+[sg] SetCameraScene(fix2) enter
+[sg] SetCameraScene(fix2): raw AttachChild camera
+[sg] SetCameraScene(fix2): childBase null
+[sg] SetCameraScene(fix2): done (Update skipped)
+M5 FUN_140d36d50 iter=47/100
+[dispatch] post-ProcessMessages +190=0x4 +198=1 +1a0=10000000000 +1a8=fa000000cf
+[sg] SetCameraScene(fix2) enter
+[sg] SetCameraScene(fix2): raw AttachChild camera
+[sg] SetCameraScene(fix2): childBase null
+[sg] SetCameraScene(fix2): done (Update skipped)
+M5 FUN_140d36d50 iter=48/100
+[dispatch] post-ProcessMessages +190=0x4 +198=1 +1a0=10000000000 +1a8=fa000000cf
+[sg] SetCameraScene(fix2) enter
+[sg] SetCameraScene(fix2): raw AttachChild camera
+[sg] SetCameraScene(fix2): childBase null
+[sg] SetCameraScene(fix2): done (Update skipped)
+M5 FUN_140d36d50 iter=49/100
+[dispatch] post-ProcessMessages +190=0x4 +198=1 +1a0=10000000000 +1a8=fa000000cf
+[sg] SetCameraScene(fix2) enter
+[sg] SetCameraScene(fix2): raw AttachChild camera
+[sg] SetCameraScene(fix2): childBase null
+[sg] SetCameraScene(fix2): done (Update skipped)
+M5 FUN_140d36d50 iter=50/100
+[dispatch] post-ProcessMessages +190=0x4 +198=1 +1a0=10000000000 +1a8=fa000000cf
+[sg] SetCameraScene(fix2) enter
+[sg] SetCameraScene(fix2): raw AttachChild camera
+[sg] SetCameraScene(fix2): childBase null
+[sg] SetCameraScene(fix2): done (Update skipped)
+M5 FUN_140d36d50 iter=51/100
+[dispatch] post-ProcessMessages +190=0x4 +198=1 +1a0=10000000000 +1a8=fa000000cf
+[sg] SetCameraScene(fix2) enter
+[sg] SetCameraScene(fix2): raw AttachChild camera
+[sg] SetCameraScene(fix2): childBase null
+[sg] SetCameraScene(fix2): done (Update skipped)
+M5 FUN_140d36d50 iter=52/100
+[dispatch] post-ProcessMessages +190=0x4 +198=1 +1a0=10000000000 +1a8=fa000000cf
+[sg] SetCameraScene(fix2) enter
+[sg] SetCameraScene(fix2): raw AttachChild camera
+[sg] SetCameraScene(fix2): childBase null
+[sg] SetCameraScene(fix2): done (Update skipped)
+M5 FUN_140d36d50 iter=53/100
+[dispatch] post-ProcessMessages +190=0x4 +198=1 +1a0=10000000000 +1a8=fa000000cf
+[sg] SetCameraScene(fix2) enter
+[sg] SetCameraScene(fix2): raw AttachChild camera
+[sg] SetCameraScene(fix2): childBase null
+[sg] SetCameraScene(fix2): done (Update skipped)
+M5 FUN_140d36d50 iter=54/100
+[dispatch] post-ProcessMessages +190=0x4 +198=1 +1a0=10000000000 +1a8=fa000000cf
+[sg] SetCameraScene(fix2) enter
+[sg] SetCameraScene(fix2): raw AttachChild camera
+[sg] SetCameraScene(fix2): childBase null
+[sg] SetCameraScene(fix2): done (Update skipped)
+M5 FUN_140d36d50 iter=55/100
+[dispatch] post-ProcessMessages +190=0x4 +198=1 +1a0=10000000000 +1a8=fa000000cf
+[sg] SetCameraScene(fix2) enter
+[sg] SetCameraScene(fix2): raw AttachChild camera
+[sg] SetCameraScene(fix2): childBase null
+[sg] SetCameraScene(fix2): done (Update skipped)
+M5 FUN_140d36d50 iter=56/100
+[dispatch] post-ProcessMessages +190=0x4 +198=1 +1a0=10000000000 +1a8=fa000000cf
+[sg] SetCameraScene(fix2) enter
+[sg] SetCameraScene(fix2): raw AttachChild camera
+[sg] SetCameraScene(fix2): childBase null
+[sg] SetCameraScene(fix2): done (Update skipped)
+M5 FUN_140d36d50 iter=57/100
+[dispatch] post-ProcessMessages +190=0x4 +198=1 +1a0=10000000000 +1a8=fa000000cf
+[sg] SetCameraScene(fix2) enter
+[sg] SetCameraScene(fix2): raw AttachChild camera
+[sg] SetCameraScene(fix2): childBase null
+[sg] SetCameraScene(fix2): done (Update skipped)
+M5 FUN_140d36d50 iter=58/100
+[dispatch] post-ProcessMessages +190=0x4 +198=1 +1a0=10000000000 +1a8=fa000000cf
+[sg] SetCameraScene(fix2) enter
+[sg] SetCameraScene(fix2): raw AttachChild camera
+[sg] SetCameraScene(fix2): childBase null
+[sg] SetCameraScene(fix2): done (Update skipped)
+M5 FUN_140d36d50 iter=59/100
+[dispatch] post-ProcessMessages +190=0x4 +198=1 +1a0=10000000000 +1a8=fa000000cf
+[sg] SetCameraScene(fix2) enter
+[sg] SetCameraScene(fix2): raw AttachChild camera
+[sg] SetCameraScene(fix2): childBase null
+[sg] SetCameraScene(fix2): done (Update skipped)
+M5 FUN_140d36d50 iter=60/100
+[dispatch] post-ProcessMessages +190=0x4 +198=1 +1a0=10000000000 +1a8=fa000000cf
+[sg] SetCameraScene(fix2) enter
+[sg] SetCameraScene(fix2): raw AttachChild camera
+[sg] SetCameraScene(fix2): childBase null
+[sg] SetCameraScene(fix2): done (Update skipped)
+M5 FUN_140d36d50 iter=61/100
+[dispatch] post-ProcessMessages +190=0x4 +198=1 +1a0=10000000000 +1a8=fa000000cf
+[sg] SetCameraScene(fix2) enter
+[sg] SetCameraScene(fix2): raw AttachChild camera
+[sg] SetCameraScene(fix2): childBase null
+[sg] SetCameraScene(fix2): done (Update skipped)
+M5 FUN_140d36d50 iter=62/100
+[dispatch] post-ProcessMessages +190=0x4 +198=1 +1a0=10000000000 +1a8=fa000000cf
+[sg] SetCameraScene(fix2) enter
+[sg] SetCameraScene(fix2): raw AttachChild camera
+[sg] SetCameraScene(fix2): childBase null
+[sg] SetCameraScene(fix2): done (Update skipped)
+M5 FUN_140d36d50 iter=63/100
+[dispatch] post-ProcessMessages +190=0x4 +198=1 +1a0=10000000000 +1a8=fa000000cf
+[sg] SetCameraScene(fix2) enter
+[sg] SetCameraScene(fix2): raw AttachChild camera
+[sg] SetCameraScene(fix2): childBase null
+[sg] SetCameraScene(fix2): done (Update skipped)
+M5 FUN_140d36d50 iter=64/100
+[dispatch] post-ProcessMessages +190=0x4 +198=1 +1a0=10000000000 +1a8=fa000000cf
+[sg] SetCameraScene(fix2) enter
+[sg] SetCameraScene(fix2): raw AttachChild camera
+[sg] SetCameraScene(fix2): childBase null
+[sg] SetCameraScene(fix2): done (Update skipped)
+M5 FUN_140d36d50 iter=65/100
+[dispatch] post-ProcessMessages +190=0x4 +198=1 +1a0=10000000000 +1a8=fa000000cf
+[sg] SetCameraScene(fix2) enter
+[sg] SetCameraScene(fix2): raw AttachChild camera
+[sg] SetCameraScene(fix2): childBase null
+[sg] SetCameraScene(fix2): done (Update skipped)
+M5 FUN_140d36d50 iter=66/100
+[dispatch] post-ProcessMessages +190=0x4 +198=1 +1a0=10000000000 +1a8=fa000000cf
+[sg] SetCameraScene(fix2) enter
+[sg] SetCameraScene(fix2): raw AttachChild camera
+[sg] SetCameraScene(fix2): childBase null
+[sg] SetCameraScene(fix2): done (Update skipped)
+M5 FUN_140d36d50 iter=67/100
+[dispatch] post-ProcessMessages +190=0x4 +198=1 +1a0=10000000000 +1a8=fa000000cf
+[sg] SetCameraScene(fix2) enter
+[sg] SetCameraScene(fix2): raw AttachChild camera
+[sg] SetCameraScene(fix2): childBase null
+[sg] SetCameraScene(fix2): done (Update skipped)
+M5 FUN_140d36d50 iter=68/100
+[dispatch] post-ProcessMessages +190=0x4 +198=1 +1a0=10000000000 +1a8=fa000000cf
+[sg] SetCameraScene(fix2) enter
+[sg] SetCameraScene(fix2): raw AttachChild camera
+[sg] SetCameraScene(fix2): childBase null
+[sg] SetCameraScene(fix2): done (Update skipped)
+M5 FUN_140d36d50 iter=69/100
+[dispatch] post-ProcessMessages +190=0x4 +198=1 +1a0=10000000000 +1a8=fa000000cf
+[sg] SetCameraScene(fix2) enter
+[sg] SetCameraScene(fix2): raw AttachChild camera
+[sg] SetCameraScene(fix2): childBase null
+[sg] SetCameraScene(fix2): done (Update skipped)
+M5 FUN_140d36d50 iter=70/100
+[dispatch] post-ProcessMessages +190=0x4 +198=1 +1a0=10000000000 +1a8=fa000000cf
+[sg] SetCameraScene(fix2) enter
+[sg] SetCameraScene(fix2): raw AttachChild camera
+[sg] SetCameraScene(fix2): childBase null
+[sg] SetCameraScene(fix2): done (Update skipped)
+M5 FUN_140d36d50 iter=71/100
+[dispatch] post-ProcessMessages +190=0x4 +198=1 +1a0=10000000000 +1a8=fa000000cf
+[sg] SetCameraScene(fix2) enter
+[sg] SetCameraScene(fix2): raw AttachChild camera
+[sg] SetCameraScene(fix2): childBase null
+[sg] SetCameraScene(fix2): done (Update skipped)
+M5 FUN_140d36d50 iter=72/100
+[dispatch] post-ProcessMessages +190=0x4 +198=1 +1a0=10000000000 +1a8=fa000000cf
+[sg] SetCameraScene(fix2) enter
+[sg] SetCameraScene(fix2): raw AttachChild camera
+[sg] SetCameraScene(fix2): childBase null
+[sg] SetCameraScene(fix2): done (Update skipped)
+M5 FUN_140d36d50 iter=73/100
+[dispatch] post-ProcessMessages +190=0x4 +198=1 +1a0=10000000000 +1a8=fa000000cf
+[sg] SetCameraScene(fix2) enter
+[sg] SetCameraScene(fix2): raw AttachChild camera
+[sg] SetCameraScene(fix2): childBase null
+[sg] SetCameraScene(fix2): done (Update skipped)
+M5 FUN_140d36d50 iter=74/100
+[dispatch] post-ProcessMessages +190=0x4 +198=1 +1a0=10000000000 +1a8=fa000000cf
+[sg] SetCameraScene(fix2) enter
+[sg] SetCameraScene(fix2): raw AttachChild camera
+[sg] SetCameraScene(fix2): childBase null
+[sg] SetCameraScene(fix2): done (Update skipped)
+M5 FUN_140d36d50 iter=75/100
+[dispatch] post-ProcessMessages +190=0x4 +198=1 +1a0=10000000000 +1a8=fa000000cf
+[sg] SetCameraScene(fix2) enter
+[sg] SetCameraScene(fix2): raw AttachChild camera
+[sg] SetCameraScene(fix2): childBase null
+[sg] SetCameraScene(fix2): done (Update skipped)
+M5 FUN_140d36d50 iter=76/100
+[dispatch] post-ProcessMessages +190=0x4 +198=1 +1a0=10000000000 +1a8=fa000000cf
+[sg] SetCameraScene(fix2) enter
+[sg] SetCameraScene(fix2): raw AttachChild camera
+[sg] SetCameraScene(fix2): childBase null
+[sg] SetCameraScene(fix2): done (Update skipped)
+M5 FUN_140d36d50 iter=77/100
+[dispatch] post-ProcessMessages +190=0x4 +198=1 +1a0=10000000000 +1a8=fa000000cf
+[sg] SetCameraScene(fix2) enter
+[sg] SetCameraScene(fix2): raw AttachChild camera
+[sg] SetCameraScene(fix2): childBase null
+[sg] SetCameraScene(fix2): done (Update skipped)
+M5 FUN_140d36d50 iter=78/100
+[dispatch] post-ProcessMessages +190=0x4 +198=1 +1a0=10000000000 +1a8=fa000000cf
+[sg] SetCameraScene(fix2) enter
+[sg] SetCameraScene(fix2): raw AttachChild camera
+[sg] SetCameraScene(fix2): childBase null
+[sg] SetCameraScene(fix2): done (Update skipped)
+M5 FUN_140d36d50 iter=79/100
+[dispatch] post-ProcessMessages +190=0x4 +198=1 +1a0=10000000000 +1a8=fa000000cf
+[sg] SetCameraScene(fix2) enter
+[sg] SetCameraScene(fix2): raw AttachChild camera
+[sg] SetCameraScene(fix2): childBase null
+[sg] SetCameraScene(fix2): done (Update skipped)
+M5 FUN_140d36d50 iter=80/100
+[dispatch] post-ProcessMessages +190=0x4 +198=1 +1a0=10000000000 +1a8=fa000000cf
+[sg] SetCameraScene(fix2) enter
+[sg] SetCameraScene(fix2): raw AttachChild camera
+[sg] SetCameraScene(fix2): childBase null
+[sg] SetCameraScene(fix2): done (Update skipped)
+M5 FUN_140d36d50 iter=81/100
+[dispatch] post-ProcessMessages +190=0x4 +198=1 +1a0=10000000000 +1a8=fa000000cf
+[sg] SetCameraScene(fix2) enter
+[sg] SetCameraScene(fix2): raw AttachChild camera
+[sg] SetCameraScene(fix2): childBase null
+[sg] SetCameraScene(fix2): done (Update skipped)
+M5 FUN_140d36d50 iter=82/100
+[dispatch] post-ProcessMessages +190=0x4 +198=1 +1a0=10000000000 +1a8=fa000000cf
+[sg] SetCameraScene(fix2) enter
+[sg] SetCameraScene(fix2): raw AttachChild camera
+[sg] SetCameraScene(fix2): childBase null
+[sg] SetCameraScene(fix2): done (Update skipped)
+M5 FUN_140d36d50 iter=83/100
+[dispatch] post-ProcessMessages +190=0x4 +198=1 +1a0=10000000000 +1a8=fa000000cf
+[sg] SetCameraScene(fix2) enter
+[sg] SetCameraScene(fix2): raw AttachChild camera
+[sg] SetCameraScene(fix2): childBase null
+[sg] SetCameraScene(fix2): done (Update skipped)
+M5 FUN_140d36d50 iter=84/100
+[dispatch] post-ProcessMessages +190=0x4 +198=1 +1a0=10000000000 +1a8=fa000000cf
+[sg] SetCameraScene(fix2) enter
+[sg] SetCameraScene(fix2): raw AttachChild camera
+[sg] SetCameraScene(fix2): childBase null
+[sg] SetCameraScene(fix2): done (Update skipped)
+M5 FUN_140d36d50 iter=85/100
+[dispatch] post-ProcessMessages +190=0x4 +198=1 +1a0=10000000000 +1a8=fa000000cf
+[sg] SetCameraScene(fix2) enter
+[sg] SetCameraScene(fix2): raw AttachChild camera
+[sg] SetCameraScene(fix2): childBase null
+[sg] SetCameraScene(fix2): done (Update skipped)
+M5 FUN_140d36d50 iter=86/100
+[dispatch] post-ProcessMessages +190=0x4 +198=1 +1a0=10000000000 +1a8=fa000000cf
+[sg] SetCameraScene(fix2) enter
+[sg] SetCameraScene(fix2): raw AttachChild camera
+[sg] SetCameraScene(fix2): childBase null
+[sg] SetCameraScene(fix2): done (Update skipped)
+M5 FUN_140d36d50 iter=87/100
+[dispatch] post-ProcessMessages +190=0x4 +198=1 +1a0=10000000000 +1a8=fa000000cf
+[sg] SetCameraScene(fix2) enter
+[sg] SetCameraScene(fix2): raw AttachChild camera
+[sg] SetCameraScene(fix2): childBase null
+[sg] SetCameraScene(fix2): done (Update skipped)
+M5 FUN_140d36d50 iter=88/100
+[dispatch] post-ProcessMessages +190=0x4 +198=1 +1a0=10000000000 +1a8=fa000000cf
+[sg] SetCameraScene(fix2) enter
+[sg] SetCameraScene(fix2): raw AttachChild camera
+[sg] SetCameraScene(fix2): childBase null
+[sg] SetCameraScene(fix2): done (Update skipped)
+M5 FUN_140d36d50 iter=89/100
+[dispatch] post-ProcessMessages +190=0x4 +198=1 +1a0=10000000000 +1a8=fa000000cf
+[sg] SetCameraScene(fix2) enter
+[sg] SetCameraScene(fix2): raw AttachChild camera
+[sg] SetCameraScene(fix2): childBase null
+[sg] SetCameraScene(fix2): done (Update skipped)
+M5 FUN_140d36d50 iter=90/100
+[dispatch] post-ProcessMessages +190=0x4 +198=1 +1a0=10000000000 +1a8=fa000000cf
+[sg] SetCameraScene(fix2) enter
+[sg] SetCameraScene(fix2): raw AttachChild camera
+[sg] SetCameraScene(fix2): childBase null
+[sg] SetCameraScene(fix2): done (Update skipped)
+M5 FUN_140d36d50 iter=91/100
+[dispatch] post-ProcessMessages +190=0x4 +198=1 +1a0=10000000000 +1a8=fa000000cf
+[sg] SetCameraScene(fix2) enter
+[sg] SetCameraScene(fix2): raw AttachChild camera
+[sg] SetCameraScene(fix2): childBase null
+[sg] SetCameraScene(fix2): done (Update skipped)
+M5 FUN_140d36d50 iter=92/100
+[dispatch] post-ProcessMessages +190=0x4 +198=1 +1a0=10000000000 +1a8=fa000000cf
+[sg] SetCameraScene(fix2) enter
+[sg] SetCameraScene(fix2): raw AttachChild camera
+[sg] SetCameraScene(fix2): childBase null
+[sg] SetCameraScene(fix2): done (Update skipped)
+M5 FUN_140d36d50 iter=93/100
+[dispatch] post-ProcessMessages +190=0x4 +198=1 +1a0=10000000000 +1a8=fa000000cf
+[sg] SetCameraScene(fix2) enter
+[sg] SetCameraScene(fix2): raw AttachChild camera
+[sg] SetCameraScene(fix2): childBase null
+[sg] SetCameraScene(fix2): done (Update skipped)
+M5 FUN_140d36d50 iter=94/100
+[dispatch] post-ProcessMessages +190=0x4 +198=1 +1a0=10000000000 +1a8=fa000000cf
+[sg] SetCameraScene(fix2) enter
+[sg] SetCameraScene(fix2): raw AttachChild camera
+[sg] SetCameraScene(fix2): childBase null
+[sg] SetCameraScene(fix2): done (Update skipped)
+M5 FUN_140d36d50 iter=95/100
+[dispatch] post-ProcessMessages +190=0x4 +198=1 +1a0=10000000000 +1a8=fa000000cf
+[sg] SetCameraScene(fix2) enter
+[sg] SetCameraScene(fix2): raw AttachChild camera
+[sg] SetCameraScene(fix2): childBase null
+[sg] SetCameraScene(fix2): done (Update skipped)
+M5 FUN_140d36d50 iter=96/100
+[dispatch] post-ProcessMessages +190=0x4 +198=1 +1a0=10000000000 +1a8=fa000000cf
+[sg] SetCameraScene(fix2) enter
+[sg] SetCameraScene(fix2): raw AttachChild camera
+[sg] SetCameraScene(fix2): childBase null
+[sg] SetCameraScene(fix2): done (Update skipped)
+M5 FUN_140d36d50 iter=97/100
+[dispatch] post-ProcessMessages +190=0x4 +198=1 +1a0=10000000000 +1a8=fa000000cf
+[sg] SetCameraScene(fix2) enter
+[sg] SetCameraScene(fix2): raw AttachChild camera
+[sg] SetCameraScene(fix2): childBase null
+[sg] SetCameraScene(fix2): done (Update skipped)
+M5 FUN_140d36d50 iter=98/100
+[dispatch] post-ProcessMessages +190=0x4 +198=1 +1a0=10000000000 +1a8=fa000000cf
+[sg] SetCameraScene(fix2) enter
+[sg] SetCameraScene(fix2): raw AttachChild camera
+[sg] SetCameraScene(fix2): childBase null
+[sg] SetCameraScene(fix2): done (Update skipped)
+M5 FUN_140d36d50 iter=99/100
+[dispatch] post-ProcessMessages +190=0x4 +198=1 +1a0=10000000000 +1a8=fa000000cf
+[sg] SetCameraScene(fix2) enter
+[sg] SetCameraScene(fix2): raw AttachChild camera
+[sg] SetCameraScene(fix2): childBase null
+[sg] SetCameraScene(fix2): done (Update skipped)
+M5 FUN_140d36d50 iter=100/100
+M5 loop done (100 iterations)
+M6 shutdown enter (FUN_140d36e50)
+[vk] shutdown frames=1
+[vk] shutdown complete (appletExit+nvExit)
+M6 shutdown skipped in headless triage (clean exit to Eden)
+M6 WinMain returned rc=0; clean exit to Eden
+M6 diag exitfn=0x501ce238 stack_top=0x574316c8 sp=0x58979000
+M6 canonical return 0 (single fsdev mount)
