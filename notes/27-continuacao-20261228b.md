@@ -216,3 +216,16 @@ NSP integ46: local/nsp/fo4_integ46.nsp sha 4b1fd68b…
   (upload falhou: Switch inalcançável no momento).
 - as3work: ctor seguro FUN_1420f7630 contorna crash RenderContext; blocker moveu p/
   FUN_1421aba80 heap null no CreateMovie real (variant-only; farm contaminou live 1x, restaurado).
+
+## Update: integ54 pronta (ACTI vtable fix), HW pendente (Switch sem rota)
+- acti-vtable ACEITO no squad: ZTV ACTI real (COMDAT forte 0x588) + patch de addends
+  do ctor (20 relocs) + remoção do patch_setid_body (revert51-style). Eden PASS exc=0
+  mesmo com Allocate envenenado 0xAA.
+- Integrado na live: acti_vtable.s + patch_acti_ctor.py no build.sh, repl
+  f4blk_140320000_7_f4.o -> acti_..., LINK acti_vtable.o antes de boot_stubs.
+  SetID volta ao setidnull cbz (sem body-rewrite, sem dispatch patch).
+- sfheap5 core APLICADO na live pelo squad (owner-reviewed GO): 10 patches + defsym 318,
+  Eden PASS exc=0 com cadeia [sf2] completa. Backups em sfheap5-integrate_work/backup/.
+- NSP integ54 local/nsp/fo4_integ54.nsp sha 81b55e6e… — upload pendente (Switch sem rota).
+- SSD: limpos ~43GB de duplicatas; workdirs do squad movidos p/ HDBACKUP (symlink de volta).
+  SSD 75% (54G livres). REGRA: nada de cópia real nova no SSD.
