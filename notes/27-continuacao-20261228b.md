@@ -312,3 +312,10 @@ NSP integ46: local/nsp/fo4_integ46.nsp sha 4b1fd68b…
   Eden PASS exc=0 (CalendarC1 skip disparou). NSP sha 1df7b52a… Upload pendente (Switch dormiu).
 - /tmp limpo: 98% -> 16-28%. Swap 9.8G -> 3.2G. Squad: 91/104 done, hal/cell integrates na live.
 - Proximo lote integ76 (sketches prontos): menuui G2, compilefiles P2/P4/P5, pctor R3 ScatterTable.
+
+## Update: integ76 empacotada, HW pendente Switch acordar
+- integ75 HW crash: FUN_141b41fc0 (BSFixedString assign) src=NULL via HighProcessData C1 no PC ctor.
+- integ76: guard central FUN_141b41fc0 (range+exec; mapped_ro travava Eden no M3b3-N!) + Rank6 FUN_140e34d00.
+  Eden PASS exc=0 (integ76c). NSP sha 8e01c450… Upload pendente: Switch dormiu durante gate.
+- Base Eden M3b3-N: meshbuffer control provou pre-existente em alguma base deda7912; integ75/76c PASSaram nela — hang era do mapped_ro do wrapper 41fc0 (fix v2 range+exec).
+- basefix-m3b3n-hang + addseg-eden-reverify enfileirados no squad.
