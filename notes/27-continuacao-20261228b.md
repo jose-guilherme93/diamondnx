@@ -276,3 +276,9 @@ NSP integ46: local/nsp/fo4_integ46.nsp sha 4b1fd68b…
 - audio-voices apply2 já na live (audio_shim.cpp md5 810651d2 ✓).
 - NSP integ62: HDBACKUP/nsp/fo4_integ62.nsp sha f85bb739… Upload pendente (Switch sem rota).
 - hw-vkpipe-capture: worker reconstrói NRO instrumentado p/ captura HW quando Switch voltar.
+
+## Update: integ63 pronta (HW pendente Switch)
+- integ63 = live atual auditada (build.sh md5 7a421a65): cfpc guards + tesrefr + audio-voices +
+  menu-input-live-wire + pixelsnow + sfheap5 core. Eden PASS 13/13 exc=0 (integ63prep1).
+- NSP: HDBACKUP/nsp/fo4_integ63.nsp sha 73342604… Upload pendente (Switch sem rota; watchdog sondando).
+- Expectativa HW: [cfpc] InitAllForms EXIT (real, completed) + M6 rc=0 (CompileFiles retorna no HW?).
