@@ -301,3 +301,14 @@ NSP integ46: local/nsp/fo4_integ46.nsp sha 4b1fd68b…
 - integ71: +validacao do campo Data() (*(void**)(this+8)): se exec/lixo -> pula registro. Eden PASS exc=0.
   NSP: HDBACKUP/nsp/fo4_integ71.nsp sha bfe300e6… Upload pendente: Switch sem rota (dormiu).
 - Guard pattern registrado: dispatch_guard.cpp wrappers cde380(ret0!)/ef1ec0/ef1d10/dee680/eecdf0/b97fe0/25170(+allocfix early+data-check).
+
+## Update: integ75 empacotada (lote estatico), HW pendente Switch acordar
+- 10 auditorias estaticas concluidas (build-local/static-*/REPORT.md): pctor, compilefiles,
+  menuui, as3, hal, vk, cell, havok, audio, input. Todas com sketches prontos.
+- integ74 (batch 12 guards registro + f03950 entry): Eden PASS exc=0.
+- integ75 (static batch): pctor R1 FUN_141b24fc0 + R2 FUN_140aa5400, compilefiles P1b
+  (SetFormID kernel-null) + P1 (CalendarC1) + P3 (SetEditorID cbz), menuui G1
+  (CallProcessMessage, precisou --globalize-symbol) + G3 (LoadMovie loader check).
+  Eden PASS exc=0 (CalendarC1 skip disparou). NSP sha 1df7b52a… Upload pendente (Switch dormiu).
+- /tmp limpo: 98% -> 16-28%. Swap 9.8G -> 3.2G. Squad: 91/104 done, hal/cell integrates na live.
+- Proximo lote integ76 (sketches prontos): menuui G2, compilefiles P2/P4/P5, pctor R3 ScatterTable.
