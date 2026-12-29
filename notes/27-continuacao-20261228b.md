@@ -251,3 +251,10 @@ NSP integ46: local/nsp/fo4_integ46.nsp sha 4b1fd68b…
 - NSP integ59: HDBACKUP/diamondnx-storage/nsp/fo4_integ59.nsp sha d83000e8…
   Upload pendente: Switch inalcançável (flapping Wi-Fi/sleep).
 - audio-voices-live-apply: GO liberado (gate cfpc PASS) como tarefa apply2 no squad.
+
+## Update: integ60 pronta (HW pendente Switch)
+- integ60 = live atual (snapshot md5 762510c5): sfheap5 core + tesrefr guards +
+  doblasync core (já na integ59) + audio-voices apply2 + menu-input-live-wire.
+  Eden PASS 13/13 exc=0 ([sf2] chain, [audio-voice] PASS, [menu-input] synth=0).
+  NSP: HDBACKUP/nsp/fo4_integ60.nsp sha 1a058c6c… (59MB). Upload pendente: Switch sem rota.
+- pixelsnow: variante pronta (HAL gates flag + DisplayMovie drive), Eden flag-off rodando.
