@@ -268,3 +268,11 @@ NSP integ46: local/nsp/fo4_integ46.nsp sha 4b1fd68b…
 - NSP integ61: HDBACKUP/nsp/fo4_integ61.nsp sha 718e0649… Upload pendente (Switch sem rota).
 - Squad: 43 tarefas, 34+ done; rodando: as3-wire-stringmgr-next, gmf-poststeps, hal-init-real,
   sfheap-forcing-prep, audio-voices-apply2 (após gate), loadmovie2, cfpc-initallforms (done?).
+
+## Update: integ62 pronta (PAD flood removido), HW pendente Switch
+- SB3-CI-PAD flood (60 log lines/chamada na TU 8_f4) removido — causava timeouts
+  falsos nos gates Eden (M6 não alcançado) e lentidão no boot HW.
+- Live atual Eden PASS exc=0 (padfix_check): M6 canonical completo.
+- audio-voices apply2 já na live (audio_shim.cpp md5 810651d2 ✓).
+- NSP integ62: HDBACKUP/nsp/fo4_integ62.nsp sha f85bb739… Upload pendente (Switch sem rota).
+- hw-vkpipe-capture: worker reconstrói NRO instrumentado p/ captura HW quando Switch voltar.
