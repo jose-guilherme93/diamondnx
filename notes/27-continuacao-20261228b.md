@@ -258,3 +258,13 @@ NSP integ46: local/nsp/fo4_integ46.nsp sha 4b1fd68b…
   Eden PASS 13/13 exc=0 ([sf2] chain, [audio-voice] PASS, [menu-input] synth=0).
   NSP: HDBACKUP/nsp/fo4_integ60.nsp sha 1a058c6c… (59MB). Upload pendente: Switch sem rota.
 - pixelsnow: variante pronta (HAL gates flag + DisplayMovie drive), Eden flag-off rodando.
+
+## Update: integ61 (pixelsnow integrado), HW pendente Switch
+- pixelsnow integrado (3 fontes): HAL gates flag f4boot_pixelsnow (default OFF =
+  comportamento atual seguro), DisplayMovie drive instrumentado pós-CreateInstance,
+  slot26 display-handle no MovieImpl fabricado. Eden PASS exc=0 (flag off).
+  Flag ON: gates abrem, BeginScene/DisplayMovie/EndScene chamados — fault esperado
+  dentro do HAL BeginFrame (devSub fake, InitHAL nunca rodou) = próximo blocker p/ pixels.
+- NSP integ61: HDBACKUP/nsp/fo4_integ61.nsp sha 718e0649… Upload pendente (Switch sem rota).
+- Squad: 43 tarefas, 34+ done; rodando: as3-wire-stringmgr-next, gmf-poststeps, hal-init-real,
+  sfheap-forcing-prep, audio-voices-apply2 (após gate), loadmovie2, cfpc-initallforms (done?).
