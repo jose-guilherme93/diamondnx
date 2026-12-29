@@ -282,3 +282,13 @@ NSP integ46: local/nsp/fo4_integ46.nsp sha 4b1fd68b…
   menu-input-live-wire + pixelsnow + sfheap5 core. Eden PASS 13/13 exc=0 (integ63prep1).
 - NSP: HDBACKUP/nsp/fo4_integ63.nsp sha 73342604… Upload pendente (Switch sem rota; watchdog sondando).
 - Expectativa HW: [cfpc] InitAllForms EXIT (real, completed) + M6 rc=0 (CompileFiles retorna no HW?).
+
+## Update: cadeia HW integ63-66 (PC ctor real, guards em cascata)
+- integ63 HW crash: GetNextID->FUN_140cde380 null-this ldr[+848] no ctor real do PlayerCharacter.
+  Guard v2 (dispatch_guard): range-check + return 0 (v1 ret1 travava Eden; relatório hw63-nextsite confirmou ret 0).
+- integ64 HW crash: BSTValueEventSource<PlayerCommandTypeEvent> C1 -> FUN_140ef1ec0 this=0x10 ldrb[+80]. Guard.
+- integ65 HW crash: FUN_140de9150 GetSharedTarget NULL+0x10 -> Unknown140dee680::FUN_140dee680 ldrb[+80]. Guard (metodo + gemeo eecdf0).
+- integ66 HW crash: BSTValueEventSource<PlayerAutoAimActorEvent> C1 -> FUN_140ef1d10 this=0x10. Guard (mesmo objcopy ef1ec0).
+- Todas: Eden PASS 13/13 exc=0 apos guard. Padrao HW: singletons de evento nunca construidos (Eden tolera pagina-zero).
+- iceman em rate-limit: squad reconfigurado todo p/ muse-ember-1.1 (roles iceman/execute/discover/verify/integrate).
+- NSPs: integ63 73342604, integ64 3b60ed7c, integ65 b77891bb, integ66 2804a136, integ67 (ef1d10) empacotada.
