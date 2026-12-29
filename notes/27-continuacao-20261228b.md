@@ -292,3 +292,12 @@ NSP integ46: local/nsp/fo4_integ46.nsp sha 4b1fd68b…
 - Todas: Eden PASS 13/13 exc=0 apos guard. Padrao HW: singletons de evento nunca construidos (Eden tolera pagina-zero).
 - iceman em rate-limit: squad reconfigurado todo p/ muse-ember-1.1 (roles iceman/execute/discover/verify/integrate).
 - NSPs: integ63 73342604, integ64 3b60ed7c, integ65 b77891bb, integ66 2804a136, integ67 (ef1d10) empacotada.
+
+## Update: integ71 pronta, Switch dormiu (HW pendente wake)
+- integ68 HW: BSTArray Push slot=code-ptr (Data() field garbage por layout divergente entre TUs).
+  Guard v1 (exec-check no this) nao bastou: this valido, campo data eh code-ptr.
+- integ69: +allocfix early no wrapper FUN_141b25170 (sem efeito no sítio).
+- integ70: +exec-check no this (wrapper delegou, crash igual).
+- integ71: +validacao do campo Data() (*(void**)(this+8)): se exec/lixo -> pula registro. Eden PASS exc=0.
+  NSP: HDBACKUP/nsp/fo4_integ71.nsp sha bfe300e6… Upload pendente: Switch sem rota (dormiu).
+- Guard pattern registrado: dispatch_guard.cpp wrappers cde380(ret0!)/ef1ec0/ef1d10/dee680/eecdf0/b97fe0/25170(+allocfix early+data-check).
