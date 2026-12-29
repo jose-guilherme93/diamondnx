@@ -240,3 +240,14 @@ NSP integ46: local/nsp/fo4_integ46.nsp sha 4b1fd68b…
   Body linkado verificado (bl dispatch -> tst -> b.eq). NSP em HDBACKUP/nsp/fo4_integ55.nsp
   sha 60301ce9… — upload pendente (Switch sem rota no momento).
 - SD limpo: só integ49+integ54 (+55 quando subir); 901MB liberados. NSPs locais movidos p/ HDBACKUP.
+
+## Update: integ59 pronta (cfpc early-return), HW pendente (Switch sem rota)
+- cfpclive4 Eden PASS exc=0: InitAllForms guard em modo d3b7a0-only skip
+  (singleton DAT_1458ced70 nulo -> broadcast + return) + FUN_140030760 guard.
+  Bind-stub+run-real (variante integrada antes) stormava no formArrays loop.
+- Link fix: rename diagnóstico FUN_14006b2a0 -> __real (definer f4blk_140060000_b_o2).
+- /tmp tmpfs estava 100% (homes Eden + cópias NRO minhas) — limpo, 6% usado.
+  REGRA: limpar eden_preflight_home após cada gate; nada de NROs duplicados em /tmp.
+- NSP integ59: HDBACKUP/diamondnx-storage/nsp/fo4_integ59.nsp sha d83000e8…
+  Upload pendente: Switch inalcançável (flapping Wi-Fi/sleep).
+- audio-voices-live-apply: GO liberado (gate cfpc PASS) como tarefa apply2 no squad.
