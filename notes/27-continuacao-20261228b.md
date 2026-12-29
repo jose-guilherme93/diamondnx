@@ -229,3 +229,14 @@ NSP integ46: local/nsp/fo4_integ46.nsp sha 4b1fd68b…
 - NSP integ54 local/nsp/fo4_integ54.nsp sha 81b55e6e… — upload pendente (Switch sem rota).
 - SSD: limpos ~43GB de duplicatas; workdirs do squad movidos p/ HDBACKUP (symlink de volta).
   SSD 75% (54G livres). REGRA: nada de cópia real nova no SSD.
+
+## Update: integ54 HW crash (estático BGSExplosion) + integ55 pronta
+- integ54 HW: crash SetID ldr [x0,#520] x0=8 — objeto estático DAT_1459d6f88
+  (BGSExplosion) nunca construído no boot headless; fix ACTI não cobre estáticos.
+- Causa do exc156 anterior: reloc CALL26 do `bl dispatch` original reaplicado
+  sobre o b.eq patcheado (0x57fffff5 undefined). Fix v2: mover reloc p/ novo offset
+  do bl (0x14->0x10) + body com tst vptr antes do load do slot.
+- integ55 = ACTI vtable fix + body guard v2 + sfheap5 core. Eden PASS exc=0.
+  Body linkado verificado (bl dispatch -> tst -> b.eq). NSP em HDBACKUP/nsp/fo4_integ55.nsp
+  sha 60301ce9… — upload pendente (Switch sem rota no momento).
+- SD limpo: só integ49+integ54 (+55 quando subir); 901MB liberados. NSPs locais movidos p/ HDBACKUP.
