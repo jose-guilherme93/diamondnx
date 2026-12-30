@@ -57,3 +57,25 @@ NSP: `diamondnx-storage/nsp/fo4_integ79.nsp` (59MB, sha256 fb2768c3…).
 acordar com Power físico, instalar via DBI MTP storage5, ler boot.log.
 Correções de infra no caminho: symlinks p/ datablob.bin e switch_f4.ld em
 ~/Projects/diamondnx (farm antigo com paths absolutos).
+
+## integ80 (rodada "port completo primeiro", 8 frentes, sem Eden/Switch)
+Integrado e link OK (rc=0) até aqui:
+- sys: bhkTaskSchedule real + executor inline Havok (flag f4boot_havok_no_inline),
+  LoadHavokData wrapper, ReleaseSourceVoice, input queue producer.
+- scaleform78: Loader::CreateMovie x2, Movie::Advance, StateBag impls reais.
+  MapFont real NÃO linkado (objeto inteiro traz ~30 undefs TU-namespaced;
+  wrapper retorna false/fallback) — revisitar com extração por função.
+- gameflow: vcall off-by-one A1/A2 (patch), R8 primário do Swap (rename-wrapper),
+  PromoteLargeRefs, doblasync alias TES*, LoadCell tail T1/T2.
+- halvks: BeginScene real via delegate no halv78.o (rename de TU quebrou
+  callers da mangling original — revertido), EndScene dispatch real,
+  renderer P-F (stride snapshot/hash/rejects/binds16/vb_start) + P-H spinlock.
+- pal: SRWLock/CondVar/WFMO/affinity reais (pal_core enfraquecido via objcopy),
+  jobs wait real por handle substituindo coop stubs.
+- census: 111.349 stubs weak restantes no ELF (UI 9.5k, TES 16.9k, Actor 4.8k,
+  Havok 7.6k, Renderer 1.9k, Dados 17k, Misc 53k). 10 vtables reais linkadas
+  (low-subvt: TESWorldSpace, HUD/Pause/Console/Cursor/MessageBox/Container/
+  SleepWait/Barter menus, TESObjectSTAT); PC/ARMO/LIGH/AlchemyItem (12-24
+  subvts) deferidas aguardando ctor patches (padrão patch_*_ctor.py).
+Pendentes: frentes renderer-closure e data-path (iceman) + subagent crítico
+(work79-critic) auditando todo TU gerado (nulls/leaks/lint/retornos).
