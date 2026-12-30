@@ -13,8 +13,12 @@ wrappers, portes de funções, patches e integrações.
 2. **Escrever muito código, em paralelo.** Dividir o trabalho em frentes por
    subsistema; cada frente traduz função por função a partir do fonte
    descompilado (NUNCA editar `f4_decomp/` nem `megaton/` — somente leitura).
-3. **Subagentes novos: somente `opencode-go/iceman-contributor-free`**
+3. **Subagentes de desenvolvimento: somente `opencode-go/iceman-contributor-free`**
    (o iceman gratuito), salvo ordem expressa em contrário do mantenedor.
+4. **O CRÍTICO é sempre o DeepSeek Flash** — `opencode-go/deepseek-v4.1-flash` —
+   em todas as etapas (1, 2 e 3) e para todo lote de código, sem exceção.
+   As sessões dos críticos A e B são reutilizadas entre lotes (follow-up na
+   mesma sessão) para manter a memória das auditorias anteriores.
 
 ## Cadeia obrigatória de críticos (para TUDO que for gerado)
 
