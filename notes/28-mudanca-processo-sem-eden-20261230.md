@@ -79,3 +79,18 @@ Integrado e link OK (rc=0) até aqui:
   subvts) deferidas aguardando ctor patches (padrão patch_*_ctor.py).
 Pendentes: frentes renderer-closure e data-path (iceman) + subagent crítico
 (work79-critic) auditando todo TU gerado (nulls/leaks/lint/retornos).
+
+## integ80 (continuação, ainda sem Eden/Switch)
+- renderer-closure: link conservador com **0 indefinidos** (provado). Restam
+  shims InitWindows (real existe, precisa PAL de janela), InitD3D (PAL ok),
+  InitOcclusion/EventQueries + InitImagespaceLUT (no-op) → frente
+  work78-palquery implementando ops PAL CreateQuery/CreateTexture3D + corpos.
+- data-path: BSFile/Archive2/SDirectory2/FileFinder já reais; 6.408 W são
+  majoritariamente cópias sob outro namespace de TU → frente work78-dataalias
+  gerando defsyms 1:1 verificados.
+- **Subagent crítico (work79-critic/RELATORIO.md)**: auditou os 15 TUs gerados,
+  corrigiu in-place (relink rc=0): UB va_list em cell77/promote/loadcell_tail78,
+  range-check de pc no pctor W77-3, null/caps/overflow de usLink no scheduler
+  Havok, derefs sem range em audio-release/input-producer/menu_poll/doblasync,
+  strict-aliasing->memcpy no cf77, owner writable no menuhal77. Todos os TUs
+  compilam também SEM -fpermissive/-w (exit 0). Limpo: loadhavok_guard.
