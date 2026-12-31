@@ -105,6 +105,28 @@ Pendentes: frentes renderer-closure e data-path (iceman) + subagent crítico
   sem guarda, lacunas PAL (GetDesc/query GPU readback), ctor patches das
   vtables grandes (PC/ARMO/LIGH/Alchemy), InitWindows real (PAL de janela).
   TODO o código segue a cadeia AGENTS.md: crítico = sempre DeepSeek Flash.
+## integ81 FECHADA (31/12) — cadeia de críticos completa nos dois sentidos
+Lote: worker Havok real cooperativo (LP64 por disasm + prova de deadlock do
+bloqueante), InitWindows real + PAL de janela Win32 real (pump HID->mensagens),
+PAL2 (GetDesc 3D/SRV/Sampler/Buffer, VkQueryPool begin/end), 7 vtables grandes
+com ctor patches compostos sobre guards existentes (PC 24 subvts incluído),
+MapFont REAL completo (extração recursiva COMDAT + 2 templates portadas +
+defsyms verificados), fence/query robustness (reset pré-submit, recovery com
+barrier PRESENT_SRC, pool 2048 + fakes tipados, logs rate-limited).
+Críticos DeepSeek A/B (Etapas 1-3 + re-verificações, SEMPRE só relatando —
+ver correção abaixo): todos os itens corrigidos pelo iceman e re-verificados.
+NSP: diamondnx-storage/nsp/fo4_integ81.nsp (59MB, sha256 10874b87…), BUILD OK.
+Residuais nomeados aceitos: readback de query (canal renderer->PAL inexistente),
+AlchemyItem dtor + slots Fader/PipBoy ret_zero, StartMenuBase/MISC vtables stub,
+worker Havok multithread real, present-fail pós-submit, thrash do dedup ring
+de draw-skip com >32 chaves, type==0x04 bypass (padrão do projeto).
+
+## Correção de papéis (31/12, ordem do mantenedor)
+Crítico DeepSeek Flash SÓ critica/relata — NUNCA escreve código (AGENTS.md
+regra 5). Quem escreve todo o código, inclusive aplicar correções dos
+relatórios, é o iceman. As rodadas integ79/80/81-inicial tiveram críticos
+editando in-place (histórico); daqui em diante: DeepSeek relata → iceman
+corrige → DeepSeek re-verifica.
 - **Subagent crítico (work79-critic/RELATORIO.md)**: auditou os 15 TUs gerados,
   corrigiu in-place (relink rc=0): UB va_list em cell77/promote/loadcell_tail78,
   range-check de pc no pctor W77-3, null/caps/overflow de usLink no scheduler
