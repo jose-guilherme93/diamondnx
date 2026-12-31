@@ -19,6 +19,18 @@ to Vulkan (Mesa NVK), and game data is read from the SD card.
 
 ## Current status
 
+Static port wave (2026-12-30, integ80, no Eden/Switch testing yet): eight parallel
+translation fronts integrated and linked clean — real Havok task schedule + inline
+job executor, Scaleform `Loader::CreateMovie`/`Movie::Advance`/`StateBag` real bodies,
+game-flow fixes (vcall off-by-one, primary Swap predicate, LoadCell tail), real
+`BeginScene`/`EndScene` + PAL draw fixes, real Win32 threading (SRWLock/condvars/jobs),
+real PAL query/texture-3D ops with the real `InitOcclusionQueries`/`InitEventQueries`/
+`InitImagespaceLUT`, 10 census-generated real vtables, and 66 verified data-path
+defsym aliases. All generated code passed a mandatory three-stage critic chain
+(each batch audited/corrected twice — see `AGENTS.md`). Hardware testing resumes
+only after the static port is complete. Latest NSP from this wave was not yet
+hardware-tested.
+
 Latest hardware test (real Switch 1, 2026-12-27): the cleanly packed NSP (53 MB) loads,
 real `Main_InitGameData` parses Fallout4.esm + DLC ESMs and registers BA2 archives
 (Interface 904 files incl. `MainMenu.swf`, Startup 72), constructs TES and reaches

@@ -19,6 +19,17 @@ Vulkan (Mesa NVK) e os dados do jogo são lidos do cartão SD.
 
 ## Estado atual
 
+Onda de port estático (30/12/2026, integ80, ainda sem teste no Eden/Switch): oito frentes
+de tradução em paralelo integradas e linkadas limpas — executor de jobs e schedule do
+Havok reais, corpos reais do Scaleform (`Loader::CreateMovie`/`Movie::Advance`/`StateBag`),
+correções do fluxo de jogo (vcall off-by-one, predicado primário do Swap, tail do LoadCell),
+`BeginScene`/`EndScene` reais + correções de draws do PAL, threading Win32 real
+(SRWLock/condvars/jobs), ops PAL reais de query/textura 3D com os `InitOcclusionQueries`/
+`InitEventQueries`/`InitImagespaceLUT` reais, 10 vtables reais geradas pelo censo e 66
+aliases defsym verificados do caminho de dados. Todo o código gerado passou pela cadeia
+obrigatória de três críticos (cada lote auditado/corrigido duas vezes — ver `AGENTS.md`).
+O teste em hardware só retorna depois que o port estático estiver completo.
+
 Último teste em hardware (Switch 1 real, 27/12/2026): o NSP limpo (53 MB) carrega, o
 `Main_InitGameData` real parseia Fallout4.esm + DLCs e registra os BA2 (Interface 904 arquivos
 incl. `MainMenu.swf`, Startup 72), constrói o TES e chega ao `InitTES`/M5 `Swap`. Ainda quebra
