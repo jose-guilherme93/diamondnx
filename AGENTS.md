@@ -19,6 +19,13 @@ wrappers, portes de funções, patches e integrações.
    em todas as etapas (1, 2 e 3) e para todo lote de código, sem exceção.
    As sessões dos críticos A e B são reutilizadas entre lotes (follow-up na
    mesma sessão) para manter a memória das auditorias anteriores.
+5. **CRÍTICO SÓ CRITICA — nunca escreve código.** O trabalho dele é ler,
+   auditar e **relatar** (arquivo/linha, severidade, evidência do
+   decomp/disasm e a correção sugerida em texto). **Quem escreve todo o
+   código — inclusive aplicar as correções apontadas pelos críticos — é o
+   iceman** (frente de desenvolvimento ou frente de correções dedicada).
+   Crítico não edita arquivo nenhum; se editar por engano, deve listar no
+   relatório exatamente o que mudou para a frente iceman revisar.
 
 ## Cadeia obrigatória de críticos (para TUDO que for gerado)
 
@@ -39,8 +46,9 @@ por arquivo, se:
   esconde (compilar sem `-fpermissive` como diagnóstico);
 - offsets/sizes/estruturas têm fonte citada (decomp/disasm), não foram chutados;
 - há risco de concorrência/estado global entre threads.
-O Crítico 1 **corrige no lugar** tudo que for defeito claro (recompilando cada
-TU alterado) e escreve relatório com severidades.
+O Crítico 1 escreve relatório com severidades e a correção sugerida por
+achado — **quem aplica as correções é sempre o iceman** (regra 5), que
+recompila cada TU alterado.
 
 ### Etapa 2 — Crítico 2
 Um SEGUNDO subagent revisor, independente, audita o código **depois** das
@@ -50,18 +58,19 @@ está realmente certa (não só aplicada) — com o mesmo checklist, mais:
 - consistência entre arquivos (headers compartilhados, protocolos de pacotes,
   layouts replicados em mais de um TU);
 - o mesmo símbolo definido em dois lugares / alias para o alvo errado.
-Também corrige no lugar o que for defeito claro e escreve relatório.
+Também só relata (correções são aplicadas pelo iceman) e escreve relatório.
 
 ### Etapa 3 — Revisão conjunta final (os dois críticos)
 Os dois críticos revisam **o código inteiro mais uma vez**, já com as
-correções um do outro aplicadas: cada um reaudita tudo (incluindo os trechos
-que ele próprio corrigiu e os do outro), corrige o que restar e os dois
-entregam, ao final, o código verificado em profundidade + relatório final
-consolidado (achados por arquivo/severidade, o que foi corrigido por quem,
-e bloqueadores que exigem decisão — nunca inventar dado sem fonte).
+correções aplicadas pelo iceman a partir dos relatórios das Etapas 1–2:
+cada um reaudita tudo (incluindo os trechos que ele apontou e os do outro
+crítico) e os dois entregam, ao final, o relatório final consolidado
+(achados por arquivo/severidade, o que o iceman corrigiu em cada um, e
+bloqueadores que exigem decisão — nunca inventar dado sem fonte). Se a
+Etapa 3 encontrar defeito novo, o iceman corrige e os críticos re-verificam
+o trecho antes do fechamento.
 
-Só depois da Etapa 3 o lote é integrado/linkado como pronto. Se uma etapa
-encontrar defeito novo, volta-se ao checklist dela antes de avançar.
+Só depois da Etapa 3 o lote é integrado/linkado como pronto.
 
 ## Convenções rápidas
 
