@@ -121,6 +121,26 @@ AlchemyItem dtor + slots Fader/PipBoy ret_zero, StartMenuBase/MISC vtables stub,
 worker Havok multithread real, present-fail pós-submit, thrash do dedup ring
 de draw-skip com >32 chaves, type==0x04 bypass (padrão do projeto).
 
+## integ82 fechada p/ teste HW (31/12)
+NSP fo4_integ82.nsp sha256 7200b0da… (BUILD OK). Conteúdo: query readback real
+(slots+generação+recycle, cap 2048 unificado), save completo (SaveGame+Open+
+GenerateSaveFileName, DeleteFileA incondicional em write, alias do stub interno),
+input G1/G2/G3 (dispatch MenuControls direto, edges acumuladas, WM_* sintetizadas),
+Menu2 (ctor MainMenu headless-safe por patch de branch), census2 (74 aliases,
+3 alvos locais globalizados), vtables Alchemy/Fader/PipBoy/MISC com slots reais
+(+fechamento recursivo vtslots2/3/4/5: extrações gc + 350+ defsyms; 4 bloqueados
+fechados por reconstrução documentada — Set/StartExamineMode — stub seguro
+EnableOtherEvent e padrão Q* do QZoomOut), SDirectory2 reparada de verdade
+(offset 0x1C40, svcQuery, wiring compilado no M3a; fallback folha vazia válida),
+StringManager normalizado (produtor compacto + ResolveLowercase autocontido;
+crítico A APROVOU os 4 itens). Crítico B aprovou query/save/menu/input com
+residuais nomeados (readback latência 1 frame, thrash dedup >32 chaves).
+NÃO integrado: forcing do heap Scaleform (work83-sfheap2 rebase pronto e
+linkado em variante; aguarda críticos + promoção gated — hang pré-existente
+no PC factory a revalidar em runtime).
+HW integ81 (31/12): crash TexDB (root null) — corrigido por sdtree+guard;
+crash StringManager (ABI hidden-ret) — corrigido por stringfix.
+
 ## Correção de papéis (31/12, ordem do mantenedor)
 Crítico DeepSeek Flash SÓ critica/relata — NUNCA escreve código (AGENTS.md
 regra 5). Quem escreve todo o código, inclusive aplicar correções dos
