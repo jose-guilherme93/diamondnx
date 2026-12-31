@@ -88,6 +88,23 @@ Pendentes: frentes renderer-closure e data-path (iceman) + subagent crítico
 - data-path: BSFile/Archive2/SDirectory2/FileFinder já reais; 6.408 W são
   majoritariamente cópias sob outro namespace de TU → frente work78-dataalias
   gerando defsyms 1:1 verificados.
+- **Etapa 3 concluída (dois críticos DeepSeek Flash, relatórios
+  work79-final-ca/ e work79-final-cb/)**: BUILD OK rc=0, link final limpo.
+  Achados graves corrigidos só nesta etapa: overflow u32 do pal_ring_begin,
+  parser do ring com offsets errados (uploads nunca copiavam payload),
+  pools PAL com vptr nula (boot pula .init_array), SleepConditionVariableSRW
+  invertido, layout do Havok MTS fabricado errado (fechado via disasm),
+  worker Havok real com mismatch LP64/deadlock -> runner sequencial inline,
+  ranges de guards subdimensionados (cell77/loadcell_tail/promote/swap/
+  doblasync), Sleep(0) nos spins do bridge, cap real >64MiB no Texture3D.
+  dataalias: 66/66 aliases conferidos no ELF final. Regras de compilação
+  adicionadas ao build.sh p/ renderer_init_bridge/d3d11_ring/shader_dxbc
+  (antes .o pré-buildados). NSP integ80: diamondnx-storage/nsp/fo4_integ80.nsp
+  (59MB, sha256 0d1836c9…). Bloqueadores nomeados p/ próximas camadas:
+  worker Havok real multithread, MapFont fallback, wrapper NiBinaryStream::Read
+  sem guarda, lacunas PAL (GetDesc/query GPU readback), ctor patches das
+  vtables grandes (PC/ARMO/LIGH/Alchemy), InitWindows real (PAL de janela).
+  TODO o código segue a cadeia AGENTS.md: crítico = sempre DeepSeek Flash.
 - **Subagent crítico (work79-critic/RELATORIO.md)**: auditou os 15 TUs gerados,
   corrigiu in-place (relink rc=0): UB va_list em cell77/promote/loadcell_tail78,
   range-check de pc no pctor W77-3, null/caps/overflow de usLink no scheduler
